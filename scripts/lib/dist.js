@@ -60,7 +60,7 @@ export async function makeDist({ classic = false, minify = true } = {}) {
   const posts = buildBlog(path.join(out, 'blog'));
   console.log('Built dist/blog/ (' + posts + ' post' + (posts === 1 ? '' : 's') + ')');
   // Cloudflare Pages: the function in functions/_middleware.js only needs to run for the home page (static files stay free and unlimited).
-  // /blog/ is not listed, so a phone opens the blog as itself and is not sent to the plain home page.
+  // /blog/ is not listed, so the blog is always served as itself.
   fs.writeFileSync(path.join(out, '_routes.json'), JSON.stringify({ version: 1, include: ['/', '/index.html'], exclude: [] }));
   if (classic) {
     for (const l of LAYOUTS) fs.copyFileSync(path.join(PATHS.generated, l.page), path.join(out, 'data', l.page));
