@@ -9,10 +9,6 @@
 <link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-<script>
-  /* phones get this page at the main address (functions/_middleware.js); mark them here so the link to the sine page ("sine waves") can open a pop-up instead */
-  if (/iPhone|iPod|Android.+Mobile|Windows Phone|Opera Mini|BlackBerry|IEMobile|Mobile.+Firefox/i.test(navigator.userAgent) || (navigator.userAgentData && navigator.userAgentData.mobile)) document.documentElement.classList.add('phone');
-</script>
 <link rel="preload" href="../assets/fonts/JosefinSans-VF.ttf" as="font" type="font/ttf" crossorigin>
 <style>
   @font-face {
@@ -72,23 +68,6 @@
   /* the sine page draws the name and the GitHub link in the yellow of its link underlines; this page keeps its own colours (read by apps/measure) */
   .top .brand, .top .links a { --sine-ink: #f2c14e; }
   .to-sine { font-weight: 600; } /* the link to the sine page: "sine waves" in the first About line */
-  /* on a phone the link to the sine page opens a pop-up (the sine page is too heavy for a phone's animation) */
-  .sine-modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 1.4rem;
-    background: rgba(10, 10, 10, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.25s ease; }
-  .sine-modal.open { display: flex; }
-  .sine-modal.show { opacity: 1; }
-  .sine-card { width: 100%; max-width: 22rem; padding: 1.7rem 1.5rem 1.5rem; text-align: center; background: #222221;
-    border: 1px solid var(--line); border-radius: 1.1rem; box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.55);
-    transform: translateY(0.8rem) scale(0.97); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .sine-modal.show .sine-card { transform: none; }
-  .sine-wave { display: block; width: 100%; height: 2.6rem; margin: 0 auto 0.9rem; }
-  .sine-card h2 { margin: 0 0 0.6rem; font-size: 1.45rem; font-weight: 500; line-height: 1.25; letter-spacing: 0.01em; }
-  .sine-card p { margin: 0 0 1.4rem; font-size: 1.05rem; line-height: 1.6; color: var(--muted); }
-  .sine-card button { font: inherit; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.04em; color: #131313; background: #f2c14e; border: 0;
-    border-radius: 999px; padding: 0.65rem 2.2rem; cursor: pointer; }
-  .sine-card button:active { transform: scale(0.97); }
-  .sine-card button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .sine-modal, .sine-card { transition: none; } }
   .top nav a { text-decoration: none; color: var(--muted); }
   .top nav a:hover { color: var(--ink); }
   .top nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: #f2c14e; }
@@ -310,37 +289,6 @@
   </div>
 </footer>
 
-<div class="sine-modal" id="sine-modal" role="dialog" aria-modal="true" aria-labelledby="sine-modal-title" hidden data-sine="skip">
-  <div class="sine-card">
-    <svg class="sine-wave" viewBox="0 -6 300 52" aria-hidden="true" preserveAspectRatio="none"><path d="M0 20 C 25 -8, 50 -8, 75 20 S 125 48, 150 20 S 200 -8, 225 20 S 275 48, 300 20" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/></svg>
-    <h2 id="sine-modal-title">Best on a bigger screen</h2>
-    <p>The sine-wave version draws every letter live, and that needs a computer to run smoothly. Open this page on a desktop or laptop to see it. The content is still the same, but creative.</p>
-    <button type="button" id="sine-modal-ok">Got it</button>
-  </div>
-</div>
-<script>
-  /* on a phone, the link to the sine page ("sine waves" in the first About line) opens the pop-up instead of the sine page */
-  (function () {
-    var link = document.querySelector('.to-sine'), modal = document.getElementById('sine-modal'), ok = document.getElementById('sine-modal-ok');
-    if (!link || !modal || !document.documentElement.classList.contains('phone')) return;
-    function open() {
-      modal.hidden = false; modal.classList.add('open');
-      requestAnimationFrame(function () { modal.classList.add('show'); });
-      document.body.style.overflow = 'hidden';
-      ok.focus();
-    }
-    function close() {
-      modal.classList.remove('show');
-      document.body.style.overflow = '';
-      setTimeout(function () { modal.classList.remove('open'); modal.hidden = true; }, 250);
-      link.focus();
-    }
-    link.addEventListener('click', function (e) { e.preventDefault(); open(); });
-    ok.addEventListener('click', close);
-    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
-  })();
-</script>
 
 <script>
   /* "here" in the About text: hover, focus or tap shows a pencil portrait (the picture is loaded the first time it is wanted) */

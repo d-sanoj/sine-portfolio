@@ -1,5 +1,8 @@
 // Drawing the page on the canvas. Knows how the page sits on the screen; knows nothing
 // about time or events (the controllers say when to draw and what is hovered).
+// A letter that has finished forming and is not moving is not drawn on the canvas: it is shown as a vector path in an <svg> laid
+// over the page instead (see still()), so it stays as sharp as real text at any zoom, pinch or screen. The canvas only ever
+// holds what is moving: the beads, and letters while they form.
 import { shape, clamp, ease } from '/core/animate/morph.js';
 import { Sine } from '/core/index.js';
 import { PAD, MAX_EM, LINE, FORM_TIME, MIN_LINE_PX, LOADER_INK, LINE_SEED, LINK_YELLOW, BAND_MARGIN, MAX_PIXEL_RATIO } from '../config.js';
@@ -14,6 +17,7 @@ const lineShape = (st, p) => {
   const xy = Sine.trace([dc, [w1[0], w1[1] * s, w1[2]], [w2[0], w2[1] * s * e, w2[2]]], st.M); // ... as it flattens into it
   return { xy, hide: 1 };
 };
+const SVG_NS = 'http://www.w3.org/2000/svg';
 const shapeOf = (st, p) => (st.line ? lineShape(st, p) : shape(st, p));
 
 // a colour part of the way (k, 0..1) from one #rrggbb colour to another
@@ -42,6 +46,16 @@ export class CanvasView {
     this.bandTop = 0; // where the band's top is, in page pixels
     this.bandH = 0;
     this.ratio = 1; // canvas pixels per CSS pixel
+    // the finished letters, as vector paths in page pixels (see still())
+    this.svg = document.createElementNS(SVG_NS, 'svg');
+    this.svg.id = 'sine-still';
+    this.svg.setAttribute('aria-hidden', 'true');
+    this.svg.setAttribute('focusable', 'false');
+    this.svg.style.cssText = 'position:absolute;left:0;top:0;display:block;overflow:visible;pointer-events:none;';
+    canvas.after(this.svg);
+    this.shown = new Set(); // the letters whose path is in the svg now
+    this.place = ''; // where the page sat when the paths were made
+    this.frameNo = 0; // counts frames, so a frame can tell which paths it did not draw (see end())
     // the page colour comes from the plain page, so the two look the same
     if (model.exact && model.background) document.documentElement.style.background = document.body.style.background = model.background;
   }
@@ -87,6 +101,19 @@ export class CanvasView {
     this.bandTop = -1;
     this.follow();
     for (const st of model.letters) st.still = null;
+    // The paths are in page pixels, so they are made again only when the page itself has moved or changed size. A phone's address
+    // bar sliding in and out changes only the screen's height, which leaves them as they are.
+    const place = [geo.em, geo.ox, geo.oy].join();
+    if (place !== this.place) {
+      this.place = place;
+      for (const st of model.letters) st.svg = null;
+      this.svg.replaceChildren();
+      this.shown.clear();
+    }
+    this.svg.setAttribute('width', this.width);
+    this.svg.setAttribute('height', this.height);
+    this.svg.style.width = this.width + 'px';
+    this.svg.style.height = this.height + 'px';
   }
 
   // Keep the band where the screen is. Returns true when it had to move: the canvas is then empty and must be drawn again
@@ -109,6 +136,19 @@ export class CanvasView {
     g.clearRect(0, this.bandTop, this.width, this.bandH);
     g.lineCap = 'round';
     g.lineJoin = 'round';
+    this.frameNo++;
+  }
+
+  // End a frame: a finished letter this frame did not show (it is forming again, or it is away from the screen) leaves the svg.
+  end() {
+    const { g } = this;
+    g.setLineDash([]);
+    g.globalAlpha = 1;
+    for (const st of this.shown) {
+      if (st.svgFrame === this.frameNo) continue;
+      st.svg.el.remove();
+      this.shown.delete(st);
+    }
   }
 
   // is a letter (or line) anywhere near the band? (the others need no drawing)
@@ -130,11 +170,45 @@ export class CanvasView {
   }
 
   // the colour and thickness a letter is drawn with
-  ink(st, hot, minPx = this.model.exact ? MIN_LINE_PX.exact : MIN_LINE_PX.flowed) {
-    const { g, model } = this;
+  inkOf(st, hot, minPx = this.model.exact ? MIN_LINE_PX.exact : MIN_LINE_PX.flowed) {
+    const { model } = this;
     const { em } = this.geo;
-    g.strokeStyle = hot || (!model.exact && st.link) ? this.accent : this.colorOf(st);
-    g.lineWidth = Math.max(minPx, em * (hot && !model.exact ? 0.05 : LINE)) * st.lw;
+    return {
+      stroke: hot || (!model.exact && st.link) ? this.accent : this.colorOf(st),
+      width: Math.max(minPx, em * (hot && !model.exact ? 0.05 : LINE)) * st.lw,
+    };
+  }
+
+  ink(st, hot, minPx) {
+    const { stroke, width } = this.inkOf(st, hot, minPx);
+    this.g.strokeStyle = stroke;
+    this.g.lineWidth = width;
+  }
+
+  // A finished letter, still: its vector path in the svg, in the same place, colour and thickness the canvas would draw it with.
+  // The path is made once (from the same points the canvas uses) and kept until the page changes size.
+  still(st, hot) {
+    const { stroke, width } = this.inkOf(st, hot);
+    let s = st.svg;
+    if (!s) {
+      const { em, ox, oy } = this.geo;
+      const { xy } = shapeOf(st, 1);
+      let d = '';
+      for (const run of st.runs) {
+        if (run.hidden) continue; // a finished letter leaves out the stretches where the pen only travels
+        for (let j = run.a; j <= run.b; j++) d += (j === run.a ? 'M' : 'L') + (ox + xy[2 * j] * em).toFixed(2) + ' ' + (oy - xy[2 * j + 1] * em).toFixed(2);
+      }
+      const el = document.createElementNS(SVG_NS, 'path');
+      el.setAttribute('d', d);
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke-linecap', 'round');
+      el.setAttribute('stroke-linejoin', 'round');
+      s = st.svg = { el, stroke: '', width: 0 };
+    }
+    if (s.stroke !== stroke) { s.stroke = stroke; s.el.setAttribute('stroke', stroke); }
+    if (s.width !== width) { s.width = width; s.el.setAttribute('stroke-width', +width.toFixed(3)); }
+    if (!this.shown.has(st)) { this.svg.appendChild(s.el); this.shown.add(st); }
+    st.svgFrame = this.frameNo;
   }
 
   // draw a letter's points (page ems), the stretches where the pen only travels faint
@@ -181,14 +255,12 @@ export class CanvasView {
       g.lineWidth *= weight;
       this.strokeRuns(st, xy, 0, a);
     }
-    g.setLineDash([]);
-    g.globalAlpha = 1;
+    this.end();
   }
 
   // While scrolling: the letters that are on screen (`st.vis`), each forming from its circle from the moment
   // it came into view (`st.enter`, in ms), flying in from `st.shift`. Returns true while any is still moving.
   renderScroll(letters, now, formTime) {
-    const { g } = this;
     this.begin();
     let moving = false;
     for (const st of letters) {
@@ -199,13 +271,13 @@ export class CanvasView {
       const q = Math.min(1, p), left = q >= 1 ? 0 : 1 - (1 - Math.pow(1 - q, 3));
       this.drawLetter(st, q, st.word >= 0 && st.word === this.hover, st.shift[0] * left, st.shift[1] * left);
     }
-    g.setLineDash([]);
-    g.globalAlpha = 1;
+    this.end();
     return moving;
   }
 
-  // one letter at progress p (0 = its circle, 1 = the letter), shifted by (dx, dv) page ems
+  // one letter at progress p (0 = its circle, 1 = the letter), shifted by (dx, dv) page ems; once it has formed and stopped, it is a path
   drawLetter(st, p, hot = false, dx = 0, dv = 0) {
+    if (p >= 1 && !dx && !dv) { this.still(st, hot); return; }
     this.ink(st, hot);
     const { xy, hide } = shapeOf(st, p);
     this.strokeRuns(st, xy, hide, clamp(p / 0.05), dx, dv);
@@ -213,14 +285,12 @@ export class CanvasView {
 
   // time is in seconds since the animation started; Infinity draws the finished page.
   render(time) {
-    const { g, model } = this;
+    const { model } = this;
     const { em, oy } = this.geo;
-    const exact = model.exact;
     this.begin();
     // while the letters are forming, only the ones on screen are drawn; afterwards, all that the band holds
     const forming = time < model.end;
     const top = window.scrollY - 40, bottom = window.scrollY + window.innerHeight + 40;
-    const minPx = exact ? MIN_LINE_PX.exact : MIN_LINE_PX.flowed;
     for (const st of model.letters.concat(this.ruleLetters)) {
       const p = (time - st.start) / FORM_TIME;
       if (p <= 0) continue;
@@ -229,11 +299,8 @@ export class CanvasView {
         if (sy + reach < top || sy - reach > bottom) continue;
       } else if (!this.inBand(st)) continue;
       const hot = st.word >= 0 && st.word === this.hover; // lines and anything without a word are never "hovered"
-      this.ink(st, hot, minPx);
-      const { xy, hide } = shapeOf(st, Math.min(1, p));
-      this.strokeRuns(st, xy, hide, clamp(p / 0.05));
+      this.drawLetter(st, Math.min(1, p), hot);
     }
-    g.setLineDash([]);
-    g.globalAlpha = 1;
+    this.end();
   }
 }

@@ -35,7 +35,7 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 1. **You write HTML.** All the words live in `apps/plain/index.html`, which is also a normal, readable page at [`/boring/`](https://sanoj.dev/boring/).
 2. **The build measures it.** A headless Chrome lays the plain page out at a wide and a narrow width and saves where every word sits.
 3. **Words become waves.** Each letter comes from a set of 161 designed sine glyphs (`data/source/sine-glyphs.json`). Headings, bold, lists and links are baked in as sizes and line weights.
-4. **The browser animates the sums.** A small canvas app draws the waves frame by frame. No framework and no runtime dependencies.
+4. **The browser animates the sums.** A small canvas app draws the waves frame by frame while they move. Once a letter has formed and stopped, it is shown as a vector path (SVG) instead, so it stays as sharp as real text at any zoom. No framework and no runtime dependencies.
 
 ## What you see
 
@@ -51,13 +51,13 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 
 ## Accessible and fast
 
-- **A plain HTML twin.** Every word is also on a normal page at `/boring/`, linked near the top of the sine page. Phones get that page at the main address (`functions/_middleware.js`), so a shared link works everywhere.
+- **A plain HTML twin.** Every word is also on a normal page at `/boring/`, linked near the top of the sine page. A browser in data-saver mode (`Save-Data: on`) gets that page at the main address (`functions/_middleware.js`), so a shared link works everywhere.
 - **Reduced motion is respected.** With `prefers-reduced-motion`, the loader and the scroll animation are skipped.
 - **Checked on every push.** CI checks the blog, builds the site, runs an axe-core accessibility check and checks internal links.
-- **Smooth on big screens.** See [Smooth animation](#smooth-animation).
+- **Sharp at any zoom, smooth on phones too.** See [Smooth animation](#smooth-animation).
 
 <p align="center">
-  <img src="docs/readme/phone.png" alt="sanoj.dev on a phone: the plain HTML version of the page, in the same typeface and dark colours" width="300">
+  <img src="docs/readme/phone.png" alt="The plain HTML version of the page on a phone, in the same typeface and dark colours" width="300">
   &nbsp;&nbsp;
   <img src="docs/readme/blog.png" alt="The blog index at sanoj.dev/blog/, listing the newest notes with titles, dates and one-line summaries" width="520">
 </p>
@@ -69,7 +69,7 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 - [esbuild](https://esbuild.github.io/), only to minify the published scripts.
 - [axe-core](https://github.com/dequelabs/axe-core) for the accessibility check.
 - Chrome or Chromium to measure the page. If none is installed, the build downloads Chrome for Testing's headless shell once.
-- Published on Cloudflare Pages, with one small Pages Function for phones.
+- Published on Cloudflare Pages, with one small Pages Function for data-saver visitors.
 
 ## Run it locally
 
@@ -121,7 +121,7 @@ The build also fills the latest three notes into the home page, so a new note sh
 
 ## Smooth animation
 
-The sine page draws on a canvas that is only a little taller than the screen and follows the page as it scrolls (`BAND_MARGIN` in `apps/site/app/config.js`). The canvas is never drawn sharper than 1.5 pixels per CSS pixel (`MAX_PIXEL_RATIO`). The loader adds up only the waves that change from one frame to the next. Together these keep the animation smooth on big screens and slower computers.
+The sine page draws on a canvas that is only a little taller than the screen and follows the page as it scrolls (`BAND_MARGIN` in `apps/site/app/config.js`). The canvas is never drawn sharper than 1.5 pixels per CSS pixel (`MAX_PIXEL_RATIO`), and it only holds what is moving: once a letter has formed and stopped, it leaves the canvas and is shown as a vector path in an SVG laid over the page (`CanvasView.still()`), in the same place, colour and line width. The browser keeps those paths sharp on Retina screens, browser zoom and pinch zoom, and a page that is standing still costs almost nothing to show. The link hints do the same once their word has formed. The loader adds up only the waves that change from one frame to the next. Together these keep the animation smooth on big screens, slower computers and phones.
 
 ## Make it yours
 
@@ -156,7 +156,7 @@ content/blog/  the notes, one folder per note
 data/          the sine letters, the portraits, and the layouts the build makes
 scripts/       the build, the blog, the checks
 server/        the local dev server
-functions/     the Cloudflare Pages Function that sends phones the plain page
+functions/     the Cloudflare Pages Function that sends data-saver visitors the plain page
 assets/        fonts, favicons, images
 docs/readme/   the images in this README
 ```
