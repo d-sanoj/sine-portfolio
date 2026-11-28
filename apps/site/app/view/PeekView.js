@@ -4,7 +4,7 @@ export class PeekView {
   constructor(view) {
     this.view = view;
     this.card = document.createElement('div');
-    this.card.style.cssText = 'position:absolute;z-index:5;width:240px;aspect-ratio:4/5;border-radius:11px;overflow:hidden;pointer-events:none;background:#1a1a19;'
+    this.card.style.cssText = 'position:absolute;z-index:5;width:240px;aspect-ratio:4/5;border-radius:11px;overflow:hidden;pointer-events:none;background:#222221;'
       + 'box-shadow:0 20px 42px rgba(0,0,0,.6);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .22s ease,transform .22s ease;display:none;';
     this.img = document.createElement('img');
     this.img.alt = 'A black-and-white pencil portrait I drew: a woman with flowers in her hair, her hand resting against her cheek';

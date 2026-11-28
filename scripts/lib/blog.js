@@ -448,7 +448,7 @@ function shell(opts) {
     + '<meta name="description" content="' + esc(opts.description) + '">\n'
     + '<meta name="author" content="Sanoj">\n'
     + '<meta name="color-scheme" content="dark">\n'
-    + '<meta name="theme-color" content="#131313">\n'
+    + '<meta name="theme-color" content="#181818">\n'
     + '<link rel="canonical" href="' + esc(opts.canonical) + '">\n'
     + '<link rel="alternate" type="application/atom+xml" title="Sanoj · Blog" href="' + feed + '">\n'
     + '<meta property="og:site_name" content="Sanoj">\n'

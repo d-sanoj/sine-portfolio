@@ -1,4 +1,7 @@
 // Links: the system cursor becomes a hand over them, they light up, and a click follows them.
+// The email address is the exception: a click copies it (services/clipboard.js).
+import { isCopyLink, copyLink } from '../services/clipboard.js';
+
 export class LinkController {
   constructor(canvas, view, model, play) {
     this.canvas = canvas;
@@ -67,11 +70,13 @@ export class LinkController {
 
 // Where a link goes. Only ordinary web, mail and phone links and pages of this site are followed.
 function follow(href, anchors, em) {
-  if (href[0] === '#') { // somewhere further down this page
+  if (isCopyLink(href)) {
+    copyLink(href); // the address is copied, so it can be pasted anywhere; the mail app does not open
+  } else if (href[0] === '#') { // somewhere further down this page
     const v = anchors[href.slice(1)];
     if (v !== undefined) window.scrollTo({ top: -v * em, behavior: 'smooth' });
-  } else if (/^(mailto:|tel:)/i.test(href)) {
-    window.location.href = href; // the mail or phone app opens; the page stays
+  } else if (/^tel:/i.test(href)) {
+    window.location.href = href; // the phone app opens; the page stays
   } else if (/^https?:/i.test(href)) {
     window.open(href, '_blank', 'noopener'); // other sites open in a new tab
   } else if (!/^[a-z][a-z0-9+.-]*:/i.test(href)) {

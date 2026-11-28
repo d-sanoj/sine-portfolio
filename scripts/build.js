@@ -97,6 +97,8 @@ function hintWord(text, file, shift) {
 }
 hintWord('click', 'click-word.json', (i) => (i === 0 ? 0 : 0.1)); // everything after the "c" moves right
 hintWord('boring text version', 'boring-word.json', (i) => 0.03 * i); // shown below the link to the plain page (HINT.words in apps/site/app/config.js)
+hintWord('click to copy', 'copy-word.json', (i) => (i === 0 ? 0 : 0.1 + 0.03 * i)); // shown below the email address, which copies itself (HINT.words)
+hintWord('copied', 'copied-word.json', (i) => 0.03 * i); // ... and once it has been copied (HINT.copiedUrl)
 
 if (process.argv.includes('--dist')) {
   await makeDist({ classic: process.argv.includes('--classic'), minify: !process.argv.includes('--no-minify') });
