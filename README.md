@@ -51,7 +51,7 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 
 ## Accessible and fast
 
-- **A plain HTML twin.** Every word is also on a normal page at `/boring/`, linked near the top of the sine page. A browser in data-saver mode (`Save-Data: on`) gets that page at the main address (`functions/_middleware.js`), so a shared link works everywhere.
+- **A plain HTML twin.** Every word is also on a normal page at `/boring/`, linked near the top of the sine page. Every device, phones included, gets the sine page at the main address.
 - **Reduced motion is respected.** With `prefers-reduced-motion`, the loader and the scroll animation are skipped.
 - **Checked on every push.** CI checks the blog, builds the site, runs an axe-core accessibility check and checks internal links.
 - **Sharp at any zoom, smooth on phones too.** See [Smooth animation](#smooth-animation).
@@ -69,7 +69,7 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 - [esbuild](https://esbuild.github.io/), only to minify the published scripts.
 - [axe-core](https://github.com/dequelabs/axe-core) for the accessibility check.
 - Chrome or Chromium to measure the page. If none is installed, the build downloads Chrome for Testing's headless shell once.
-- Published on Cloudflare Pages, with one small Pages Function for data-saver visitors.
+- Published on Cloudflare Pages as plain static files.
 
 ## Run it locally
 
@@ -156,7 +156,6 @@ content/blog/  the notes, one folder per note
 data/          the sine letters, the portraits, and the layouts the build makes
 scripts/       the build, the blog, the checks
 server/        the local dev server
-functions/     the Cloudflare Pages Function that sends data-saver visitors the plain page
 assets/        fonts, favicons, images
 docs/readme/   the images in this README
 ```
