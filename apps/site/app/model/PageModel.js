@@ -67,7 +67,7 @@ export class PageModel {
 // themselves carry no text — they are sine letters — so the name comes from the href.)
 function labelFor(href) {
   if (href[0] === '#') return 'Back to top';
-  if (/^mailto:/i.test(href)) return `Email ${href.slice(7)}`;
+  if (/^mailto:/i.test(href)) return `Copy email address ${href.slice(7)}`; // a click copies it (services/clipboard.js)
   if (href === '../blog/') return 'Blog';
   const post = /^\.\.\/blog\/([\w-]+)\/$/.exec(href);
   if (post) {
