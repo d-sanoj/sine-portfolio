@@ -5,6 +5,7 @@
 // The links drawn in sine waves get invisible anchors over them too, so the browser's own link behaviour works on them: right-click
 // to open in a new tab, middle-click, and the keyboard. The anchors carry no text of their own — what you see is still only sine waves.
 import { LINK_YELLOW } from '../config.js';
+import { isCopyLink, copyLink } from '../services/clipboard.js';
 
 export class RealTextView {
   constructor(view, model) {
@@ -68,6 +69,7 @@ export class RealTextView {
       a.setAttribute('aria-label', l.label || l.href);
       a.style.cssText = 'position:absolute;background:transparent;';
       if (/^https?:/i.test(l.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+      if (isCopyLink(l.href)) a.addEventListener('click', (e) => { e.preventDefault(); copyLink(l.href); }); // the email address copies itself
       this.root.appendChild(a);
       this.linkAnchors.push({ el: a, box: l.box });
     }

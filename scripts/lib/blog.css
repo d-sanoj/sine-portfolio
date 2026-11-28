@@ -8,13 +8,13 @@
 }
 
 :root {
-  --bg: #131313;
+  --bg: #181818;
   --ink: #ebe8e1;
   --muted: #97948d;
   --line: #2b2b29;
   --accent: #c9dcee;
   --yellow: #f2c14e;
-  --card: #1c1c1b;
+  --card: #222221;
 }
 
 * { box-sizing: border-box; }
@@ -123,7 +123,7 @@ p { margin: 1.1rem 0 0; max-width: 38em; }
 code {
   font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
   font-size: 0.86em;
-  background: #222220;
+  background: #2a2a28;
   padding: 0.08em 0.35em;
   border-radius: 0.25em;
 }

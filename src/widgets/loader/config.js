@@ -8,7 +8,7 @@ export const UNFORM_TIME = 0.65; // seconds for it to dissolve back to a circle 
 export const MIN_SHOW = 0; // the loader stays at least this long (seconds), then leaves on a finished portrait
 export const FADE_TIME = 0.55; // seconds the loader takes to fade away
 
-export const BACKGROUND = '#131313';
+export const BACKGROUND = '#181818';
 export const INK = '#ffffff'; // the lines of the portrait are white
 export const MAX_FRACTION = { w: 0.96, h: 0.96 }; // the portrait fills the screen, leaving this much of it as a margin
 export const CURVE_POINTS = 16384; // how finely the finished portrait is drawn (points along its curve)
