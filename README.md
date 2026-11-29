@@ -46,7 +46,7 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 - **Press <kbd>Space</kbd> to replay** the animation.
 
 <p align="center">
-  <img src="docs/readme/link-hint.png" alt="The finished home page. The pointer is over the accessible-content link, and the words 'boring text version' have formed under its underline in small yellow sine letters" width="720">
+  <img src="docs/readme/link-hint.png" alt="The finished home page, with the words 'boring text version' formed under the accessible-content link's underline in small yellow sine letters" width="720">
 </p>
 
 ## Accessible and fast
