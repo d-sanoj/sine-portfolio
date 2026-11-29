@@ -57,7 +57,7 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 - **Sharp at any zoom, smooth on phones too.** See [Smooth animation](#smooth-animation).
 
 <p align="center">
-  <img src="docs/readme/phone.png" alt="The plain HTML version of the page on a phone, in the same typeface and dark colours" width="300">
+  <img src="docs/readme/phone.png" alt="The sine page on a phone — the same animated letters as on a desktop, no separate mobile version" width="300">
   &nbsp;&nbsp;
   <img src="docs/readme/blog.png" alt="The blog index at sanoj.dev/blog/, listing the newest notes with titles, dates and one-line summaries" width="520">
 </p>
@@ -122,6 +122,8 @@ The build also fills the latest three notes into the home page, so a new note sh
 ## Smooth animation
 
 The sine page draws on a canvas that is only a little taller than the screen and follows the page as it scrolls (`BAND_MARGIN` in `apps/site/app/config.js`). The canvas is never drawn sharper than 1.5 pixels per CSS pixel (`MAX_PIXEL_RATIO`), and it only holds what is moving: once a letter has formed and stopped, it leaves the canvas and is shown as a vector path in an SVG laid over the page (`CanvasView.still()`), in the same place, colour and line width. The browser keeps those paths sharp on Retina screens, browser zoom and pinch zoom, and a page that is standing still costs almost nothing to show. The link hints do the same once their word has formed. The loader adds up only the waves that change from one frame to the next. Together these keep the animation smooth on big screens, slower computers and phones.
+
+Phones get the same page, not a cut-down one: there is no separate mobile version and no redirect — the sine page is the default on every device, and the portrait loader, the hints and the right-click behaviour all work the same way there. It only stays smooth because the canvas stays small and still letters leave it, as above: on a 390 px phone viewport, scrolling went from about 15 to about 28 frames a second under 4× CPU throttling in a software-rendered browser (not checked on a real phone).
 
 ## Make it yours
 
