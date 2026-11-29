@@ -1,0 +1,86 @@
+Unused files (63)
+apps/designer/app/config.js                            
+apps/designer/app/controller/EditorPointerController.js
+apps/designer/app/controller/FileController.js         
+apps/designer/app/controller/PreviewController.js      
+apps/designer/app/controller/RefreshController.js      
+apps/designer/app/controller/ToolbarController.js      
+apps/designer/app/controller/TraceController.js        
+apps/designer/app/main.js                              
+apps/designer/app/model/anchors.js                     
+apps/designer/app/model/DesignerModel.js               
+apps/designer/app/model/exportData.js                  
+apps/designer/app/model/glyphFit.js                    
+apps/designer/app/services/files.js                    
+apps/designer/app/services/storage.js                  
+apps/designer/app/services/tracer.js                   
+apps/designer/app/view/Canvases.js                     
+apps/designer/app/view/ChromeView.js                   
+apps/designer/app/view/dom.js                          
+apps/designer/app/view/EditorView.js                   
+apps/designer/app/view/PreviewView.js                  
+apps/measure/app/config.js                             
+apps/measure/app/main.js                               
+apps/measure/app/services/measurePage.js               
+apps/measure/app/services/save.js                      
+apps/measure/app/view/log.js                           
+apps/portraits/app/config.js                           
+apps/portraits/app/controller/TraceController.js       
+apps/portraits/app/main.js                             
+apps/portraits/app/model/PortraitModel.js              
+apps/portraits/app/services/contours.js                
+apps/portraits/app/services/fitPortrait.js             
+apps/portraits/app/services/image.js                   
+apps/portraits/app/services/lineArt.js                 
+apps/portraits/app/services/morphology.js              
+apps/portraits/app/services/regions.js                 
+apps/portraits/app/services/save.js                    
+apps/portraits/app/services/skeleton.js                
+apps/portraits/app/view/GalleryView.js                 
+apps/site/app/config.js                                
+apps/site/app/controller/GatherController.js           
+apps/site/app/controller/HintController.js             
+apps/site/app/controller/LinkController.js             
+apps/site/app/controller/PlayController.js             
+apps/site/app/controller/ScrollController.js           
+apps/site/app/main.js                                  
+apps/site/app/model/Gather.js                          
+apps/site/app/model/Letter.js                          
+apps/site/app/model/PageModel.js                       
+apps/site/app/services/clipboard.js                    
+apps/site/app/services/pageLoader.js                   
+apps/site/app/view/CanvasView.js                       
+apps/site/app/view/HintView.js                         
+apps/site/app/view/PeekView.js                         
+apps/site/app/view/RealTextView.js                     
+scripts/check-compact.js                               
+scripts/make-favicon.js                                
+src/widgets/loader/config.js                           
+src/widgets/loader/controller/LoaderController.js      
+src/widgets/loader/index.js                            
+src/widgets/loader/main.js                             
+src/widgets/loader/model/PortraitSet.js                
+src/widgets/loader/model/Timeline.js                   
+src/widgets/loader/view/PortraitView.js                
+Unused devDependencies (1)
+axe-core  package.json:18:6
+Unused exports (17)
+findChrome        function  scripts/lib/chrome.js:79:23         
+decodeGif         function  scripts/lib/gif.js:110:17           
+pngSize           function  scripts/lib/gif.js:218:17           
+gifSize           function  scripts/lib/gif.js:223:17           
+jpegSize          function  scripts/lib/gif.js:229:17           
+parseFrontMatter  function  scripts/lib/markdown.js:29:17       
+parseBlocks       function  scripts/lib/markdown.js:227:17      
+homeStamp         function  scripts/lib/measure-run.js:21:17    
+clamp                       src/core/animate/morph.js:6:14      
+ease                        src/core/animate/morph.js:7:14      
+shape             function  src/core/animate/morph.js:14:17     
+buildCurve        function  src/core/animate/morph.js:107:17    
+PageCanvas                  src/core/index.js:10:10             
+PageCanvas                  src/core/render/page-canvas.js:31:14
+N                           src/core/sine/fit.js:5:14           
+BRIDGE                      src/core/sine/fit.js:87:14          
+RUN                         src/core/sine/fit.js:94:14          
+Configuration hints (1)
+. (root)    .  Create knip.json configuration file, and add entry and/or refine project files (63 unused files)

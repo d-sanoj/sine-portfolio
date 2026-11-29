@@ -1,0 +1,29 @@
+Unused devDependencies (1)
+axe-core  package.json:18:6
+Unused exports (24)
+UPPER                       apps/designer/app/config.js:6:14                
+DIGITS                      apps/designer/app/config.js:8:14                
+PUNCT                       apps/designer/app/config.js:9:14                
+SYMBOLS                     apps/designer/app/config.js:12:14               
+FIT                         apps/portraits/app/services/fitPortrait.js:5:14 
+frameOf           function  apps/portraits/app/services/fitPortrait.js:15:17
+normalise         function  apps/portraits/app/services/fitPortrait.js:23:17
+DEFAULT_PARAMS              apps/portraits/app/services/lineArt.js:10:14    
+REGIONS                     apps/portraits/app/services/regions.js:9:14     
+addressOf                   apps/site/app/services/clipboard.js:16:14       
+isPhone                     apps/site/app/services/pageLoader.js:11:14      
+H                           apps/site/app/view/HintView.js:9:23             
+findChrome        function  scripts/lib/chrome.js:79:23                     
+decodeGif         function  scripts/lib/gif.js:110:17                       
+pngSize           function  scripts/lib/gif.js:218:17                       
+gifSize           function  scripts/lib/gif.js:223:17                       
+jpegSize          function  scripts/lib/gif.js:229:17                       
+parseFrontMatter  function  scripts/lib/markdown.js:29:17                   
+parseBlocks       function  scripts/lib/markdown.js:227:17                  
+homeStamp         function  scripts/lib/measure-run.js:21:17                
+N                           src/core/sine/fit.js:5:14                       
+BRIDGE                      src/core/sine/fit.js:87:14                      
+RUN                         src/core/sine/fit.js:94:14                      
+BACKGROUND                  src/widgets/loader/config.js:11:14              
+Configuration hints (1)
+server/dev-server.js    knip.json  Remove redundant entry pattern
