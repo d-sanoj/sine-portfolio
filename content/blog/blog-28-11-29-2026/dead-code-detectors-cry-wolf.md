@@ -150,7 +150,7 @@ There is a coda to this from other people's measurements. Google's Sensenmann sy
 
 ## The skill: dead-code-hunt
 
-I turned the workflow from this experiment into a skill, [dead-code-hunt](https://github.com/d-sanoj/claude-skills/tree/skill/dead-code-hunt/dead-code-hunt), in the skills repo. It does the mechanical part deterministically and leaves the judgement to you:
+I turned the workflow from this experiment into a skill, [dead-code-hunt](https://github.com/d-sanoj/claude-skills/tree/main/dead-code-hunt), in the skills repo. It does the mechanical part deterministically and leaves the judgement to you:
 
 ```bash
 python3 scripts/dead-code-hunt.py audit . --tool vulture --vulture-paths app --min-confidence 60 --json report.json
@@ -179,4 +179,4 @@ Second, the numbers are mine: three small repos, two tools, one afternoon. A lar
 - Vulture documentation — [pypi.org/project/vulture](https://pypi.org/project/vulture/) (confidence levels, whitelists, `--ignore-decorators`, and the advice to re-run after each deletion).
 - Google Testing Blog, "Sensenmann: Code Deletion at Scale" — [testing.googleblog.com](https://testing.googleblog.com/2023/04/sensenmann-code-deletion-at-scale.html) (April 28, 2023; over 1,000 deletion changelists a week, nearly 5% of all C++ at Google).
 - Repowise, "TypeScript unused exports: what 52 popular TS repos carry" — [dev.to](https://dev.to/repowise/typescript-unused-exports-what-52-popular-ts-repos-carry-and-how-to-clean-yours-with-knip-52j3) (November 2026; knip on repomix at one commit: 113 "unused" files, none actually dead, and 16 unused exports, 12 of which were actually used).
-- The experiment data behind this post — the raw knip and vulture outputs and the triage script — is attached to the post as downloads: [knip-sine-raw.txt](knip-sine-raw.txt), [knip-sine-configured.txt](knip-sine-configured.txt), [knip-sine-paths.txt](knip-sine-paths.txt), [vulture-retriever.txt](vulture-retriever.txt), [vulture-jokeGPT.txt](vulture-jokeGPT.txt), [dead-code-triage.py](dead-code-triage.py). The skill is [dead-code-hunt](https://github.com/d-sanoj/claude-skills/tree/skill/dead-code-hunt/dead-code-hunt).
+- The experiment data behind this post — the raw knip and vulture outputs and the triage script — is attached to the post as downloads: [knip-sine-raw.txt](knip-sine-raw.txt), [knip-sine-configured.txt](knip-sine-configured.txt), [knip-sine-paths.txt](knip-sine-paths.txt), [vulture-retriever.txt](vulture-retriever.txt), [vulture-jokeGPT.txt](vulture-jokeGPT.txt), [dead-code-triage.py](dead-code-triage.py). The skill is [dead-code-hunt](https://github.com/d-sanoj/claude-skills/tree/main/dead-code-hunt).
