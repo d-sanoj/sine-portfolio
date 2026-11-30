@@ -90,20 +90,49 @@ export class Gather {
 
   // What is on screen t seconds in:
   //   circles: [{ st, c: [x, v, radius], w: boldness, a: opacity, k: colour }]  the ring, beads in flight
+  //     an arc of the ring carries arc: [a0, a1], the page angles it spans (see below)
   //   formed:  [{ st, p }]  letters whose circle has landed, p (0..1) how far they have formed
   at(t) {
     const circles = [], formed = [];
     const [cx, cv] = this.centre;
     const R = this.R;
     const rs = this.squeeze(t);
-    // the circle itself, until it turns into its beads
+    const sq = rs / R; // how far the circle has drawn in
+    // the circle itself, until it turns into its beads: it does not fade away — it breaks
+    // into arcs, one per bead, and each arc shortens and slides into its bead, so the ring
+    // becomes the ring of beads
     const turn = clamp(t / (GATHER_HOLD * 0.9));
-    if (turn < 1 && this.rep) circles.push({ st: this.rep, c: [cx, cv, rs], w: 1, a: 1 - easeIn(turn), k: 0 });
+    if (turn < 1 && this.rep) {
+      const shrink = easeIn(turn);
+      // the beads' angles, in order, so the arcs tile the ring: each arc runs to the midpoints
+      // between its bead and its neighbours. A bead sits at its ring angle, or at the angle of
+      // the coloured circle the loader handed over for it.
+      const TAU = 2 * Math.PI;
+      const arcs = this.pieces.map((p) => {
+        const dot = p.dot;
+        return { ang: dot ? dot.angle : p.ring, beadR: dot ? Math.hypot(dot.x - cx, dot.v - cv) * sq : rs };
+      }).sort((a, b) => a.ang - b.ang);
+      // the distinct angles, in order: beads sharing an angle share their arc, and each
+      // arc runs to the midpoints with the nearest beads at a different angle
+      const distinct = [...new Set(arcs.map((a) => a.ang))];
+      const m = distinct.length;
+      for (const a of arcs) {
+        const k = distinct.indexOf(a.ang);
+        const prev = distinct[(k - 1 + m) % m], next = distinct[(k + 1) % m];
+        // the distance to each neighbour, going round; one bead alone owns the whole ring
+        const dPrev = m === 1 ? TAU : (((a.ang - prev) % TAU) + TAU) % TAU;
+        const dNext = m === 1 ? TAU : (((next - a.ang) % TAU) + TAU) % TAU;
+        // from the midpoint with the previous bead to the midpoint with the next: at the
+        // start the arcs tile the whole ring, and each one contracts onto its bead
+        const left = a.ang - (dPrev / 2) * (1 - shrink), right = a.ang + (dNext / 2) * (1 - shrink);
+        if (right <= left) continue;
+        circles.push({ st: this.rep, c: [cx, cv, mix(rs, a.beadR, shrink)], arc: [left, right], w: 1, a: 1, k: 0 });
+      }
+    }
     // a shock ring ripples out from the pop
     const sh = clamp((t - GATHER_HOLD) / 0.45);
     if (sh > 0 && sh < 1 && this.rep) circles.push({ st: this.rep, c: [cx, cv, mix(R * SQUEEZE, R * 1.55, easeOut(sh))], w: 1, a: 0.45 * (1 - sh), k: 0 });
     const r0 = R * BEAD;
-    const sq = rs / R; // how far the circle has drawn in
     for (const p of this.pieces) {
       if (t >= p.land) { formed.push({ st: p.st, p: (t - p.land) / FORM_TIME }); continue; }
       const dot = p.dot, from = dot ? dot.rgb : null;

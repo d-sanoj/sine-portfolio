@@ -231,14 +231,27 @@ export class CanvasView {
   // The letters arriving: the loader's circle has popped into beads that fly to their places.
   //   circles: [{ st, c: [x, v, r], w, a, k }]  the circle (page ems), its line weight (1 = normal), its
   //            opacity, and how far it is from the loader's colour (k = 0) to its letter's own (k = 1).
-  //            `st` lends it a line pattern and a colour.
+  //            `st` lends it a line pattern and a colour. A circle with arc: [a0, a1] is an arc
+  //            of the ring, drawn plain over those page angles (v up, so they flip on the canvas).
   //   formed:  [{ st, p }]  letters whose bead has landed; p (0..1) is how far they have formed
   // Lines (underlines, rules) are circles and formed letters too.
   renderGather({ circles, formed }) {
     const { g } = this;
     this.begin();
     for (const { st, p } of formed) this.drawLetter(st, Math.min(1, p));
-    for (const { st, c: [x, v, r], w: weight, a, k = 1, solid = 0, from = LOADER_INK } of circles) {
+    for (const { st, c: [x, v, r], w: weight, a, k = 1, solid = 0, from = LOADER_INK, arc = null } of circles) {
+      if (arc) { // an arc of the ring, breaking into its bead
+        const { em, ox, oy } = this.geo;
+        this.ink(st, false);
+        if (k < 1) g.strokeStyle = blend(from, this.colorOf(st), k);
+        g.lineWidth *= weight;
+        g.globalAlpha = a;
+        g.setLineDash([]);
+        g.beginPath();
+        g.arc(ox + x * em, oy - v * em, r * em, -arc[1], -arc[0]);
+        g.stroke();
+        continue;
+      }
       // the same circle the morph starts from: the position wave plus the strongest wave
       const t1 = st.terms[1];
       const xy = Sine.trace([[0, Math.hypot(x, v), Math.atan2(v, x)], [t1[0], r, t1[2]]], st.M);
