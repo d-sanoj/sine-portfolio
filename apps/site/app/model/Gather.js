@@ -3,8 +3,10 @@
 // ring of beads. Each bead then sets off at its own random moment, along its own curved path,
 // springing past its place and back by its own amount, so they pop into place one by one, like
 // popcorn. The moment a bead lands, its letter starts forming from it. Lines (underlines, rules)
-// come from the same circle: each is a bead too, and stretches into its line once it lands. A shock ring ripples out
-// as the circle pops. A few beads are bolder in flight; all return to the normal line as they land.
+// come from the same circle: each is a bead too, and stretches into its line once it lands.
+// A few beads are bolder in flight; all return to the normal line as they land.
+// Nothing fades: the ring becomes the beads, the beads are there from the start, and a letter
+// appears at full strength the moment it starts forming.
 // No drawing and no time in here: given the time, it says where every circle is.
 import { FORM_TIME } from '../config.js';
 import { GATHER_HOLD, GATHER_SCATTER, GATHER_FLIGHT, GATHER_BOLD, LINE_SEED } from '../config.js';
@@ -91,6 +93,8 @@ export class Gather {
   // What is on screen t seconds in:
   //   circles: [{ st, c: [x, v, radius], w: boldness, a: opacity, k: colour }]  the ring, beads in flight
   //     an arc of the ring carries arc: [a0, a1], the page angles it spans (see below)
+  //     a solid coloured disc carries solid: how much of it is left, as a share of its radius
+  //     (the view shrinks it into the ring; it never fades). Every circle is fully opaque.
   //   formed:  [{ st, p }]  letters whose circle has landed, p (0..1) how far they have formed
   at(t) {
     const circles = [], formed = [];
@@ -129,9 +133,6 @@ export class Gather {
         circles.push({ st: this.rep, c: [cx, cv, mix(rs, a.beadR, shrink)], arc: [left, right], w: 1, a: 1, k: 0 });
       }
     }
-    // a shock ring ripples out from the pop
-    const sh = clamp((t - GATHER_HOLD) / 0.45);
-    if (sh > 0 && sh < 1 && this.rep) circles.push({ st: this.rep, c: [cx, cv, mix(R * SQUEEZE, R * 1.55, easeOut(sh))], w: 1, a: 0.45 * (1 - sh), k: 0 });
     const r0 = R * BEAD;
     for (const p of this.pieces) {
       if (t >= p.land) { formed.push({ st: p.st, p: (t - p.land) / FORM_TIME }); continue; }
@@ -143,8 +144,9 @@ export class Gather {
           const f = t < GATHER_HOLD ? sq : SQUEEZE;
           circles.push({ st: p.st, c: [cx + (dot.x - cx) * f + shiver, cv + (dot.v - cv) * f, dot.r * f], w: 1, a: 1, k: 0, solid: 1, from });
         } else {
+          // the bead is the ring's segment, so it is there at full strength from the start
           const rr = t < GATHER_HOLD ? rs : R * SQUEEZE;
-          circles.push({ st: p.st, c: [cx + (rr + shiver) * Math.cos(p.ring), cv + (rr + shiver) * Math.sin(p.ring), r0], w: 1, a: easeIn(turn), k: 0 });
+          circles.push({ st: p.st, c: [cx + (rr + shiver) * Math.cos(p.ring), cv + (rr + shiver) * Math.sin(p.ring), r0], w: 1, a: 1, k: 0 });
         }
         continue;
       }
@@ -163,7 +165,7 @@ export class Gather {
         w: mix(p.bold, 1, easeOut(clamp(u * 1.15))),
         a: 1,
         k: easeOut(clamp(u * 1.5)), // the colour of the loader's circle (or of its coloured circle) turns into the letter's own
-        ...(dot ? { solid: 1 - easeOut(clamp(u * 2.2)), from } : {}), // the solid coloured circle opens into the letter's ring
+        ...(dot ? { solid: 1 - easeOut(clamp(u * 2.2)), from } : {}), // the solid coloured circle shrinks into the letter's ring
       });
     }
     return { circles, formed };
