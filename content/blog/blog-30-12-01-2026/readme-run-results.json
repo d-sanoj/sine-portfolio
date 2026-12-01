@@ -1,0 +1,967 @@
+{
+  "measured": "2026-12-01",
+  "checker": "readme-run.py 0.1.0",
+  "method": "each README run twice per block: in order (shared namespace, top to bottom) and standalone (fresh namespace per block)",
+  "repos": {
+    "xmltodict": {
+      "file": "/tmp/readme-corpus/xmltodict/README.md",
+      "passed": 0,
+      "total": 9,
+      "examples_passed_in_order": 19,
+      "examples_total": 25,
+      "examples_passed_standalone": 11,
+      "examples_total_standalone": 25,
+      "plain_blocks_listed": 1,
+      "blocks": [
+        {
+          "line": 7,
+          "block": 0,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 1 (in order)\", line 1, in block 1 (in order)\nFailed example:\n    print(json.dumps(xmltodict.parse(\"\"\"\n     <mydocument has=\"an attribute\">\n       <and>\n         <many>elements</many>\n         <many>more elements</many>\n       </and>\n       <plus a=\"complex\">\n         element as well\n       </plus>\n     </mydocument>\n     \"\"\"), indent=4))\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 1 (in order)[0]>\", line 1, in <module>\n        print(json.dumps(xmltodict.parse(\"\"\"\n              ^^^^\n    NameError: name 'json' is not defined. Did you forget to import 'json'\n",
+          "inorder": {
+            "attempted": 1,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 1,
+          "failed": 1,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'json' is never imported or defined in the README",
+          "standalone": {
+            "attempted": 1,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 40,
+          "block": 1,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 2 (in order)\", line 10, in block 2 (in order)\nFailed example:\n    xmltodict.parse(xml, process_namespaces=True) == {\n        'http://defaultns.com/:root': {\n            'http://defaultns.com/:x': '1',\n            'http://a.com/:y': '2',\n            'http://b.com/:z': '3',\n        }\n    }\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 2 (in order)[1]>\", line 1, in <module>\n        xmltodict.parse(xml, process_namespaces=True) == {\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n",
+          "inorder": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 1,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'xmltodict' is not imported yet at this point -- the README first imports it in a later section",
+          "standalone": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 62,
+          "block": 2,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 3 (in order)\", line 5, in block 3 (in order)\nFailed example:\n    xmltodict.parse(xml, process_namespaces=True, namespaces=namespaces) == {\n        'root': {\n            'x': '1',\n            'ns_a:y': '2',\n            'http://b.com/:z': '3',\n        },\n    }\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 3 (in order)[1]>\", line 1, in <module>\n        xmltodict.parse(xml, process_namespaces=True, namespaces=namespaces) == {\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n",
+          "inorder": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 1,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'xmltodict' is not imported yet at this point -- the README first imports it in a later section",
+          "standalone": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 81,
+          "block": 3,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 4 (in order)\", line 5, in block 4 (in order)\nFailed example:\n    xmltodict.parse(GzipFile('discogs_artists.xml.gz'),\n        item_depth=2, item_callback=handle_artist)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 4 (in order)[1]>\", line 1, in <module>\n        xmltodict.parse(GzipFile('discogs_artists.xml.gz'),\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n",
+          "inorder": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 1,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'xmltodict' is not imported yet at this point -- the README first imports it in a later section",
+          "standalone": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 134,
+          "block": 4,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 5 (in order)\", line 7, in block 5 (in order)\nFailed example:\n    print(unparse(mydict, pretty=True))\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 5 (in order)[1]>\", line 1, in <module>\n        print(unparse(mydict, pretty=True))\n              ^^^^^^^\n    NameError: name 'unparse' is not defined\n",
+          "inorder": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 1,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'unparse' is never imported or defined in the README",
+          "standalone": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 151,
+          "block": 5,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 6 (in order)\", line 10, in block 6 (in order)\nFailed example:\n    print(xmltodict.unparse(mydict, pretty=True))\nExpected:\n    <?xml version=\"1.0\" encoding=\"utf-8\"?>\n    <text stroke=\"2\" color=\"red\">This is a test</text>\nGot:\n    <?xml version=\"1.0\" encoding=\"utf-8\"?>\n    <text color=\"red\" stroke=\"2\">This is a test</text>\n",
+          "inorder": {
+            "attempted": 3,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 3,
+          "failed": 1,
+          "note": "",
+          "mode": "stale output",
+          "why": "the code ran but the shown output no longer matches",
+          "standalone": {
+            "attempted": 3,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 168,
+          "block": 6,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 7 (standalone)\", line 9, in block 7 (standalone)\nFailed example:\n    print(xmltodict.unparse(mydict, pretty=True))\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 7 (standalone)[1]>\", line 1, in <module>\n        print(xmltodict.unparse(mydict, pretty=True))\n              ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n**********************************************************************\nFile \"block 7 (standalone)\", line 15, in block 7 (standalone)\nFailed example:\n    print(xmltodict.unparse(mydict, pretty=True, expand_iter=\"coord\"))\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 7 (standalone)[2]>\", line 1, in <module>\n        print(xmltodict.unparse(mydict, pretty=True, expand_iter=\"coord\"))\n              ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n",
+          "inorder": {
+            "attempted": 3,
+            "failed": 0,
+            "note": "whitespace-only difference: output matches once tabs and spaces are treated the same"
+          },
+          "attempted": 3,
+          "failed": 0,
+          "note": "whitespace-only difference: output matches once tabs and spaces are treated the same",
+          "standalone": {
+            "attempted": 3,
+            "failed": 2,
+            "note": ""
+          },
+          "mode": "needs earlier context",
+          "why": "'xmltodict' is defined in an earlier block",
+          "standalone_only": true
+        },
+        {
+          "line": 254,
+          "block": 7,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 8 (standalone)\", line 3, in block 8 (standalone)\nFailed example:\n    xmltodict.parse(xml, force_cdata=('b', 'd'))\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 8 (standalone)[1]>\", line 1, in <module>\n        xmltodict.parse(xml, force_cdata=('b', 'd'))\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n**********************************************************************\nFile \"block 8 (standalone)\", line 7, in block 8 (standalone)\nFailed example:\n    xmltodict.parse(xml, force_cdata=True)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 8 (standalone)[2]>\", line 1, in <module>\n        xmltodict.parse(xml, force_cdata=True)\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n**********************************************************************\nFile \"block 8 (standalone)\", line 13, in block 8 (standalone)\nFailed example:\n    xmltodict.parse(xml, force_cdata=should_force_cdata)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 8 (standalone)[4]>\", line 1, in <module>\n        xmltodict.parse(xml, force_cdata=should_force_cdata)\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n",
+          "inorder": {
+            "attempted": 5,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 5,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 5,
+            "failed": 3,
+            "note": ""
+          },
+          "mode": "needs earlier context",
+          "why": "'xmltodict' is defined in an earlier block",
+          "standalone_only": true
+        },
+        {
+          "line": 275,
+          "block": 8,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 9 (standalone)\", line 3, in block 9 (standalone)\nFailed example:\n    xmltodict.parse(xml, force_list=('b',))\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 9 (standalone)[1]>\", line 1, in <module>\n        xmltodict.parse(xml, force_list=('b',))\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n**********************************************************************\nFile \"block 9 (standalone)\", line 7, in block 9 (standalone)\nFailed example:\n    xmltodict.parse(xml, force_list=True)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 9 (standalone)[2]>\", line 1, in <module>\n        xmltodict.parse(xml, force_list=True)\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n**********************************************************************\nFile \"block 9 (standalone)\", line 13, in block 9 (standalone)\nFailed example:\n    xmltodict.parse(xml, force_list=should_force_list)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 9 (standalone)[4]>\", line 1, in <module>\n        xmltodict.parse(xml, force_list=should_force_list)\n        ^^^^^^^^^\n    NameError: name 'xmltodict' is not defined\n",
+          "inorder": {
+            "attempted": 5,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 5,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 5,
+            "failed": 3,
+            "note": ""
+          },
+          "mode": "needs earlier context",
+          "why": "'xmltodict' is defined in an earlier block",
+          "standalone_only": true
+        }
+      ]
+    },
+    "humanize": {
+      "file": "/tmp/readme-corpus/humanize/README.md",
+      "passed": 8,
+      "total": 12,
+      "examples_passed_in_order": 61,
+      "examples_total": 62,
+      "examples_passed_standalone": 50,
+      "examples_total_standalone": 62,
+      "plain_blocks_listed": 0,
+      "blocks": [
+        {
+          "line": 77,
+          "block": 0,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 6,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 6,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 6,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 93,
+          "block": 1,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 9,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 9,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 9,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 114,
+          "block": 2,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 6,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 6,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 6,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 130,
+          "block": 3,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 3,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 3,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 3,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 137,
+          "block": 4,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 5 (standalone)\", line 1, in block 5 (standalone)\nFailed example:\n    delta = dt.timedelta(milliseconds=4)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 5 (standalone)[0]>\", line 1, in <module>\n        delta = dt.timedelta(milliseconds=4)\n                ^^\n    NameError: name 'dt' is not defined\n**********************************************************************\nFile \"block 5 (standalone)\", line 2, in block 5 (standalone)\nFailed example:\n    humanize.naturaldelta(delta)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 5 (standalone)[1]>\", line 1, in <module>\n        humanize.naturaldelta(delta)\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n**********************************************************************\nFile \"block 5 (standalone)\", line 4, in block 5 (standalone)\nFailed example:\n    humanize.naturaldelta(delta, minimum_unit=\"milliseconds\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 5 (standalone)[2]>\", line 1, in <module>\n        humanize.naturaldelta(delta, minimum_unit=\"milliseconds\")\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n**********************************************************************\nFile \"block 5 (standalone)\", line 6, in block 5 (standalone)\nFailed example:\n    humanize.naturaldelta(delta, minimum_unit=\"microseconds\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 5 (standalone)[3]>\", line 1, in <module>\n        humanize.naturaldelta(delta, minimum_unit=\"microseconds\")\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n",
+          "inorder": {
+            "attempted": 4,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 4,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 4,
+            "failed": 4,
+            "note": ""
+          },
+          "mode": "needs earlier context",
+          "why": "'dt' is defined in an earlier block",
+          "standalone_only": true
+        },
+        {
+          "line": 147,
+          "block": 5,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 6 (standalone)\", line 1, in block 6 (standalone)\nFailed example:\n    humanize.naturaltime(delta)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 6 (standalone)[0]>\", line 1, in <module>\n        humanize.naturaltime(delta)\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n**********************************************************************\nFile \"block 6 (standalone)\", line 3, in block 6 (standalone)\nFailed example:\n    humanize.naturaltime(delta, minimum_unit=\"milliseconds\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 6 (standalone)[1]>\", line 1, in <module>\n        humanize.naturaltime(delta, minimum_unit=\"milliseconds\")\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n**********************************************************************\nFile \"block 6 (standalone)\", line 5, in block 6 (standalone)\nFailed example:\n    humanize.naturaltime(delta, minimum_unit=\"microseconds\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 6 (standalone)[2]>\", line 1, in <module>\n        humanize.naturaltime(delta, minimum_unit=\"microseconds\")\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n",
+          "inorder": {
+            "attempted": 3,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 3,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 3,
+            "failed": 3,
+            "note": ""
+          },
+          "mode": "needs earlier context",
+          "why": "'humanize' is defined in an earlier block",
+          "standalone_only": true
+        },
+        {
+          "line": 158,
+          "block": 6,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 4,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 4,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 4,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 170,
+          "block": 7,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 6,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 6,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 6,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 186,
+          "block": 8,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 7,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 7,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 7,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 206,
+          "block": 9,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 7,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 7,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 7,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 221,
+          "block": 10,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 11 (standalone)\", line 1, in block 11 (standalone)\nFailed example:\n    _t = humanize.i18n.activate(\"tr_TR\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 11 (standalone)[0]>\", line 1, in <module>\n        _t = humanize.i18n.activate(\"tr_TR\")\n             ^^^^^^^^\n    NameError: name 'humanize' is not defined\n**********************************************************************\nFile \"block 11 (standalone)\", line 2, in block 11 (standalone)\nFailed example:\n    humanize.intcomma(1_234_567.89)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 11 (standalone)[1]>\", line 1, in <module>\n        humanize.intcomma(1_234_567.89)\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n**********************************************************************\nFile \"block 11 (standalone)\", line 4, in block 11 (standalone)\nFailed example:\n    humanize.intword(1_200_000)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 11 (standalone)[2]>\", line 1, in <module>\n        humanize.intword(1_200_000)\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n**********************************************************************\nFile \"block 11 (standalone)\", line 6, in block 11 (standalone)\nFailed example:\n    humanize.i18n.deactivate()\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 11 (standalone)[3]>\", line 1, in <module>\n        humanize.i18n.deactivate()\n        ^^^^^^^^\n    NameError: name 'humanize' is not defined\n",
+          "inorder": {
+            "attempted": 4,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 4,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 4,
+            "failed": 4,
+            "note": ""
+          },
+          "mode": "needs earlier context",
+          "why": "'humanize' is defined in an earlier block",
+          "standalone_only": true
+        },
+        {
+          "line": 233,
+          "block": 11,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 12 (in order)\", line 2, in block 12 (in order)\nFailed example:\n    humanize.i18n.activate(\"xx_XX\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 12 (in order)[1]>\", line 1, in <module>\n        humanize.i18n.activate(\"xx_XX\")\n      File \"/tmp/readme-corpus/pylibs-pypi/humanize/i18n.py\", line 92, in activate\n        translation = gettext_module.translation(\"humanize\", path, [locale])\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"/usr/lib/python3.12/gettext.py\", line 543, in translation\n        raise FileNotFoundError(ENOENT,\n    FileNotFoundError: [Errno 2] No translation file found for domain: 'humanize'\n**********************************************************************\nFile \"block 12 (in order)\", line 5, in block 12 (in order)\nFailed example:\n    humanize.i18n.activate(\"pt_BR\", path=\"path/to/my/own/translation/\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 12 (in order)[2]>\", line 1, in <module>\n        humanize.i18n.activate(\"pt_BR\", path=\"path/to/my/own/translation/\")\n      File \"/tmp/readme-corpus/pylibs-pypi/humanize/i18n.py\", line 92, in activate\n        translation = gettext_module.translation(\"humanize\", path, [locale])\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"/usr/lib/python3.12/gettext.py\", line 543, in translation\n        raise FileNotFoundError(ENOENT,\n    FileNotFoundError: [Errno 2] No translation file found for domain: 'humanize'\n",
+          "inorder": {
+            "attempted": 3,
+            "failed": 1,
+            "note": "1 example(s) raise the exception the README shows (stack abbreviated with <...>)"
+          },
+          "attempted": 3,
+          "failed": 1,
+          "note": "1 example(s) raise the exception the README shows (stack abbreviated with <...>)",
+          "mode": "failed",
+          "why": "    FileNotFoundError: [Errno 2] No translation file found for domain: 'humanize'",
+          "standalone": {
+            "attempted": 3,
+            "failed": 1,
+            "note": "1 example(s) raise the exception the README shows (stack abbreviated with <...>)"
+          }
+        }
+      ]
+    },
+    "attrs": {
+      "file": "/tmp/readme-corpus/attrs/README.md",
+      "passed": 1,
+      "total": 1,
+      "examples_passed_in_order": 11,
+      "examples_total": 11,
+      "examples_passed_standalone": 11,
+      "examples_total_standalone": 11,
+      "plain_blocks_listed": 1,
+      "blocks": [
+        {
+          "line": 65,
+          "block": 0,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 11,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 11,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 11,
+            "failed": 0,
+            "note": ""
+          }
+        }
+      ]
+    },
+    "dateutil": {
+      "file": "/tmp/readme-corpus/dateutil/README.rst",
+      "passed": 1,
+      "total": 1,
+      "examples_passed_in_order": 13,
+      "examples_total": 13,
+      "examples_passed_standalone": 13,
+      "examples_total_standalone": 13,
+      "plain_blocks_listed": 0,
+      "blocks": [
+        {
+          "line": 96,
+          "block": 0,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 13,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 13,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 13,
+            "failed": 0,
+            "note": ""
+          }
+        }
+      ]
+    },
+    "more-itertools": {
+      "file": "/tmp/readme-corpus/more-itertools/README.rst",
+      "passed": 2,
+      "total": 2,
+      "examples_passed_in_order": 11,
+      "examples_total": 11,
+      "examples_passed_standalone": 11,
+      "examples_total_standalone": 11,
+      "plain_blocks_listed": 0,
+      "blocks": [
+        {
+          "line": 220,
+          "block": 0,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 3,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 3,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 3,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 229,
+          "block": 1,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 8,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 8,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 8,
+            "failed": 0,
+            "note": ""
+          }
+        }
+      ]
+    },
+    "rich": {
+      "file": "/tmp/readme-corpus/rich/README.md",
+      "passed": 2,
+      "total": 3,
+      "examples_passed_in_order": 5,
+      "examples_total": 6,
+      "examples_passed_standalone": 5,
+      "examples_total_standalone": 6,
+      "plain_blocks_listed": 14,
+      "blocks": [
+        {
+          "line": 76,
+          "block": 0,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 2,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 2,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 125,
+          "block": 1,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 3,
+            "failed": 0,
+            "note": "1 example(s) print output the README does not show"
+          },
+          "attempted": 3,
+          "failed": 0,
+          "note": "1 example(s) print output the README does not show",
+          "standalone": {
+            "attempted": 3,
+            "failed": 0,
+            "note": "1 example(s) print output the README does not show"
+          }
+        },
+        {
+          "line": 192,
+          "block": 2,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 3 (in order)\", line 1, in block 3 (in order)\nFailed example:\n    console.print(\":smiley: :vampire: :pile_of_poo: :thumbs_up: :raccoon:\")\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 3 (in order)[0]>\", line 1, in <module>\n        console.print(\":smiley: :vampire: :pile_of_poo: :thumbs_up: :raccoon:\")\n        ^^^^^^^\n    NameError: name 'console' is not defined\n",
+          "inorder": {
+            "attempted": 1,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 1,
+          "failed": 1,
+          "note": "",
+          "mode": "needs earlier context",
+          "why": "'console' is defined in an earlier block",
+          "standalone": {
+            "attempted": 1,
+            "failed": 1,
+            "note": ""
+          }
+        }
+      ]
+    },
+    "tqdm": {
+      "file": "/tmp/readme-corpus/tqdm/README.rst",
+      "passed": 0,
+      "total": 2,
+      "examples_passed_in_order": 0,
+      "examples_total": 4,
+      "examples_passed_standalone": 0,
+      "examples_total_standalone": 4,
+      "plain_blocks_listed": 0,
+      "blocks": [
+        {
+          "line": 531,
+          "block": 0,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 1 (in order)\", line 1, in block 1 (in order)\nFailed example:\n    t = tqdm(total=filesize) # Initialise\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 1 (in order)[0]>\", line 1, in <module>\n        t = tqdm(total=filesize) # Initialise\n            ^^^^\n    NameError: name 'tqdm' is not defined\n**********************************************************************\nFile \"block 1 (in order)\", line 2, in block 1 (in order)\nFailed example:\n    for current_buffer in stream:\n       ...\n       t.update(len(current_buffer))\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 1 (in order)[1]>\", line 1, in <module>\n        for current_buffer in stream:\n                              ^^^^^^\n    NameError: name 'stream' is not defined\n**********************************************************************\nFile \"block 1 (in order)\", line 5, in block 1 (in order)\nFailed example:\n    t.close()\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 1 (in order)[2]>\", line 1, in <module>\n        t.close()\n        ^\n    NameError: name 't' is not defined\n",
+          "inorder": {
+            "attempted": 3,
+            "failed": 3,
+            "note": ""
+          },
+          "attempted": 3,
+          "failed": 3,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'tqdm' is never imported or defined in the README",
+          "standalone": {
+            "attempted": 3,
+            "failed": 3,
+            "note": ""
+          }
+        },
+        {
+          "line": 641,
+          "block": 1,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 2 (in order)\", line 1, in block 2 (in order)\nFailed example:\n    with tqdm.wrapattr(file_obj, \"read\", total=file_obj.size) as fobj:\n        while True:\n            chunk = fobj.read(chunk_size)\n            if not chunk:\n                break\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 2 (in order)[0]>\", line 1, in <module>\n        with tqdm.wrapattr(file_obj, \"read\", total=file_obj.size) as fobj:\n             ^^^^\n    NameError: name 'tqdm' is not defined\n",
+          "inorder": {
+            "attempted": 1,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 1,
+          "failed": 1,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'tqdm' is never imported or defined in the README",
+          "standalone": {
+            "attempted": 1,
+            "failed": 1,
+            "note": ""
+          }
+        }
+      ]
+    },
+    "httpx": {
+      "file": "/tmp/readme-corpus/httpx/README.md",
+      "passed": 0,
+      "total": 1,
+      "examples_passed_in_order": 0,
+      "examples_total": 0,
+      "examples_passed_standalone": 0,
+      "examples_total_standalone": 0,
+      "plain_blocks_listed": 0,
+      "blocks": [
+        {
+          "line": 28,
+          "block": 0,
+          "status": "skipped",
+          "detail": "not run: network call"
+        }
+      ]
+    },
+    "requests": {
+      "file": "/tmp/readme-corpus/requests/README.md",
+      "passed": 0,
+      "total": 1,
+      "examples_passed_in_order": 0,
+      "examples_total": 0,
+      "examples_passed_standalone": 0,
+      "examples_total_standalone": 0,
+      "plain_blocks_listed": 0,
+      "blocks": [
+        {
+          "line": 11,
+          "block": 0,
+          "status": "skipped",
+          "detail": "not run: network call"
+        }
+      ]
+    },
+    "xmltodict_with_setup": {
+      "file": "/tmp/readme-corpus/xmltodict/README.md",
+      "passed": 5,
+      "total": 9,
+      "examples_passed_in_order": 21,
+      "examples_total": 25,
+      "examples_passed_standalone": 21,
+      "examples_total_standalone": 25,
+      "plain_blocks_listed": 1,
+      "blocks": [
+        {
+          "line": 7,
+          "block": 0,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 1,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 1,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 1,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 40,
+          "block": 1,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 2 (in order)\", line 10, in block 2 (in order)\nFailed example:\n    xmltodict.parse(xml, process_namespaces=True) == {\n        'http://defaultns.com/:root': {\n            'http://defaultns.com/:x': '1',\n            'http://a.com/:y': '2',\n            'http://b.com/:z': '3',\n        }\n    }\nExpected:\n    True\nGot:\n    False\n",
+          "inorder": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 1,
+          "note": "",
+          "mode": "stale output",
+          "why": "the code ran but the shown output no longer matches",
+          "standalone": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 62,
+          "block": 2,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 3 (in order)\", line 5, in block 3 (in order)\nFailed example:\n    xmltodict.parse(xml, process_namespaces=True, namespaces=namespaces) == {\n        'root': {\n            'x': '1',\n            'ns_a:y': '2',\n            'http://b.com/:z': '3',\n        },\n    }\nExpected:\n    True\nGot:\n    False\n",
+          "inorder": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 1,
+          "note": "",
+          "mode": "stale output",
+          "why": "the code ran but the shown output no longer matches",
+          "standalone": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 81,
+          "block": 3,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 4 (in order)\", line 5, in block 4 (in order)\nFailed example:\n    xmltodict.parse(GzipFile('discogs_artists.xml.gz'),\n        item_depth=2, item_callback=handle_artist)\nException raised:\n    Traceback (most recent call last):\n      File \"/usr/lib/python3.12/doctest.py\", line 1361, in __run\n        exec(compile(example.source, filename, \"single\",\n      File \"<doctest block 4 (in order)[1]>\", line 1, in <module>\n        xmltodict.parse(GzipFile('discogs_artists.xml.gz'),\n                        ^^^^^^^^\n    NameError: name 'GzipFile' is not defined\n",
+          "inorder": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 2,
+          "failed": 1,
+          "note": "",
+          "mode": "missing import/setup",
+          "why": "'GzipFile' is never imported or defined in the README",
+          "standalone": {
+            "attempted": 2,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 134,
+          "block": 4,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 2,
+            "failed": 0,
+            "note": "whitespace-only difference: output matches once tabs and spaces are treated the same"
+          },
+          "attempted": 2,
+          "failed": 0,
+          "note": "whitespace-only difference: output matches once tabs and spaces are treated the same",
+          "standalone": {
+            "attempted": 2,
+            "failed": 0,
+            "note": "whitespace-only difference: output matches once tabs and spaces are treated the same"
+          }
+        },
+        {
+          "line": 151,
+          "block": 5,
+          "status": "fail",
+          "detail": "**********************************************************************\nFile \"block 6 (in order)\", line 10, in block 6 (in order)\nFailed example:\n    print(xmltodict.unparse(mydict, pretty=True))\nExpected:\n    <?xml version=\"1.0\" encoding=\"utf-8\"?>\n    <text stroke=\"2\" color=\"red\">This is a test</text>\nGot:\n    <?xml version=\"1.0\" encoding=\"utf-8\"?>\n    <text color=\"red\" stroke=\"2\">This is a test</text>\n",
+          "inorder": {
+            "attempted": 3,
+            "failed": 1,
+            "note": ""
+          },
+          "attempted": 3,
+          "failed": 1,
+          "note": "",
+          "mode": "stale output",
+          "why": "the code ran but the shown output no longer matches",
+          "standalone": {
+            "attempted": 3,
+            "failed": 1,
+            "note": ""
+          }
+        },
+        {
+          "line": 168,
+          "block": 6,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 3,
+            "failed": 0,
+            "note": "whitespace-only difference: output matches once tabs and spaces are treated the same"
+          },
+          "attempted": 3,
+          "failed": 0,
+          "note": "whitespace-only difference: output matches once tabs and spaces are treated the same",
+          "standalone": {
+            "attempted": 3,
+            "failed": 0,
+            "note": "whitespace-only difference: output matches once tabs and spaces are treated the same"
+          }
+        },
+        {
+          "line": 254,
+          "block": 7,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 5,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 5,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 5,
+            "failed": 0,
+            "note": ""
+          }
+        },
+        {
+          "line": 275,
+          "block": 8,
+          "status": "pass",
+          "detail": "",
+          "inorder": {
+            "attempted": 5,
+            "failed": 0,
+            "note": ""
+          },
+          "attempted": 5,
+          "failed": 0,
+          "note": "",
+          "standalone": {
+            "attempted": 5,
+            "failed": 0,
+            "note": ""
+          }
+        }
+      ]
+    }
+  },
+  "pins": {
+    "xmltodict": {
+      "commit": "6e29fba",
+      "commit_date": "2026-08-19"
+    },
+    "humanize": {
+      "commit": "74f1c4a",
+      "commit_date": "2026-11-30",
+      "package": "4.17.0",
+      "source": "PyPI"
+    },
+    "attrs": {
+      "commit": "5079a77",
+      "commit_date": "2026-12-01"
+    },
+    "dateutil": {
+      "commit": "261e291",
+      "commit_date": "2026-11-17"
+    },
+    "more-itertools": {
+      "commit": "b891e1f",
+      "commit_date": "2026-11-30"
+    },
+    "rich": {
+      "commit": "3a109cc",
+      "commit_date": "2026-11-07"
+    },
+    "tqdm": {
+      "commit": "9cf5a12",
+      "commit_date": "2026-09-11"
+    },
+    "httpx": {
+      "commit": "e347fb5",
+      "commit_date": "2026-11-26"
+    },
+    "requests": {
+      "commit": "3c7baaa",
+      "commit_date": "2026-10-26"
+    }
+  },
+  "python": "3.12"
+}
