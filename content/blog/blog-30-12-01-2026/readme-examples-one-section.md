@@ -107,7 +107,7 @@ There is a packaging footnote from the measurement itself, and it is worth one p
 
 ## The skill: readme-run
 
-I turned the checker from this experiment into a skill, [readme-run](https://github.com/d-sanoj/claude-skills/tree/skill/readme-run/readme-run), in the skills repo. It does the mechanical part deterministically and leaves the judgement to you:
+I turned the checker from this experiment into a skill, [readme-run](https://github.com/d-sanoj/claude-skills/tree/main/readme-run), in the skills repo. It does the mechanical part deterministically and leaves the judgement to you:
 
 ```bash
 python3 scripts/readme-run.py check README.md --pythonpath src
@@ -139,4 +139,4 @@ The check itself is the takeaway, and it is cheap: one file, standard library on
 - NetSnippets, "Docs That Don't Run Are Just Vibes: A CI Harness for README Snippets" — [netsnippets.com](https://www.netsnippets.com/docs-dont-run-ci-harness-readme-snippets-2026/) (November 2026; tagging runnable snippets, pinning dependencies, running in CI).
 - The Bored Dev, "A Lying Readme Is Worse Than None" — [theboreddev.com](https://theboreddev.com/a-lying-readme-is-worse-than-none/) (October 2026; the three hours lost to a Quick Start describing a decommissioned architecture).
 - Python documentation, `doctest` — [docs.python.org](https://docs.python.org/3/library/doctest.html) (the `DocTest` globs copy, `NORMALIZE_WHITESPACE`, and the expected-exception format).
-- The experiment data behind this post — the checker and the full per-block results for all nine READMEs — is attached as downloads: [readme-run.py](readme-run.py), [readme-run-results.json](readme-run-results.json). The skill is [readme-run](https://github.com/d-sanoj/claude-skills/tree/skill/readme-run/readme-run).
+- The experiment data behind this post — the checker and the full per-block results for all nine READMEs — is attached as downloads: [readme-run.py](readme-run.py), [readme-run-results.json](readme-run-results.json). The skill is [readme-run](https://github.com/d-sanoj/claude-skills/tree/main/readme-run).
