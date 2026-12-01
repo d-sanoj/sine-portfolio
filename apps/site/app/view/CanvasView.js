@@ -231,25 +231,40 @@ export class CanvasView {
   // The letters arriving: the loader's circle has popped into beads that fly to their places.
   //   circles: [{ st, c: [x, v, r], w, a, k }]  the circle (page ems), its line weight (1 = normal), its
   //            opacity, and how far it is from the loader's colour (k = 0) to its letter's own (k = 1).
-  //            `st` lends it a line pattern and a colour.
+  //            `st` lends it a line pattern and a colour. A circle with arc: [a0, a1] is an arc
+  //            of the ring, drawn plain over those page angles (v up, so they flip on the canvas).
   //   formed:  [{ st, p }]  letters whose bead has landed; p (0..1) is how far they have formed
   // Lines (underlines, rules) are circles and formed letters too.
+  // Nothing here fades: every circle is drawn at full strength, and a solid disc shrinks away
+  // instead of fading out. A formed letter is drawn without its fade-in or its travel-stretch fade.
   renderGather({ circles, formed }) {
     const { g } = this;
     this.begin();
-    for (const { st, p } of formed) this.drawLetter(st, Math.min(1, p));
-    for (const { st, c: [x, v, r], w: weight, a, k = 1, solid = 0, from = LOADER_INK } of circles) {
+    for (const { st, p } of formed) this.drawLetter(st, Math.min(1, p), false, 0, 0, false); // no fade: the gather never fades
+    for (const { st, c: [x, v, r], w: weight, a, k = 1, solid = 0, from = LOADER_INK, arc = null } of circles) {
+      if (arc) { // an arc of the ring, breaking into its bead
+        const { em, ox, oy } = this.geo;
+        this.ink(st, false);
+        if (k < 1) g.strokeStyle = blend(from, this.colorOf(st), k);
+        g.lineWidth *= weight;
+        g.globalAlpha = a;
+        g.setLineDash([]);
+        g.beginPath();
+        g.arc(ox + x * em, oy - v * em, r * em, -arc[1], -arc[0]);
+        g.stroke();
+        continue;
+      }
       // the same circle the morph starts from: the position wave plus the strongest wave
       const t1 = st.terms[1];
       const xy = Sine.trace([[0, Math.hypot(x, v), Math.atan2(v, x)], [t1[0], r, t1[2]]], st.M);
       this.ink(st, false);
       if (k < 1) g.strokeStyle = blend(from, this.colorOf(st), k); // from the loader's colour to the letter's own
-      if (solid > 0) { // a solid coloured circle of the loader, opening into the letter's ring
+      if (solid > 0) { // a solid coloured circle of the loader, shrinking into the letter's ring (not fading)
         const { em, ox, oy } = this.geo;
-        g.globalAlpha = solid * a;
+        g.globalAlpha = a;
         g.fillStyle = blend(from, this.colorOf(st), k);
         g.beginPath();
-        g.arc(ox + x * em, oy - v * em, r * em, 0, Math.PI * 2);
+        g.arc(ox + x * em, oy - v * em, r * solid * em, 0, Math.PI * 2);
         g.fill();
       }
       g.lineWidth *= weight;
@@ -276,11 +291,13 @@ export class CanvasView {
   }
 
   // one letter at progress p (0 = its circle, 1 = the letter), shifted by (dx, dv) page ems; once it has formed and stopped, it is a path
-  drawLetter(st, p, hot = false, dx = 0, dv = 0) {
+  // With fade, the letter fades in over the first 5% and the stretches where the pen only travels fade away at the end.
+  // The gather draws it without either: the travel stretches are left out from the start and it appears at full strength.
+  drawLetter(st, p, hot = false, dx = 0, dv = 0, fade = true) {
     if (p >= 1 && !dx && !dv) { this.still(st, hot); return; }
     this.ink(st, hot);
     const { xy, hide } = shapeOf(st, p);
-    this.strokeRuns(st, xy, hide, clamp(p / 0.05), dx, dv);
+    this.strokeRuns(st, xy, fade ? hide : 1, fade ? clamp(p / 0.05) : 1, dx, dv);
   }
 
   // time is in seconds since the animation started; Infinity draws the finished page.
