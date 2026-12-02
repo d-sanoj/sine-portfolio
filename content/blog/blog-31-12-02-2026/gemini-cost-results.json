@@ -1,0 +1,159 @@
+{
+ "job1_files_only": {
+  "input_tokens": 10414,
+  "no_thinking": {
+   "std_new": 0.0717,
+   "std_old": 0.0358,
+   "batch_new": 0.0358,
+   "input_only_std_new": 0.0417,
+   "input_only_std_old": 0.0208
+  },
+  "think_5k": {
+   "std_new": 0.1717,
+   "std_old": 0.0858,
+   "batch_new": 0.0858,
+   "input_only_std_new": 0.0417,
+   "input_only_std_old": 0.0208
+  },
+  "think_20k": {
+   "std_new": 0.4717,
+   "std_old": 0.2358,
+   "batch_new": 0.2358,
+   "input_only_std_new": 0.0417,
+   "input_only_std_old": 0.0208
+  },
+  "input_only": {
+   "carbon_std_new": 0.0417,
+   "carbon_std_old": 0.0208,
+   "carbon_batch_new": 0.0208,
+   "neon_std_new": 0.0312,
+   "hydrogen_std_new": 0.0156,
+   "carbon_cached_new": 0.0021,
+   "carbon_cached_old": 0.001
+  }
+ },
+ "job1_with_json": {
+  "input_tokens": 22687,
+  "no_thinking": {
+   "std_new": 0.1207,
+   "std_old": 0.0604,
+   "batch_new": 0.0604,
+   "input_only_std_new": 0.0907,
+   "input_only_std_old": 0.0454
+  },
+  "think_5k": {
+   "std_new": 0.2207,
+   "std_old": 0.1104,
+   "batch_new": 0.1104,
+   "input_only_std_new": 0.0907,
+   "input_only_std_old": 0.0454
+  },
+  "think_20k": {
+   "std_new": 0.5207,
+   "std_old": 0.2604,
+   "batch_new": 0.2604,
+   "input_only_std_new": 0.0907,
+   "input_only_std_old": 0.0454
+  },
+  "input_only": {
+   "carbon_std_new": 0.0907,
+   "carbon_std_old": 0.0454,
+   "carbon_batch_new": 0.0454,
+   "neon_std_new": 0.0681,
+   "hydrogen_std_new": 0.034,
+   "carbon_cached_new": 0.0045,
+   "carbon_cached_old": 0.0023
+  }
+ },
+ "job2_whole_blog": {
+  "input_tokens": 145258,
+  "no_thinking": {
+   "std_new": 0.621,
+   "std_old": 0.3105,
+   "batch_new": 0.3105,
+   "input_only_std_new": 0.581,
+   "input_only_std_old": 0.2905
+  },
+  "think_5k": {
+   "std_new": 0.721,
+   "std_old": 0.3605,
+   "batch_new": 0.3605,
+   "input_only_std_new": 0.581,
+   "input_only_std_old": 0.2905
+  },
+  "think_20k": {
+   "std_new": 1.021,
+   "std_old": 0.5105,
+   "batch_new": 0.5105,
+   "input_only_std_new": 0.581,
+   "input_only_std_old": 0.2905
+  },
+  "input_only": {
+   "carbon_std_new": 0.581,
+   "carbon_std_old": 0.2905,
+   "carbon_batch_new": 0.2905,
+   "neon_std_new": 0.4358,
+   "hydrogen_std_new": 0.2179,
+   "carbon_cached_new": 0.0291,
+   "carbon_cached_old": 0.0145
+  }
+ },
+ "job3_million_repo": {
+  "input_tokens": 1000000,
+  "no_thinking": {
+   "std_new": 4.06,
+   "std_old": 2.03,
+   "batch_new": 2.03,
+   "input_only_std_new": 4.0,
+   "input_only_std_old": 2.0
+  },
+  "think_5k": {
+   "std_new": 4.16,
+   "std_old": 2.08,
+   "batch_new": 2.08,
+   "input_only_std_new": 4.0,
+   "input_only_std_old": 2.0
+  },
+  "think_20k": {
+   "std_new": 4.46,
+   "std_old": 2.23,
+   "batch_new": 2.23,
+   "input_only_std_new": 4.0,
+   "input_only_std_old": 2.0
+  },
+  "input_only": {
+   "carbon_std_new": 4.0,
+   "carbon_std_old": 2.0,
+   "carbon_batch_new": 2.0,
+   "neon_std_new": 3.0,
+   "hydrogen_std_new": 1.5,
+   "carbon_cached_new": 0.2,
+   "carbon_cached_old": 0.1
+  }
+ },
+ "monthly_example": {
+  "std_new": 6.26,
+  "std_old": 3.13,
+  "batch_new": 3.13
+ },
+ "job3_ten_rereads": {
+  "fresh_std_new": 40.0,
+  "fresh_std_old": 20.0,
+  "cached_new": 2.0
+ },
+ "reroute_100k_in_10k_out": {
+  "pro25_old": 0.225,
+  "flash38_dec": 0.1125,
+  "flash38_jan": 0.225
+ },
+ "team_100_reviews_a_day_monthly": {
+  "std_new": 377.64,
+  "std_old": 188.82
+ },
+ "team_increase_breakdown": {
+  "thinking": 110.0,
+  "input": 45.82,
+  "visible": 33.0,
+  "total": 188.82
+ }
+}
