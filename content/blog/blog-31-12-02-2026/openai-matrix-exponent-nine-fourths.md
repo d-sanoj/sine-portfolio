@@ -92,7 +92,7 @@ The hopeful version comes from Townsend: "I really hope that, over the next few 
 
 ## What an exponent feels like: I timed the old algorithms
 
-All of the above is about ω, an asymptotic quantity — what happens as n grows without bound. I wanted to feel what an exponent means on a real machine, so I ran the two algorithms whose exponents everyone knows: the naive triple loop, exponent 3, and Strassen's algorithm, exponent log₂7 ≈ 2.807. The full C program is in the [matmul-exponent repo](https://github.com/d-sanoj/matmul-exponent) — the code is currently in [pull request #1](https://github.com/d-sanoj/matmul-exponent/pull/1), which is open and mergeable and waiting for me to merge it, so the repo itself still shows only a stub README until then.
+All of the above is about ω, an asymptotic quantity — what happens as n grows without bound. I wanted to feel what an exponent means on a real machine, so I ran the two algorithms whose exponents everyone knows: the naive triple loop, exponent 3, and Strassen's algorithm, exponent log₂7 ≈ 2.807. The full C program and the fit script are in a [gist](https://gist.github.com/d-sanoj/2926046d7f0ca794cc49bbd4c0b0ef2c) — two files, matmul.c and fit.py.
 
 The setup: C, gcc 13.3.0, `-O3 -march=native`, single-threaded. The naive version is my own i-k-j triple loop; the Strassen version is my own recursive implementation, falling back to the naive loop for n ≤ 128. Timing uses `clock_gettime(CLOCK_MONOTONIC)`, and every number below is the median of 3–7 runs. Correctness first: Strassen against naive at n = 256 agrees to a maximum absolute error of 3.7e-14, which is floating-point noise, not a bug. The machine is a shared VM: AMD EPYC 9D64 88-Core, 4 vCPUs, L1d 64 KiB, L2 2 MiB, L3 16 MiB, AVX2 and AVX-512F, 7.7 GiB RAM, Linux 7.0.0-44-generic.
 
@@ -138,4 +138,4 @@ The experiment is my own code, run on December 2 on the shared VM described abov
 - Quantum Research Center, "The matrix multiplication exponent is nine fourths": <https://quantumresearch.center/news/articles/matrix-multiplication-exponent-nine-fourths/index.html>
 - VibeMathLab, "Is the matrix multiplication exponent known?": <https://www.vibemathlab.com/guide/is-the-matrix-multiplication-exponent-known>
 - OpenAI, openai/math repository: <https://github.com/openai/math>
-- The experiment code: [matmul-exponent](https://github.com/d-sanoj/matmul-exponent) (code in [pull request #1](https://github.com/d-sanoj/matmul-exponent/pull/1), open and mergeable)
+- The experiment code: [gist with matmul.c and fit.py](https://gist.github.com/d-sanoj/2926046d7f0ca794cc49bbd4c0b0ef2c)
