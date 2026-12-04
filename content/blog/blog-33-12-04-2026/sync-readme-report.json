@@ -1,0 +1,19 @@
+{
+  "readme": "README.md",
+  "section": "Skills",
+  "listed": 11,
+  "on_disk": 13,
+  "missing": [
+    "link-guard",
+    "dead-code-hunt"
+  ],
+  "orphans": [],
+  "duplicates": [],
+  "order_ok": true,
+  "renumber_needed": [
+    "readme-run"
+  ],
+  "unparsed_lines": [],
+  "order_verified_by_git": true,
+  "in_sync": false
+}
