@@ -40,7 +40,7 @@ This is the same shape as the other two README problems this repo has already me
 
 ## The skill: readme-sync
 
-The skill is [readme-sync](https://github.com/d-sanoj/claude-skills/tree/skill/readme-sync/readme-sync), in the skills repo. Its checker is one Python file, standard library only:
+The skill is [readme-sync](https://github.com/d-sanoj/claude-skills/tree/main/readme-sync), in the skills repo. Its checker is one Python file, standard library only:
 
 ```bash
 python3 scripts/sync-readme.py --check                  # exit 1 when the list drifted
@@ -142,4 +142,4 @@ The use is the same as the other two README skills. Run `--check` on every pull 
 - The skills repo itself: [d-sanoj/claude-skills](https://github.com/d-sanoj/claude-skills) — 13 skill folders on main at `f76b8b8` (December 1, 2026); the README listed 11 of them until this fix. Git history for the landing dates and the list-update commits: PR #1 motion-reel (Nov 7) through PR #13 readme-run (Dec 1).
 - The two skills that went missing: [link-guard](https://github.com/d-sanoj/claude-skills/tree/main/link-guard) (PR #11, merged November 27) and [dead-code-hunt](https://github.com/d-sanoj/claude-skills/tree/main/dead-code-hunt) (PR #12, merged November 29). Their stories are in the posts [Link rot is mostly self-inflicted](https://sanoj.dev/blog/link-rot-is-self-inflicted/) and [Dead-code detectors cry wolf](https://sanoj.dev/blog/dead-code-detectors-cry-wolf/).
 - The staleness was first flagged in the December 1 run, in the post [Your README's examples work — until a reader copies just one section](https://sanoj.dev/blog/readme-examples-one-section/) — the readme-run skill, PR #13.
-- The checker and the report behind this post are attached as downloads: [sync-readme.py](sync-readme.py), [sync-readme-report.json](sync-readme-report.json). The skill is [readme-sync](https://github.com/d-sanoj/claude-skills/tree/skill/readme-sync/readme-sync).
+- The checker and the report behind this post are attached as downloads: [sync-readme.py](sync-readme.py), [sync-readme-report.json](sync-readme-report.json). The skill is [readme-sync](https://github.com/d-sanoj/claude-skills/tree/main/readme-sync).
