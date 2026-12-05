@@ -1,0 +1,78 @@
+{
+  "worktreeport_version": "0.1.0",
+  "python": "3.12.3",
+  "platform": "linux",
+  "worktrees": {
+    "main": "/tmp/wtp-demo/app",
+    "fix-login": "/tmp/wtp-demo/app-fix-login",
+    "billing-v2": "/tmp/wtp-demo/app-billing-v2"
+  },
+  "ports": {
+    "main": 8000,
+    "fix-login": 8728,
+    "billing-v2": 8433
+  },
+  "main_is_base_port": true,
+  "stable_across_processes_and_hashseeds": true,
+  "named_ports_fix_login": {
+    "api": 8882,
+    "db": 8293
+  },
+  "named_ports_distinct": true,
+  "collision_probabilities_span1000": {
+    "2": {
+      "computed": 0.001,
+      "readme": 0.001,
+      "matches_readme": true
+    },
+    "5": {
+      "computed": 0.01,
+      "readme": 0.01,
+      "matches_readme": true
+    },
+    "10": {
+      "computed": 0.0442,
+      "readme": 0.044,
+      "matches_readme": true
+    },
+    "20": {
+      "computed": 0.1742,
+      "readme": 0.174,
+      "matches_readme": true
+    },
+    "30": {
+      "computed": 0.3558,
+      "readme": 0.356,
+      "matches_readme": true
+    },
+    "50": {
+      "computed": 0.7126,
+      "readme": 0.713,
+      "matches_readme": true
+    }
+  },
+  "distribution_sample": {
+    "paths": 20000,
+    "distinct_ports": 999,
+    "min_per_port": 8,
+    "max_per_port": 41,
+    "mean_per_port": 20.02
+  },
+  "unsafe_ports_returned": [],
+  "unsafe_ports_count": 83,
+  "collision_probability_38_worktrees": 0.5097,
+  "collision_probability_6_worktrees": 0.0149,
+  "timing_cached_us_median": 14.1,
+  "timing_first_call_ms_median": 31.28,
+  "timing_first_call_note": "first call after import, fresh process each time",
+  "timing_import_ms_median": 30.2,
+  "timing_git_revparse_ms_median": 23.0,
+  "run_substitution": "PORT=8728",
+  "status_with_server": "WORKTREE                        BRANCH      PORT  STATE    PID/PROCESS\n  /tmp/wtp-demo/app             main        8000  idle     -\n  /tmp/wtp-demo/app-billing-v2  billing-v2  8433  idle     -\n* /tmp/wtp-demo/app-fix-login   fix-login   8728  running  10179 python\n\n* = current worktree",
+  "stop_dry_run": "PORT  PID    PROCESS  OUTCOME     WORKTREE / NOTE\n8728  10179  python   would_stop  /tmp/wtp-demo/app-fix-login",
+  "stop_real": "PORT  PID    PROCESS  OUTCOME     WORKTREE / NOTE\n8728  10179  python   terminated  /tmp/wtp-demo/app-fix-login",
+  "server_exited_after_stop": true,
+  "port_free_after_stop": true,
+  "list_fail_on_collision_exit": 0,
+  "list_output": "PORT   KIND    BRANCH      PATH\n 8000  main    main        /tmp/wtp-demo/app\n 8433  linked  billing-v2  /tmp/wtp-demo/app-billing-v2\n*8728  linked  fix-login   /tmp/wtp-demo/app-fix-login\n\n* = current worktree"
+}
