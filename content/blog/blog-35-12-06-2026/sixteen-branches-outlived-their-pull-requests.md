@@ -12,7 +12,7 @@ coverAlt: "Title card reading 'Sixteen branches outlived their pull requests.' B
 
 Saturday morning, I ran `git branch -a` on my own repos and counted. My portfolio repo had 18 branches. Two of them were `main`. One held a commit nobody could prove was anywhere else. The other fifteen were dead: every one of them had a merged pull request behind it, and the oldest had been dead for 20 days. My skills repo had one more. Sixteen dead branch refs across two repos — fifteen distinct branch names, since one of them exists both locally and on the remote.
 
-I have a rule about deleting branches: before one goes, I ask "are you sure?" and I expect a verified answer, not a feeling. The usual cleanup advice cannot give one. So I built a skill that has to prove a branch is dead before it touches it — and that refuses, out loud, the one branch it cannot prove anything about. It is called branch-janitor, it is the fifteenth skill in [my skills repo](https://github.com/d-sanoj/claude-skills/tree/skill/branch-janitor/branch-janitor) (branch link until the pull request merges), and this post is the audit it ran on my own repos.
+I have a rule about deleting branches: before one goes, I ask "are you sure?" and I expect a verified answer, not a feeling. The usual cleanup advice cannot give one. So I built a skill that has to prove a branch is dead before it touches it — and that refuses, out loud, the one branch it cannot prove anything about. It is called branch-janitor, it is the fifteenth skill in [my skills repo](https://github.com/d-sanoj/claude-skills/tree/main/branch-janitor), and this post is the audit it ran on my own repos.
 
 # Where dead branches come from
 
@@ -125,7 +125,7 @@ Three limits, stated plainly. First, `git cherry` compares patch-ids, which are 
 
 # Get the skill
 
-Branch-janitor is the fifteenth skill in [d-sanoj/claude-skills](https://github.com/d-sanoj/claude-skills/tree/skill/branch-janitor/branch-janitor) (branch link until the pull request merges). It is original work, MIT licensed: a stdlib-only Python checker, 11 tests that build synthetic repos for the merged, squash-merged, unmerged, tagged, and empty-diff cases, plus a fake `gh` on PATH for the pull-request tests. The audit script and both JSON reports from this post are attached below, so you can check my numbers against your own repos before trusting the verdicts.
+Branch-janitor is the fifteenth skill in [d-sanoj/claude-skills](https://github.com/d-sanoj/claude-skills/tree/main/branch-janitor). It is original work, MIT licensed: a stdlib-only Python checker, 11 tests that build synthetic repos for the merged, squash-merged, unmerged, tagged, and empty-diff cases, plus a fake `gh` on PATH for the pull-request tests. The audit script and both JSON reports from this post are attached below, so you can check my numbers against your own repos before trusting the verdicts.
 
 ```bash
 cp -r branch-janitor ~/.claude/skills/
