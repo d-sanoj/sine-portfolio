@@ -19,8 +19,8 @@ const MAX_BYTES = 300 * 1024;
 // The exact title and description the preview must show. The word "portfolio"
 // is banned from both by the site owner, so the check enforces that too.
 const EXPECTED = {
-  title: 'Sanoj \u2022 AI Engineer',
-  description: 'Personal website and blog \u2014 drawn entirely in sine waves.',
+  title: 'Sanoj',
+  description: 'Website made of Sine Waves.',
 };
 
 const PAGES = [
