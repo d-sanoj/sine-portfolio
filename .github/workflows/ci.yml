@@ -49,6 +49,9 @@ jobs:
       - name: Build
         run: npm run build:dist
 
+      - name: Check link preview
+        run: npm run check:link-preview
+
       - name: Accessibility
         run: npm run check:a11y
 
