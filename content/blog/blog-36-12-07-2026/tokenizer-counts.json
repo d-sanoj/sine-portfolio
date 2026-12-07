@@ -1,0 +1,605 @@
+{
+  "tokenizers": [
+    "gpt2",
+    "p50k_base",
+    "cl100k_base",
+    "o200k_base"
+  ],
+  "samples": {
+    "prose": {
+      "chars": 521,
+      "words": 98,
+      "gpt2": {
+        "tokens": 107,
+        "tokens_per_word": 1.092,
+        "tokens_per_100_chars": 20.54
+      },
+      "p50k_base": {
+        "tokens": 107,
+        "tokens_per_word": 1.092,
+        "tokens_per_100_chars": 20.54
+      },
+      "cl100k_base": {
+        "tokens": 106,
+        "tokens_per_word": 1.082,
+        "tokens_per_100_chars": 20.35
+      },
+      "o200k_base": {
+        "tokens": 106,
+        "tokens_per_word": 1.082,
+        "tokens_per_100_chars": 20.35
+      }
+    },
+    "code": {
+      "chars": 432,
+      "words": 39,
+      "gpt2": {
+        "tokens": 181,
+        "tokens_per_word": 4.641,
+        "tokens_per_100_chars": 41.9
+      },
+      "p50k_base": {
+        "tokens": 151,
+        "tokens_per_word": 3.872,
+        "tokens_per_100_chars": 34.95
+      },
+      "cl100k_base": {
+        "tokens": 117,
+        "tokens_per_word": 3.0,
+        "tokens_per_100_chars": 27.08
+      },
+      "o200k_base": {
+        "tokens": 118,
+        "tokens_per_word": 3.026,
+        "tokens_per_100_chars": 27.31
+      }
+    },
+    "json": {
+      "chars": 500,
+      "words": 48,
+      "gpt2": {
+        "tokens": 238,
+        "tokens_per_word": 4.958,
+        "tokens_per_100_chars": 47.6
+      },
+      "p50k_base": {
+        "tokens": 206,
+        "tokens_per_word": 4.292,
+        "tokens_per_100_chars": 41.2
+      },
+      "cl100k_base": {
+        "tokens": 178,
+        "tokens_per_word": 3.708,
+        "tokens_per_100_chars": 35.6
+      },
+      "o200k_base": {
+        "tokens": 176,
+        "tokens_per_word": 3.667,
+        "tokens_per_100_chars": 35.2
+      }
+    },
+    "markdown": {
+      "chars": 260,
+      "words": 38,
+      "gpt2": {
+        "tokens": 77,
+        "tokens_per_word": 2.026,
+        "tokens_per_100_chars": 29.62
+      },
+      "p50k_base": {
+        "tokens": 77,
+        "tokens_per_word": 2.026,
+        "tokens_per_100_chars": 29.62
+      },
+      "cl100k_base": {
+        "tokens": 66,
+        "tokens_per_word": 1.737,
+        "tokens_per_100_chars": 25.38
+      },
+      "o200k_base": {
+        "tokens": 66,
+        "tokens_per_word": 1.737,
+        "tokens_per_100_chars": 25.38
+      }
+    },
+    "numbers": {
+      "chars": 119,
+      "words": 16,
+      "gpt2": {
+        "tokens": 51,
+        "tokens_per_word": 3.188,
+        "tokens_per_100_chars": 42.86
+      },
+      "p50k_base": {
+        "tokens": 51,
+        "tokens_per_word": 3.188,
+        "tokens_per_100_chars": 42.86
+      },
+      "cl100k_base": {
+        "tokens": 53,
+        "tokens_per_word": 3.312,
+        "tokens_per_100_chars": 44.54
+      },
+      "o200k_base": {
+        "tokens": 53,
+        "tokens_per_word": 3.312,
+        "tokens_per_100_chars": 44.54
+      }
+    },
+    "urls": {
+      "chars": 140,
+      "words": 6,
+      "gpt2": {
+        "tokens": 52,
+        "tokens_per_word": 8.667,
+        "tokens_per_100_chars": 37.14
+      },
+      "p50k_base": {
+        "tokens": 52,
+        "tokens_per_word": 8.667,
+        "tokens_per_100_chars": 37.14
+      },
+      "cl100k_base": {
+        "tokens": 43,
+        "tokens_per_word": 7.167,
+        "tokens_per_100_chars": 30.71
+      },
+      "o200k_base": {
+        "tokens": 41,
+        "tokens_per_word": 6.833,
+        "tokens_per_100_chars": 29.29
+      }
+    },
+    "unicode": {
+      "chars": 82,
+      "words": 11,
+      "gpt2": {
+        "tokens": 47,
+        "tokens_per_word": 4.273,
+        "tokens_per_100_chars": 57.32
+      },
+      "p50k_base": {
+        "tokens": 47,
+        "tokens_per_word": 4.273,
+        "tokens_per_100_chars": 57.32
+      },
+      "cl100k_base": {
+        "tokens": 36,
+        "tokens_per_word": 3.273,
+        "tokens_per_100_chars": 43.9
+      },
+      "o200k_base": {
+        "tokens": 31,
+        "tokens_per_word": 2.818,
+        "tokens_per_100_chars": 37.8
+      }
+    }
+  },
+  "agent_prompt": {
+    "sections": {
+      "gpt2": {
+        "system": {
+          "tokens": 61,
+          "share_pct": 14.3
+        },
+        "json_schema": {
+          "tokens": 237,
+          "share_pct": 55.5
+        },
+        "few_shot_1": {
+          "tokens": 55,
+          "share_pct": 12.9
+        },
+        "few_shot_2": {
+          "tokens": 17,
+          "share_pct": 4.0
+        },
+        "user_question": {
+          "tokens": 49,
+          "share_pct": 11.5
+        },
+        "scaffolding_total": {
+          "tokens": 370,
+          "share_pct": 86.7
+        },
+        "user_question_share_pct": 11.5
+      },
+      "p50k_base": {
+        "system": {
+          "tokens": 61,
+          "share_pct": 17.3
+        },
+        "json_schema": {
+          "tokens": 163,
+          "share_pct": 46.2
+        },
+        "few_shot_1": {
+          "tokens": 55,
+          "share_pct": 15.6
+        },
+        "few_shot_2": {
+          "tokens": 17,
+          "share_pct": 4.8
+        },
+        "user_question": {
+          "tokens": 49,
+          "share_pct": 13.9
+        },
+        "scaffolding_total": {
+          "tokens": 296,
+          "share_pct": 83.9
+        },
+        "user_question_share_pct": 13.9
+      },
+      "cl100k_base": {
+        "system": {
+          "tokens": 60,
+          "share_pct": 19.1
+        },
+        "json_schema": {
+          "tokens": 141,
+          "share_pct": 44.9
+        },
+        "few_shot_1": {
+          "tokens": 50,
+          "share_pct": 15.9
+        },
+        "few_shot_2": {
+          "tokens": 16,
+          "share_pct": 5.1
+        },
+        "user_question": {
+          "tokens": 47,
+          "share_pct": 15.0
+        },
+        "scaffolding_total": {
+          "tokens": 267,
+          "share_pct": 85.0
+        },
+        "user_question_share_pct": 15.0
+      },
+      "o200k_base": {
+        "system": {
+          "tokens": 61,
+          "share_pct": 19.4
+        },
+        "json_schema": {
+          "tokens": 142,
+          "share_pct": 45.1
+        },
+        "few_shot_1": {
+          "tokens": 50,
+          "share_pct": 15.9
+        },
+        "few_shot_2": {
+          "tokens": 16,
+          "share_pct": 5.1
+        },
+        "user_question": {
+          "tokens": 46,
+          "share_pct": 14.6
+        },
+        "scaffolding_total": {
+          "tokens": 269,
+          "share_pct": 85.4
+        },
+        "user_question_share_pct": 14.6
+      }
+    },
+    "total": {
+      "gpt2": 427,
+      "p50k_base": 353,
+      "cl100k_base": 314,
+      "o200k_base": 315
+    },
+    "chatml_single_message": {
+      "cl100k_base": {
+        "content_tokens": 314,
+        "framing_tokens": 6,
+        "total_with_framing": 320
+      },
+      "o200k_base": {
+        "content_tokens": 315,
+        "framing_tokens": 6,
+        "total_with_framing": 321
+      }
+    }
+  },
+  "three_ways": {
+    "json": {
+      "chars": 110,
+      "gpt2": 35,
+      "p50k_base": 35,
+      "cl100k_base": 33,
+      "o200k_base": 32
+    },
+    "yaml": {
+      "chars": 89,
+      "gpt2": 21,
+      "p50k_base": 21,
+      "cl100k_base": 19,
+      "o200k_base": 19
+    },
+    "english": {
+      "chars": 63,
+      "gpt2": 14,
+      "p50k_base": 14,
+      "cl100k_base": 12,
+      "o200k_base": 12
+    }
+  },
+  "splits": {
+    "long_number": {
+      "gpt2": [
+        "123",
+        "45",
+        "678",
+        "90"
+      ],
+      "p50k_base": [
+        "123",
+        "45",
+        "678",
+        "90"
+      ],
+      "cl100k_base": [
+        "123",
+        "456",
+        "789",
+        "0"
+      ],
+      "o200k_base": [
+        "123",
+        "456",
+        "789",
+        "0"
+      ]
+    },
+    "price": {
+      "gpt2": [
+        "$",
+        "1",
+        ",",
+        "234",
+        ",",
+        "5",
+        "67",
+        ".",
+        "89"
+      ],
+      "p50k_base": [
+        "$",
+        "1",
+        ",",
+        "234",
+        ",",
+        "5",
+        "67",
+        ".",
+        "89"
+      ],
+      "cl100k_base": [
+        "$",
+        "1",
+        ",",
+        "234",
+        ",",
+        "567",
+        ".",
+        "89"
+      ],
+      "o200k_base": [
+        "$",
+        "1",
+        ",",
+        "234",
+        ",",
+        "567",
+        ".",
+        "89"
+      ]
+    },
+    "date": {
+      "gpt2": [
+        "20",
+        "26",
+        "-",
+        "12",
+        "-",
+        "07"
+      ],
+      "p50k_base": [
+        "20",
+        "26",
+        "-",
+        "12",
+        "-",
+        "07"
+      ],
+      "cl100k_base": [
+        "202",
+        "6",
+        "-",
+        "12",
+        "-",
+        "07"
+      ],
+      "o200k_base": [
+        "202",
+        "6",
+        "-",
+        "12",
+        "-",
+        "07"
+      ]
+    },
+    "hello_world": {
+      "gpt2": [
+        "hello",
+        " world"
+      ],
+      "p50k_base": [
+        "hello",
+        " world"
+      ],
+      "cl100k_base": [
+        "hello",
+        " world"
+      ],
+      "o200k_base": [
+        "hello",
+        " world"
+      ]
+    },
+    "contraction": {
+      "gpt2": [
+        "don",
+        "'t"
+      ],
+      "p50k_base": [
+        "don",
+        "'t"
+      ],
+      "cl100k_base": [
+        "don",
+        "'t"
+      ],
+      "o200k_base": [
+        "don't"
+      ]
+    },
+    "emoji": {
+      "gpt2": [
+        "�",
+        "�",
+        "�",
+        "�",
+        "�",
+        "�"
+      ],
+      "p50k_base": [
+        "�",
+        "�",
+        "�",
+        "�",
+        "�",
+        "�"
+      ],
+      "cl100k_base": [
+        "�",
+        "�",
+        "�",
+        "�",
+        "�",
+        "�"
+      ],
+      "o200k_base": [
+        "�",
+        "�",
+        "�",
+        "�"
+      ]
+    }
+  },
+  "cross_check": {
+    "prose": {
+      "pure_python_gpt2_tokens": 107,
+      "tiktoken_gpt2_tokens": 107,
+      "agree": true
+    },
+    "code": {
+      "pure_python_gpt2_tokens": 181,
+      "tiktoken_gpt2_tokens": 181,
+      "agree": true
+    },
+    "json": {
+      "pure_python_gpt2_tokens": 238,
+      "tiktoken_gpt2_tokens": 238,
+      "agree": true
+    },
+    "markdown": {
+      "pure_python_gpt2_tokens": 77,
+      "tiktoken_gpt2_tokens": 77,
+      "agree": true
+    },
+    "numbers": {
+      "pure_python_gpt2_tokens": 51,
+      "tiktoken_gpt2_tokens": 51,
+      "agree": true
+    },
+    "urls": {
+      "pure_python_gpt2_tokens": 52,
+      "tiktoken_gpt2_tokens": 52,
+      "agree": true
+    },
+    "unicode": {
+      "pure_python_gpt2_tokens": 47,
+      "tiktoken_gpt2_tokens": 47,
+      "agree": true
+    },
+    "system": {
+      "pure_python_gpt2_tokens": 61,
+      "tiktoken_gpt2_tokens": 61,
+      "agree": true
+    },
+    "json_schema": {
+      "pure_python_gpt2_tokens": 237,
+      "tiktoken_gpt2_tokens": 237,
+      "agree": true
+    },
+    "few_shot_1": {
+      "pure_python_gpt2_tokens": 55,
+      "tiktoken_gpt2_tokens": 55,
+      "agree": true
+    },
+    "few_shot_2": {
+      "pure_python_gpt2_tokens": 17,
+      "tiktoken_gpt2_tokens": 17,
+      "agree": true
+    },
+    "user_question": {
+      "pure_python_gpt2_tokens": 49,
+      "tiktoken_gpt2_tokens": 49,
+      "agree": true
+    },
+    "agent_full": {
+      "pure_python_gpt2_tokens": 427,
+      "tiktoken_gpt2_tokens": 427,
+      "agree": true
+    },
+    "tw_json": {
+      "pure_python_gpt2_tokens": 35,
+      "tiktoken_gpt2_tokens": 35,
+      "agree": true
+    },
+    "tw_yaml": {
+      "pure_python_gpt2_tokens": 21,
+      "tiktoken_gpt2_tokens": 21,
+      "agree": true
+    },
+    "tw_english": {
+      "pure_python_gpt2_tokens": 14,
+      "tiktoken_gpt2_tokens": 14,
+      "agree": true
+    }
+  },
+  "cross_check_mismatches": [],
+  "budget_1000_tokens": {
+    "gpt2": {
+      "prose_words": 916,
+      "code_words": 215
+    },
+    "p50k_base": {
+      "prose_words": 916,
+      "code_words": 258
+    },
+    "cl100k_base": {
+      "prose_words": 924,
+      "code_words": 333
+    },
+    "o200k_base": {
+      "prose_words": 924,
+      "code_words": 330
+    }
+  }
+}
