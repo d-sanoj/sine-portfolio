@@ -32,7 +32,7 @@ So the rule I now write with is this: every dated claim in a draft must trace to
 
 # The skill: extract, fetch, read the context
 
-The skill is called claim-check, and it is the sixteenth skill in [d-sanoj/claude-skills](https://github.com/d-sanoj/claude-skills/tree/skill/claim-check/claim-check). It does the mechanical half of the rule and leaves the verdict to a human. Two stdlib-only Python scripts, no model calls:
+The skill is called claim-check, and it is the sixteenth skill in [d-sanoj/claude-skills](https://github.com/d-sanoj/claude-skills/tree/main/claim-check). It does the mechanical half of the rule and leaves the verdict to a human. Two stdlib-only Python scripts, no model calls:
 
 ```bash
 python3 scripts/extract-claims.py draft.md --json claims.json
@@ -135,6 +135,6 @@ The December 12 sale was not a failure of research. Somebody looked, found a rea
 
 - PR Newswire, "Crunch McKinney Announces One-Day Cyber Sale", July 10, 2026 — the release announcing a one-day Cyber Sale on Saturday, July 11, for the Eldorado Parkway club: https://www.prnewswire.com/news-releases/crunch-mckinney-announces-one-day-cyber-sale-302822746.html
 - Crunch Fitness join page for the McKinney club, with promo code `BELLS` — re-checked live December 8, 2026, 06:58 CST: https://crunch.com/join?club=669&promo=BELLS
-- The claim-check skill, in d-sanoj/claude-skills (branch `skill/claim-check` until its pull request is merged): https://github.com/d-sanoj/claude-skills/tree/skill/claim-check/claim-check
+- The claim-check skill, in d-sanoj/claude-skills: https://github.com/d-sanoj/claude-skills/tree/main/claim-check
 - The audit: the extractor and checker scripts, and the full report over posts #30–36, are downloads with this post: [extract-claims.py](extract-claims.py), [check-claims.py](check-claims.py), [claim-audit-30-36.json](claim-audit-30-36.json)
 
