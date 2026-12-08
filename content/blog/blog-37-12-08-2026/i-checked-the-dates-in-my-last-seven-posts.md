@@ -83,7 +83,7 @@ The 23 claims that did have a cited source are where it gets interesting, becaus
 
 # Six of the sixteen matches were the wrong event
 
-Read the matched context for each of the 16 MATCHes, and 5 of them match the date as a *different event*:
+Read the matched context for each of the 16 MATCHes, and 6 of them match the date as a *different event*:
 
 | Claim | What the page actually said | The date is real; the event is not the claim |
 | --- | --- | --- |
