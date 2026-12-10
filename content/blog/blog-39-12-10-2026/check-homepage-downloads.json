@@ -1,0 +1,82 @@
+{
+  "files": [
+    {
+      "file": "HTML",
+      "url": "https://sanoj.dev/",
+      "bytes": 7575,
+      "status": 200
+    },
+    {
+      "file": "Font (JosefinSans-VF.ttf)",
+      "url": "https://sanoj.dev/assets/fonts/JosefinSans-VF.ttf",
+      "bytes": 118588,
+      "status": 200
+    },
+    {
+      "file": "Cloudflare beacon (beacon.min.js)",
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "bytes": 31853,
+      "status": 200
+    },
+    {
+      "file": "main.js (entry point)",
+      "url": "https://sanoj.dev/app/main.js",
+      "bytes": 1839,
+      "status": 200
+    },
+    {
+      "file": "favicon.svg",
+      "url": "https://sanoj.dev/assets/favicon.svg",
+      "bytes": 1480,
+      "status": 200
+    },
+    {
+      "file": "favicon-32.png",
+      "url": "https://sanoj.dev/assets/favicon-32.png",
+      "bytes": 301,
+      "status": 200
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "url": "https://sanoj.dev/assets/apple-touch-icon.png",
+      "bytes": 1264,
+      "status": 200
+    },
+    {
+      "file": "layout-wide.json",
+      "url": "https://sanoj.dev/data/layout-wide.json",
+      "bytes": 72447,
+      "status": 200
+    },
+    {
+      "file": "glyphs-used.json",
+      "url": "https://sanoj.dev/data/glyphs-used.json",
+      "bytes": 77280,
+      "status": 200
+    },
+    {
+      "file": "portraits.json",
+      "url": "https://sanoj.dev/data/portraits.json",
+      "bytes": 139590,
+      "status": 200
+    },
+    {
+      "file": "layout-narrow.json (phone only, for reference)",
+      "url": "https://sanoj.dev/data/layout-narrow.json",
+      "bytes": 71721,
+      "status": 200
+    }
+  ],
+  "js_modules_reachable": 38,
+  "js_bytes_reachable": 60981,
+  "js_files_not_loaded": [
+    {
+      "file": "dist/widgets/loader/main.js",
+      "bytes": 210
+    }
+  ],
+  "js_bytes_not_loaded": 210,
+  "total_desktop_bytes": 511359,
+  "total_desktop_bytes_without_beacon": 479506,
+  "total_desktop_kb": 499.4
+}
