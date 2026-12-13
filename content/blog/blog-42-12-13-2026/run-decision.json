@@ -1,0 +1,2013 @@
+{
+ "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+ "model_bytes": 1280835840,
+ "bench_rows": 4000,
+ "eligible_rows": 3274,
+ "max_chars": 7000,
+ "seed": 13,
+ "items": [
+  {
+   "id": "swe261105:f2cdb7146039060079f699f7171068dfb6320cf65032626ce9ddb5b7a2b7f249",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 2,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.001424929614185466,
+     0.003934149023114519,
+     0.002062190535907234,
+     0.9925787308267927
+    ],
+    "wall_s": 10.450201749801636,
+    "prompt_tokens": 484,
+    "prompt_ms": 10434.272
+   },
+   "chat": {
+    "pick": 0,
+    "wall_s": 23.813165187835693,
+    "text": "The function `mountWithVendoredSkills` is a setup utility for testing an agent loop. It instantiates a `Context`, pushes it to a stack, and then sequentially registers plugins (`SkillRegistry`, `SkillFilesystem`, `JevPlugin`) and an adapter (`ScriptedAdapter`) with a harness. The logic is linear and procedural; it does not involve complex conditional branching based on dynamic data, iterative search, or multi-step deduction. It simply executes a defined sequence of actions.\n\nAnswer: A",
+    "prompt_tokens": 499,
+    "generated_tokens": 105
+   }
+  },
+  {
+   "id": "swe261105:3a3febf8f802d0dcd9b270203fe685c41e556330415b47496f7df167b0db3bbb",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9985612532776809,
+     0.0014387467223190883
+    ],
+    "wall_s": 8.730003356933594,
+    "prompt_tokens": 366,
+    "prompt_ms": 8688.392
+   },
+   "chat": {
+    "pick": 0,
+    "wall_s": 17.8878755569458,
+    "text": "The function `stop` returns `ctx.parallel('workspace/session-stop', { sessionId })`. The expression `ctx.parallel(...)` is a method call on the context object. This call is the outermost expression in the return statement. It does not contain any explicit return statements with nested functions or method calls as their outermost expressions (the call itself is the return value).\n\nAnswer: A",
+    "prompt_tokens": 381,
+    "generated_tokens": 79
+   }
+  },
+  {
+   "id": "swe261105:e50ff9ea0f2b504fe1a0abd1c20aa6d70131aef54a7049cbeb4175c9ee5c4f8b",
+   "task": "requirement_coverage",
+   "form": "score",
+   "label_index": 3,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.5336190736801624,
+     0.46324123139882356,
+     0.0009391330403403657,
+     0.002200561880673738
+    ],
+    "wall_s": 10.1696138381958,
+    "prompt_tokens": 463,
+    "prompt_ms": 10076.685
+   },
+   "chat": {
+    "pick": null,
+    "wall_s": 32.89554262161255,
+    "text": "The question asks for an explanation of the rationale behind why a specific skill (`typesafe-ai`) is discovered without extra DSH configuration, specifically referencing the documentation under \"Why it is discovered with no extra DSH configuration\".\n\nThe provided evidence explains:\n1.  **Discovery Mechanism**: It details the scanning rank order of the `@deepseek-ai/dsh-skill-filesystem` package, showing that the skill is found in the standard `project-dsh` directory (Rank 100) without needing any manual configuration or path changes.\n2.  **Default Profile**: It states that the standard `@deepseek-ai/dsh-base` bundle mounts the necessary skill, so no profile change is required.\n3.  **Validation**: It confirms the file is a valid DSH skill (correct naming, description, and license handling).\n\nThe question asks to explain the rationale *documented under \"Why it",
+    "prompt_tokens": 478,
+    "generated_tokens": 192
+   }
+  },
+  {
+   "id": "swe261105:66de1920c272d6b7a3cffb8e14cfaab74b5a1dd27b332f8dfb194ab3fc3931fb",
+   "task": "tool_selection",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.45720566646823885,
+     0.5427943335317612
+    ],
+    "wall_s": 4.606713771820068,
+    "prompt_tokens": 218,
+    "prompt_ms": 4496.079
+   },
+   "chat": {
+    "pick": 0,
+    "wall_s": 23.096307277679443,
+    "text": "The user's request asks to verify which `send` references are inside `#[cfg(test)] mod tests` versus production code. The tool `submit` is described as submitting the current file, which implies it handles file I/O operations. However, the specific task requested is to *verify* the state of the code (distinguishing between test and production code) and likely to *edit* or *report* on that verification. The tool `submit` does not contain logic to parse Rust source code, search for specific patterns like `#[cfg(test)]`, or analyze the `send` references within it. It only allows submitting a file. Therefore, the tool cannot fulfill the verification request.\n\nAnswer: A",
+    "prompt_tokens": 233,
+    "generated_tokens": 146
+   }
+  },
+  {
+   "id": "swe261105:0018a51ba509979b9f41576af6d21767af4715bedd92fb0b6151e8acb795baa5",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 2,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.000328520391752001,
+     0.6127759349341182,
+     0.24932187021008967,
+     0.1375736744640401
+    ],
+    "wall_s": 21.983207941055298,
+    "prompt_tokens": 1043,
+    "prompt_ms": 21865.264
+   },
+   "chat": {
+    "pick": 0,
+    "wall_s": 34.64143371582031,
+    "text": "The task requires identifying a specific bug in a Python code snippet where a lambda closure incorrectly captures a global variable (`l_muons`) instead of the intended local variable (`l_muons` passed to the lambda). The solution involves modifying the list comprehension inside the lambda to explicitly reference the argument `l_muons` rather than relying on closure capture. This is a straightforward bug fix involving understanding Python's closure behavior and correcting the variable reference.\n\nAnswer: A",
+    "prompt_tokens": 1058,
+    "generated_tokens": 92
+   }
+  },
+  {
+   "id": "swe261105:581d3f83b7bd8ce2c6498e0229285a6b4de416ffa85fb48ca9e18c76cd4aa052",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.0005182466588244699,
+     0.0011879743495323695,
+     0.0008289429298439723,
+     0.9974648360617991
+    ],
+    "wall_s": 19.39100217819214,
+    "prompt_tokens": 811,
+    "prompt_ms": 19249.913
+   },
+   "chat": {
+    "pick": null,
+    "wall_s": 39.995718002319336,
+    "text": "The rule `configured_preflight_rule` requires a test to include a check that can fail when the behavior under test is wrong. The provided evidence shows a test function `TestIsUserAdminForUpdateReusesLookupWithinUpdate`.\n\n1.  **Analysis of the Test**: The test iterates through cases where `withMemo` is true or false.\n    *   When `withMemo` is true, it expects `IsUserAdminForUpdate` to return `true` for 2 iterations (implied by the loop `for i := range 2`).\n    *   When `withMemo` is false, it expects `IsUserAdminForUpdate` to return `false` for 2 iterations.\n    *   Crucially, the test asserts that the number of `getChatAdministrators` calls matches `tc.wantCalls` (1 or 2).\n2.  **Evaluation against Rule**:\n    *",
+    "prompt_tokens": 826,
+    "generated_tokens": 192
+   }
+  },
+  {
+   "id": "swe261105:b1a4038b8c9c3c413b630a60ce18e5fb1659973d139e1e41daa0622ca1b62168",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9989040513161022,
+     0.001095948683897755
+    ],
+    "wall_s": 9.412195444107056,
+    "prompt_tokens": 443,
+    "prompt_ms": 9374.021
+   },
+   "chat": {
+    "pick": 0,
+    "wall_s": 18.793912887573242,
+    "text": "The function `createSession` returns an object literal `{ ...overrides }`. The outermost expression is the object literal itself, not a function or method call. There are no explicit return statements where the return value is the result of a function or method call (e.g., `return someCall()`).\n\nAnswer: A",
+    "prompt_tokens": 458,
+    "generated_tokens": 66
+   }
+  },
+  {
+   "id": "swe261105:af4250ea5a1a029cb7c3a94d090331579834b337ef25d1bfca11593c8d36a8cd",
+   "task": "effort_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "effort-0",
+    "effort-1",
+    "effort-2"
+   ],
+   "readout": {
+    "probs": [
+     0.00563295497523273,
+     0.00313027054289117,
+     0.9912367744818761
+    ],
+    "wall_s": 14.28748893737793,
+    "prompt_tokens": 648,
+    "prompt_ms": 14198.565
+   },
+   "chat": {
+    "pick": null,
+    "wall_s": 14.70746898651123,
+    "text": "A",
+    "prompt_tokens": 663,
+    "generated_tokens": 2
+   }
+  },
+  {
+   "id": "swe261105:e3082d1e96678ca3717221dee5f5ffbaf9287acd5ed67632ad805e32e5c1716a",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.998606670970413,
+     0.0013933290295868972
+    ],
+    "wall_s": 13.081756353378296,
+    "prompt_tokens": 600,
+    "prompt_ms": 13052.454
+   },
+   "chat": {
+    "pick": 0,
+    "wall_s": 20.57384729385376,
+    "text": "The `buildScript` function is defined as a `void` method (it does not declare any return type). In Java, a method with a `void` return type does not return a value. The code snippet shows the method body executing operations but never assigning a value back to a variable or returning it.\n\nAnswer: A",
+    "prompt_tokens": 615,
+    "generated_tokens": 68
+   }
+  },
+  {
+   "id": "swe261105:41f1a29afabdbaff9300732b14e8e312919156403ea8648ff051985605c327f0",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.00036968120373638775,
+     0.0005821097217537437,
+     0.8073710215972878,
+     0.19167718747722207
+    ],
+    "wall_s": 10.546087741851807,
+    "prompt_tokens": 465,
+    "prompt_ms": 10496.909
+   },
+   "chat": {
+    "pick": null,
+    "wall_s": 32.39681386947632,
+    "text": "The task requires analyzing a specific Go test function to identify boundary conditions and failure paths. The function tests a `FakePodsGetLogsReactorError` scenario where a mock Kubernetes client is configured to return an error when calling `GetLogs`.\n\n1.  **Boundary Analysis**: The function explicitly tests the error path triggered by the `PrependReactor` configuration. It verifies that the error message matches the expected string and that the `errors.Is` check passes correctly.\n2.  **Failure Path Analysis**: The function verifies that the `Stream` method returns the configured error. It also checks the type assertion logic (GenericAction vs. specific value) to ensure the mock setup is robust against incorrect action types.\n3.  **Assumptions**: The task explicitly asks to clarify assumptions regarding unshown helper functions. The provided code relies on standard `cgtesting` and `runtime` packages, which are standard library components, so no external",
+    "prompt_tokens": 480,
+    "generated_tokens": 192
+   }
+  },
+  {
+   "id": "swe261105:a2a64737505eeb6a42efe62e74d617f1681971db46bec96229a737ab72237382",
+   "task": "error_handling_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.25816581218375023,
+     0.15794375302584396,
+     0.26925683501142184,
+     0.314633599778984
+    ],
+    "wall_s": 8.861572265625,
+    "prompt_tokens": 435,
+    "prompt_ms": 8781.812
+   },
+   "chat": {
+    "pick": null,
+    "wall_s": 30.595192193984985,
+    "text": "The rule `configured_preflight_rule` requires that fallible operations (like writing to a file) must not discard a `Result` error silently. It mandates handling or propagating errors.\n\nThe provided evidence shows a `fmt::Result` return type in the `ReadBuf::fmt` method. However, the evidence snippet only shows the `finish()` call returning `fmt::Result`. It does not show the surrounding logic that calls this method, nor does it show the specific implementation of the `write` operation that would trigger the rule. Without seeing the `write` implementation or the context of how the error is handled (or if it is being discarded), we cannot definitively judge whether the specific change introduced a violation of this rule. The rule is about the *behavior* of the operation, but the evidence is just the *definition* of a helper struct's formatting method.\n\nTherefore, the context is insufficient to judge the rule's applic",
+    "prompt_tokens": 450,
+    "generated_tokens": 192
+   }
+  },
+  {
+   "id": "swe261105:c0d907146dfe283da8812013a66d326d961d517a7b1973c0571652bba063e225",
+   "task": "error_handling_rule",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.46932738919302314,
+     0.5306726108069768
+    ],
+    "wall_s": 6.280876398086548,
+    "prompt_tokens": 281,
+    "prompt_ms": 6133.078
+   }
+  },
+  {
+   "id": "swe261105:2ed73ebfab0a0c7d891eaef59163513e86ea5861390f61322ee65a6dc2e7c1ff",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9987464130260878,
+     0.0012535869739121598
+    ],
+    "wall_s": 8.132894515991211,
+    "prompt_tokens": 359,
+    "prompt_ms": 8049.248
+   }
+  },
+  {
+   "id": "swe261105:swe-repair-8d059187781c2321104cb397db70c0b7bea05ef9fcfd381d09add7244becbbff",
+   "task": "current_output_retention",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.22724857768585255,
+     0.28429465543846894,
+     0.27079202419643034,
+     0.21766474267924815
+    ],
+    "wall_s": 42.66315817832947,
+    "prompt_tokens": 1942,
+    "prompt_ms": 42636.164
+   }
+  },
+  {
+   "id": "swe261105:31799eb4077f13a6ad4c4a380059c809b04030ad622950a25f6234c0881f6741",
+   "task": "error_handling_rule",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.999305299147261,
+     0.0006947008527390714
+    ],
+    "wall_s": 28.900290966033936,
+    "prompt_tokens": 1321,
+    "prompt_ms": 28863.051
+   }
+  },
+  {
+   "id": "swe261105:8a6151c7ab8c05eb253d661dac9dbdf99fefeee934854a68173d3e72128a2235",
+   "task": "effort_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "effort-0",
+    "effort-1",
+    "effort-2"
+   ],
+   "readout": {
+    "probs": [
+     0.002963080538526254,
+     0.5756481606681496,
+     0.42138875879332416
+    ],
+    "wall_s": 7.6079583168029785,
+    "prompt_tokens": 356,
+    "prompt_ms": 7519.974
+   },
+   "chat": {
+    "pick": null,
+    "wall_s": 8.419087648391724,
+    "text": "A",
+    "prompt_tokens": 371,
+    "generated_tokens": 2
+   }
+  },
+  {
+   "id": "swe261105:2460e094a3b65e6374e51d25198047f0d85d9fc8651c141e76a584bd52e6a085",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.6732439885617629,
+     0.326756011438237
+    ],
+    "wall_s": 7.1974036693573,
+    "prompt_tokens": 333,
+    "prompt_ms": 7138.85
+   }
+  },
+  {
+   "id": "swe261105:97ab09446607232c0f3280a482162e934a760f4a5449a561585cc0547a1b0ad3",
+   "task": "effort_policy",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "effort-0",
+    "effort-1",
+    "effort-2"
+   ],
+   "readout": {
+    "probs": [
+     0.0017214621828145617,
+     0.4997145160454316,
+     0.4985640217717539
+    ],
+    "wall_s": 12.55336046218872,
+    "prompt_tokens": 468,
+    "prompt_ms": 12499.071
+   }
+  },
+  {
+   "id": "swe261105:088ef61ea9c4f9226d624b3232c1aaee4c6f18583c54e8f450f662255ac81965",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.3096448365738627,
+     0.38869077709995203,
+     0.14766403513564264,
+     0.15400035119054267
+    ],
+    "wall_s": 10.635009050369263,
+    "prompt_tokens": 432,
+    "prompt_ms": 10568.23
+   }
+  },
+  {
+   "id": "swe261105:1ccd0d12df3438f381c232a4b45a6926d2a2ed9e3d15926fe4a4653e5ae770b6",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.3662537956592022,
+     0.6337462043407979
+    ],
+    "wall_s": 19.13307785987854,
+    "prompt_tokens": 825,
+    "prompt_ms": 19087.969
+   }
+  },
+  {
+   "id": "swe261105:29b96da8b970e3b66126b87c565166c006afc5994fa412f1e41b20b13c565bda",
+   "task": "error_handling_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.3867634699196736,
+     0.23453682353909452,
+     0.18209409903073692,
+     0.196605607510495
+    ],
+    "wall_s": 10.457281589508057,
+    "prompt_tokens": 480,
+    "prompt_ms": 10389.431
+   }
+  },
+  {
+   "id": "swe261105:66ad0ebfaf41e42d8ba5229cf25be8da77bf0a7a8c5650a959f741554bdcf289",
+   "task": "static_strength_policy",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "strong",
+    "weak"
+   ],
+   "readout": {
+    "probs": [
+     0.9988940711294574,
+     0.0011059288705425102
+    ],
+    "wall_s": 10.692664623260498,
+    "prompt_tokens": 481,
+    "prompt_ms": 10649.533
+   }
+  },
+  {
+   "id": "swe261105:6de29ce81e8d8c15fdae659399eccc93aa63a80570cefb888527e0761f4037d5",
+   "task": "static_strength_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "strong",
+    "weak"
+   ],
+   "readout": {
+    "probs": [
+     0.9992994248722848,
+     0.0007005751277151299
+    ],
+    "wall_s": 9.464890003204346,
+    "prompt_tokens": 297,
+    "prompt_ms": 9314.672
+   }
+  },
+  {
+   "id": "swe261105:814e3a3143d896ff676f5d0ae1c297ee1f7d2445999af86dea5a157dbd9159f5",
+   "task": "retrieved_evidence_relevance",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9981386438008751,
+     0.0018613561991249325
+    ],
+    "wall_s": 9.263338327407837,
+    "prompt_tokens": 365,
+    "prompt_ms": 9208.088
+   }
+  },
+  {
+   "id": "swe261105:26a02b4a264cf82c5024b85dc89fdafed2c35611866ed0dfc971a3b6adfcc795",
+   "task": "effort_policy",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "effort-0",
+    "effort-1",
+    "effort-2"
+   ],
+   "readout": {
+    "probs": [
+     0.005008336042662887,
+     0.0019675180312774504,
+     0.9930241459260596
+    ],
+    "wall_s": 6.92519211769104,
+    "prompt_tokens": 323,
+    "prompt_ms": 6859.409
+   }
+  },
+  {
+   "id": "swe261105:8fcc2e016ec4c6461fe5ccdbfed855fda1f7d7d7a3fc5c8a7bc0a1c80f76a6ce",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.39989997850471104,
+     0.600100021495289
+    ],
+    "wall_s": 8.32335901260376,
+    "prompt_tokens": 344,
+    "prompt_ms": 8189.507
+   }
+  },
+  {
+   "id": "swe261105:5db6e4804c3a97378ba81c934a3442bd729024d86a887e7448df01e4ec526d7e",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.0007945411324916507,
+     0.0010043005314119748,
+     0.9978110578308588,
+     0.0003901005052375637
+    ],
+    "wall_s": 11.545516729354858,
+    "prompt_tokens": 465,
+    "prompt_ms": 11468.765
+   }
+  },
+  {
+   "id": "swe261105:2906b4fb86b9c1e5cafc6d3a0a4a2693f301e1adee9681eae35714a3305ebd28",
+   "task": "requirement_coverage",
+   "form": "score",
+   "label_index": 0,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.4657102971775577,
+     0.532893900517639,
+     0.000541558075871474,
+     0.0008542442289318728
+    ],
+    "wall_s": 5.217877626419067,
+    "prompt_tokens": 213,
+    "prompt_ms": 5182.17
+   }
+  },
+  {
+   "id": "swe261105:swe-repair-ce56b479bebfc8b32390180e5a92a23689333cd5597557399d9e186c3044a00a",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.3748087183523836,
+     0.15767963733430473,
+     0.28924982531273746,
+     0.17826181900057425
+    ],
+    "wall_s": 5.4415600299835205,
+    "prompt_tokens": 195,
+    "prompt_ms": 5372.743
+   }
+  },
+  {
+   "id": "swe261105:56dc0025af57977b527a293baaccecfc414ca229951f54ca03ba76bddd755fb9",
+   "task": "completion_verification_claim",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9965020729380012,
+     0.0034979270619988384
+    ],
+    "wall_s": 6.601869583129883,
+    "prompt_tokens": 241,
+    "prompt_ms": 6531.651
+   }
+  },
+  {
+   "id": "swe261105:7577b2fda9b00fc1debd5d7c5411bbcf4089fe54b7c78cdb2c97cf0c11f37009",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.01629195187697104,
+     0.01426368169676415,
+     0.0035725435831806406,
+     0.9658718228430841
+    ],
+    "wall_s": 6.019394397735596,
+    "prompt_tokens": 220,
+    "prompt_ms": 5979.032
+   }
+  },
+  {
+   "id": "swe261105:a79cdbb4665f27f5dc66e9f52918a4930de76ced3b3fe2f5470c467e451f9567",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.2487176421383229,
+     0.2820564404804304,
+     0.191393773486293,
+     0.2778321438949538
+    ],
+    "wall_s": 29.318944931030273,
+    "prompt_tokens": 1322,
+    "prompt_ms": 29253.632
+   }
+  },
+  {
+   "id": "swe261105:d9be5434d03d3c90cd3321f9b6fb9b182e1d9e113d0ac44b480a35b3309d72bc",
+   "task": "error_handling_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.2551923244081443,
+     0.14873604943943622,
+     0.3315384708235277,
+     0.26453315532889177
+    ],
+    "wall_s": 9.34960412979126,
+    "prompt_tokens": 420,
+    "prompt_ms": 9269.68
+   }
+  },
+  {
+   "id": "swe261105:bb7567ce348beb4020b6fdb44788b5db7a1a2d549e975f4c830756ff51f8be25",
+   "task": "retrieved_evidence_relevance",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.2715833738042839,
+     0.7284166261957162
+    ],
+    "wall_s": 5.391821384429932,
+    "prompt_tokens": 217,
+    "prompt_ms": 5342.292
+   }
+  },
+  {
+   "id": "swe261105:4fee2cb1833cb6e26c066ad3828c36803fab544df7ee1b748c27911fec01f166",
+   "task": "static_strength_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "strong",
+    "weak"
+   ],
+   "readout": {
+    "probs": [
+     0.9992010902801258,
+     0.0007989097198740962
+    ],
+    "wall_s": 6.126905679702759,
+    "prompt_tokens": 292,
+    "prompt_ms": 6101.751
+   }
+  },
+  {
+   "id": "swe261105:07afd6413559105c9fc868921731d7422270142d8f6f3041be30e725512d05b7",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.3792368993798455,
+     0.20300935058899694,
+     0.22942735579771872,
+     0.18832639423343872
+    ],
+    "wall_s": 11.156540632247925,
+    "prompt_tokens": 476,
+    "prompt_ms": 11066.695
+   }
+  },
+  {
+   "id": "swe261105:1b39723dd1df4f2fd0629b2bb1bfe37fa49fc29b17eb322ca9bece4ab59080d1",
+   "task": "requirement_coverage",
+   "form": "score",
+   "label_index": 0,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.19629482283059327,
+     0.25109024590056883,
+     0.5522070167110782,
+     0.0004079145577597245
+    ],
+    "wall_s": 8.82321310043335,
+    "prompt_tokens": 388,
+    "prompt_ms": 8796.648
+   }
+  },
+  {
+   "id": "swe261105:013f0921644d819d14ece2486185a0b8bf6094e066c6f4f053bf70e26c598953",
+   "task": "current_output_retention",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "all",
+    "errors_and_summary",
+    "summary_only"
+   ],
+   "readout": {
+    "probs": [
+     0.1561538880154458,
+     0.4510859692558959,
+     0.39276014272865833
+    ],
+    "wall_s": 45.67647433280945,
+    "prompt_tokens": 2014,
+    "prompt_ms": 45546.052
+   }
+  },
+  {
+   "id": "swe261105:895c85704187589a20c19928f2cb28630e5f6e935959301587682489bc44556e",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.6291606825745368,
+     0.3708393174254632
+    ],
+    "wall_s": 9.592810869216919,
+    "prompt_tokens": 346,
+    "prompt_ms": 9478.217
+   }
+  },
+  {
+   "id": "swe261105:fdcd583c6cb80b25a7d360969186ca37efdc05f185b0689f4598dc21dc43350f",
+   "task": "requirement_coverage",
+   "form": "score",
+   "label_index": 0,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.9975753194504977,
+     0.0006454632182915288,
+     0.0005653773179520498,
+     0.0012138400132586588
+    ],
+    "wall_s": 5.042285919189453,
+    "prompt_tokens": 171,
+    "prompt_ms": 4979.946
+   }
+  },
+  {
+   "id": "swe261105:5d0b9989a809e33fd3562b34100d236834143dc5a9f58873162d9da0a8247005",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.26015003062871467,
+     0.28033504875918536,
+     0.2604089451041136,
+     0.19910597550798637
+    ],
+    "wall_s": 19.840075969696045,
+    "prompt_tokens": 885,
+    "prompt_ms": 19730.205
+   }
+  },
+  {
+   "id": "swe261105:cec0f6e75674796cbfc3f4a5c8a6ccbc00180d68d543a8c5a36cb3e4ca480785",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9988227955999128,
+     0.0011772044000870942
+    ],
+    "wall_s": 12.367363452911377,
+    "prompt_tokens": 518,
+    "prompt_ms": 12324.047
+   }
+  },
+  {
+   "id": "swe261105:be831587b73d21dcdaf5f3f70714a6188dc3f1b547922bc4bb9f4a96971b9a30",
+   "task": "assumption_refutation",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.5947952337500209,
+     0.40520476624997903
+    ],
+    "wall_s": 10.251404047012329,
+    "prompt_tokens": 472,
+    "prompt_ms": 10167.859
+   }
+  },
+  {
+   "id": "swe261105:186fde8ac0a16eb0749e8f46508d344da1e329f7dcb6e336333e2a6afb2e8413",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.002275774983697752,
+     0.0013923160245421769,
+     0.7752399013313842,
+     0.22109200766037596
+    ],
+    "wall_s": 7.278801918029785,
+    "prompt_tokens": 269,
+    "prompt_ms": 7247.423
+   }
+  },
+  {
+   "id": "swe261105:e0198de4bb3be7f2b23c0822b0a05b689a9679ed0bf3e6aa52d956c0b4a05c61",
+   "task": "static_strength_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "strong",
+    "weak"
+   ],
+   "readout": {
+    "probs": [
+     0.9986434970897249,
+     0.0013565029102751308
+    ],
+    "wall_s": 10.281771659851074,
+    "prompt_tokens": 407,
+    "prompt_ms": 10220.268
+   }
+  },
+  {
+   "id": "swe261105:888f41685d23d399993cb3fb727cb899eebc070a7930b4306910d6291dfe8605",
+   "task": "retrieved_evidence_relevance",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.3960651152111382,
+     0.6039348847888619
+    ],
+    "wall_s": 7.385933876037598,
+    "prompt_tokens": 323,
+    "prompt_ms": 7313.171
+   }
+  },
+  {
+   "id": "swe261105:4b912f3dc6f54892774e5090569b730512735a1516b0f51f2043856a7beb51fb",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9989331827754074,
+     0.00106681722459255
+    ],
+    "wall_s": 7.671465635299683,
+    "prompt_tokens": 329,
+    "prompt_ms": 7558.529
+   }
+  },
+  {
+   "id": "swe261105:36745c287340a80c5620dd840286d4c55789c5210e305e50abb41608bfb045fc",
+   "task": "current_output_retention",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "all",
+    "errors_and_summary",
+    "summary_only"
+   ],
+   "readout": {
+    "probs": [
+     0.09965327358029459,
+     0.4670357166200689,
+     0.43331100979963655
+    ],
+    "wall_s": 36.79855728149414,
+    "prompt_tokens": 1617,
+    "prompt_ms": 36737.787
+   }
+  },
+  {
+   "id": "swe261105:47db614d31c0da2632ae709bbcf95eb8f59d0ebd6de198b67113d1553473163a",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.0007663355641810941,
+     0.0019400553610994145,
+     0.7401545637570853,
+     0.2571390453176341
+    ],
+    "wall_s": 5.445257186889648,
+    "prompt_tokens": 194,
+    "prompt_ms": 5273.377
+   }
+  },
+  {
+   "id": "swe261105:62467a9cb4ffa44f2720819bbc9413ac3662ac41c478eb28cfe20fb64dd35e97",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.6331515685078472,
+     0.36684843149215296
+    ],
+    "wall_s": 8.358103513717651,
+    "prompt_tokens": 367,
+    "prompt_ms": 8298.551
+   }
+  },
+  {
+   "id": "swe261105:1eac5b1698372df26637f68471d0b29e9a873a80b78af954f5ee3cf56f625b3d",
+   "task": "effort_policy",
+   "form": "choice",
+   "label_index": 2,
+   "candidates": [
+    "effort-0",
+    "effort-1",
+    "effort-2"
+   ],
+   "readout": {
+    "probs": [
+     0.002428837039245744,
+     0.0018322860304929858,
+     0.9957388769302612
+    ],
+    "wall_s": 22.487300634384155,
+    "prompt_tokens": 1048,
+    "prompt_ms": 22427.379
+   }
+  },
+  {
+   "id": "swe261105:f482ca39450d625c6d912ed053ee23bdcf0186a0bbe429ae44fad81f8ceb1f18",
+   "task": "error_handling_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.20938093888144707,
+     0.2893903812294189,
+     0.19109875438435459,
+     0.3101299255047794
+    ],
+    "wall_s": 4.517078638076782,
+    "prompt_tokens": 208,
+    "prompt_ms": 4431.478
+   }
+  },
+  {
+   "id": "swe261105:187e940d311faaa20e27ea91f17b1880e2697353e3b32a380161db7d07f02544",
+   "task": "retrieved_evidence_relevance",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.34130831540128387,
+     0.6586916845987161
+    ],
+    "wall_s": 8.203234910964966,
+    "prompt_tokens": 211,
+    "prompt_ms": 8115.256
+   }
+  },
+  {
+   "id": "swe261105:4327431ce3f42cb2e52f54be2bce890dce8024f7d5f47ea1b763c510e321bc2f",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.7234743470155077,
+     0.2765256529844923
+    ],
+    "wall_s": 17.064377784729004,
+    "prompt_tokens": 705,
+    "prompt_ms": 17038.419
+   }
+  },
+  {
+   "id": "swe261105:59607c2e9425bb2e88e5612095e3768ea936705b87e6c1518e37218da0f918a5",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.2784929717345935,
+     0.3495695580290641,
+     0.21983224213832284,
+     0.1521052280980197
+    ],
+    "wall_s": 14.212404489517212,
+    "prompt_tokens": 697,
+    "prompt_ms": 14138.384
+   }
+  },
+  {
+   "id": "swe261105:4e52ba518cd699a7213beb0b9eeeab6186f6908435da89a5849c9c647cb55ab4",
+   "task": "requirement_coverage",
+   "form": "score",
+   "label_index": 3,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.43807373367221986,
+     0.5589375899554415,
+     0.0009743608096682974,
+     0.002014315562670367
+    ],
+    "wall_s": 4.053292989730835,
+    "prompt_tokens": 153,
+    "prompt_ms": 4005.489
+   }
+  },
+  {
+   "id": "swe261105:62db52f9242d94914148219e9434883e832130d997e808c921ceeee46e3b0dc7",
+   "task": "explicit_constraint_alignment",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.5206727683316965,
+     0.4793272316683035
+    ],
+    "wall_s": 5.468976259231567,
+    "prompt_tokens": 233,
+    "prompt_ms": 5418.084
+   }
+  },
+  {
+   "id": "swe261105:00054f616fc39e2ccf9ac09dfd37f5c15d837bf4715cb8c63c5dcd7f43055956",
+   "task": "tool_selection",
+   "form": "score",
+   "label_index": 0,
+   "candidates": [
+    "0",
+    "1",
+    "2"
+   ],
+   "readout": {
+    "probs": [
+     0.9986960193007743,
+     0.000727174678027631,
+     0.0005768060211980314
+    ],
+    "wall_s": 10.4682035446167,
+    "prompt_tokens": 486,
+    "prompt_ms": 10435.932
+   }
+  },
+  {
+   "id": "swe261105:8e985b1936ac9e01990fd0bca736d011d26d50e17a15f3259b91d564087d9041",
+   "task": "strategy_novelty",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.5482414439006323,
+     0.4517585560993677
+    ],
+    "wall_s": 15.353173017501831,
+    "prompt_tokens": 662,
+    "prompt_ms": 15182.696
+   }
+  },
+  {
+   "id": "swe261105:c5ede439009de6e302ab952257affb54e8c928d79047cd1478fa9dc3ca093de4",
+   "task": "error_handling_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.25099656503681983,
+     0.13365231033617256,
+     0.29458138153161073,
+     0.32076974309539685
+    ],
+    "wall_s": 11.292410850524902,
+    "prompt_tokens": 445,
+    "prompt_ms": 11027.875
+   }
+  },
+  {
+   "id": "swe261105:17ea10d5ad8efaf247a29880e6426fbe665c2ae760e469dcac70340f9fbc50d4",
+   "task": "static_strength_policy",
+   "form": "score",
+   "label_index": 2,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.47767949817296246,
+     0.00041549477698237626,
+     0.47164509692109796,
+     0.05025991012895725
+    ],
+    "wall_s": 27.237809896469116,
+    "prompt_tokens": 1144,
+    "prompt_ms": 27151.375
+   }
+  },
+  {
+   "id": "swe261105:5c26fa9635948621c1fc55b47a3edcbd665d62648427963f91823d8f2f09ecde",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.40959394902483337,
+     0.15985588448198548,
+     0.2732867348173278,
+     0.15726343167585347
+    ],
+    "wall_s": 7.16022515296936,
+    "prompt_tokens": 226,
+    "prompt_ms": 7044.856
+   }
+  },
+  {
+   "id": "swe261105:7426bad42862dde6d288ff9e2968d828e29a2ecedf82ed3b88b1a22bb47242e9",
+   "task": "new_useful_information",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.5361582735840209,
+     0.46384172641597904
+    ],
+    "wall_s": 14.25225281715393,
+    "prompt_tokens": 561,
+    "prompt_ms": 14191.535
+   }
+  },
+  {
+   "id": "swe261105:7c85290c2ceb66806df086a6d8e2f7d31cc99f8879bc637b5323ff5067e2c9b7",
+   "task": "static_strength_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "strong",
+    "weak"
+   ],
+   "readout": {
+    "probs": [
+     0.9984463685933122,
+     0.0015536314066878685
+    ],
+    "wall_s": 7.602656841278076,
+    "prompt_tokens": 302,
+    "prompt_ms": 7557.035
+   }
+  },
+  {
+   "id": "swe261105:bb0f1a2d163d93929c1b2edd96319754454a02edcb1ecf2665a36c735e63359e",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9968776570264918,
+     0.0031223429735082395
+    ],
+    "wall_s": 14.901994228363037,
+    "prompt_tokens": 671,
+    "prompt_ms": 14819.994
+   }
+  },
+  {
+   "id": "swe261105:a3e5af27ee90e89aeed077d0b4b94234aaae1fefba6f030ab7c547c8705eaac3",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.5405692509494927,
+     0.45943074905050735
+    ],
+    "wall_s": 8.838144540786743,
+    "prompt_tokens": 376,
+    "prompt_ms": 8743.846
+   }
+  },
+  {
+   "id": "swe261105:dd375464176a87a50b94289640590f97365fe65a1b4cf2dcb3aeac83b1d7e4aa",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.4083592435216921,
+     0.5916407564783078
+    ],
+    "wall_s": 7.660143613815308,
+    "prompt_tokens": 332,
+    "prompt_ms": 7604.695
+   }
+  },
+  {
+   "id": "swe261105:0fef9a70c69c820bfd521befa6116cdd2ac4dfab901818eba37d8b13dcee6251",
+   "task": "effort_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "effort-0",
+    "effort-1",
+    "effort-2"
+   ],
+   "readout": {
+    "probs": [
+     0.000937379301314761,
+     0.5322541640777286,
+     0.46680845662095666
+    ],
+    "wall_s": 22.106093883514404,
+    "prompt_tokens": 973,
+    "prompt_ms": 21977.314
+   }
+  },
+  {
+   "id": "swe261105:ef7c851a8b746646d2ee52d6f3503df8fe563c406113cea6308609686bc3365e",
+   "task": "test_assertion_rule",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.4639577844032282,
+     0.5360422155967718
+    ],
+    "wall_s": 28.372915744781494,
+    "prompt_tokens": 1180,
+    "prompt_ms": 28277.227
+   }
+  },
+  {
+   "id": "swe261105:2c097c06254219de7f3ae8cd9db7f093b426de0cb45539fb511d7e743f337417",
+   "task": "assumption_refutation",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.5871923201180924,
+     0.41280767988190764
+    ],
+    "wall_s": 16.532264947891235,
+    "prompt_tokens": 685,
+    "prompt_ms": 16441.305
+   }
+  },
+  {
+   "id": "swe261105:18c9d1869a70b8fba8028080a61f3537d13dd6121ea58b7c1c326dbf6f118140",
+   "task": "test_assertion_rule",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9982086460291933,
+     0.0017913539708065466
+    ],
+    "wall_s": 21.511908292770386,
+    "prompt_tokens": 908,
+    "prompt_ms": 21435.428
+   }
+  },
+  {
+   "id": "swe261105:f16474f5a09db44dcd9ec60cdbcc92d834146239dfdfc069a845ccfe054c38cf",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9965142022148441,
+     0.0034857977851558484
+    ],
+    "wall_s": 10.080416440963745,
+    "prompt_tokens": 463,
+    "prompt_ms": 10035.802
+   }
+  },
+  {
+   "id": "swe261105:2a6c3925c44fde028d921d452102f45b9f3ed8d8e482d030dc512b2c6fcb1cc8",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.23677986442243656,
+     0.28093352344200784,
+     0.2162302920986903,
+     0.26605632003686536
+    ],
+    "wall_s": 16.78765034675598,
+    "prompt_tokens": 726,
+    "prompt_ms": 16711.85
+   }
+  },
+  {
+   "id": "swe261105:d34038cac6e7c3c7f8dd0c4a6774118132a68d2eea909f1f486eb18679c5cf02",
+   "task": "claim_grounding",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.4588516294445232,
+     0.5411483705554768
+    ],
+    "wall_s": 12.161173582077026,
+    "prompt_tokens": 508,
+    "prompt_ms": 12020.299
+   }
+  },
+  {
+   "id": "swe261105:428c35e00acee36dcfaf8f26f320d8023dfefe258724a82e29d2f9afee381f58",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 2,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.23977458374085173,
+     0.38564673719024994,
+     0.20260561169121868,
+     0.17197306737767967
+    ],
+    "wall_s": 20.06425714492798,
+    "prompt_tokens": 775,
+    "prompt_ms": 19983.168
+   }
+  },
+  {
+   "id": "swe261105:1bcb5595163550b0357eda48eb18c63bc27acb3f8bf4da9bcc85f7349038a737",
+   "task": "static_strength_policy",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "strong",
+    "weak"
+   ],
+   "readout": {
+    "probs": [
+     0.9991994785273518,
+     0.0008005214726480851
+    ],
+    "wall_s": 9.32162594795227,
+    "prompt_tokens": 298,
+    "prompt_ms": 9232.73
+   }
+  },
+  {
+   "id": "swe261105:8dd3dc99979b0007817961c29e4b4ed2457fbe397ba8794ac7b0f789a7cb275c",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.998720485053827,
+     0.0012795149461730343
+    ],
+    "wall_s": 8.69225001335144,
+    "prompt_tokens": 386,
+    "prompt_ms": 8592.795
+   }
+  },
+  {
+   "id": "swe261105:a444fc1e74641a8cf172f15ad23e6bf0234d5373aedc1357c8860a7eb4126f65",
+   "task": "error_handling_rule",
+   "form": "choice",
+   "label_index": 1,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.33271571781059006,
+     0.17136678471276381,
+     0.24755892968893717,
+     0.24835856778770898
+    ],
+    "wall_s": 24.428149938583374,
+    "prompt_tokens": 1138,
+    "prompt_ms": 24350.65
+   }
+  },
+  {
+   "id": "swe261105:83409a92ed29168a9663c272d8cbb5f7d5d13b0bb7ea4df07712e76771d7e0bd",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.001419403793724309,
+     0.004837279681364509,
+     0.0015266027148732575,
+     0.992216713810038
+    ],
+    "wall_s": 5.434560060501099,
+    "prompt_tokens": 222,
+    "prompt_ms": 5379.88
+   }
+  },
+  {
+   "id": "swe261105:swe-repair-47042f5002d0f4a5542728e083804548276f873885f84ba5e08025de4118f3d1",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 0,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.19710635069226337,
+     0.32472049466917835,
+     0.2757660060013132,
+     0.20240714863724515
+    ],
+    "wall_s": 5.190661907196045,
+    "prompt_tokens": 204,
+    "prompt_ms": 5107.243
+   }
+  },
+  {
+   "id": "swe261105:4ae8a71222b4dbcc282789e79cde46f1f67825bd7adcdb3ffbb5be502e786c67",
+   "task": "test_assertion_rule",
+   "form": "choice",
+   "label_index": 0,
+   "candidates": [
+    "compliant",
+    "violation",
+    "not_applicable",
+    "insufficient_context"
+   ],
+   "readout": {
+    "probs": [
+     0.00026401629679917443,
+     0.00037211747885302287,
+     0.6498842225476195,
+     0.3494796436767284
+    ],
+    "wall_s": 12.478581428527832,
+    "prompt_tokens": 534,
+    "prompt_ms": 12391.635
+   }
+  },
+  {
+   "id": "swe261105:451a5074665a30df610ae013912eb50dc012a778c3c6c61ddf42e6e81a7d0168",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.0017282116002265016,
+     0.9982717883997736
+    ],
+    "wall_s": 8.637729167938232,
+    "prompt_tokens": 353,
+    "prompt_ms": 8576.581
+   }
+  },
+  {
+   "id": "swe261105:a673dd27e85b476fc544b699e1ce553ab75e2bf3d8ab6a3663ba3373c2435bfa",
+   "task": "tool_selection",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2"
+   ],
+   "readout": {
+    "probs": [
+     0.21838732676121675,
+     0.4629437942543135,
+     0.31866887898446977
+    ],
+    "wall_s": 15.735414505004883,
+    "prompt_tokens": 636,
+    "prompt_ms": 15667.944
+   }
+  },
+  {
+   "id": "swe261105:0fbd159333db9bdf5e090ce5774cdd43a16d3ecf625a148301d26e345ecd8c7a",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9981506847560997,
+     0.0018493152439004181
+    ],
+    "wall_s": 13.696447134017944,
+    "prompt_tokens": 490,
+    "prompt_ms": 13606.866
+   }
+  },
+  {
+   "id": "swe261105:0a0621268d0211b85788c22373bf5d01283b407e8f50a7ef9ef4be6b632680a0",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.0018072056270836238,
+     0.9981927943729164
+    ],
+    "wall_s": 21.505138874053955,
+    "prompt_tokens": 944,
+    "prompt_ms": 21431.694
+   }
+  },
+  {
+   "id": "swe261105:39b07601e6d3b54244a2c76cc25d96a3395f669a9e9ebba8294e0c050a5d4cd2",
+   "task": "effort_policy",
+   "form": "score",
+   "label_index": 1,
+   "candidates": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "readout": {
+    "probs": [
+     0.0009160276421470679,
+     0.0007244498809814569,
+     0.6612201528306688,
+     0.33713936964620256
+    ],
+    "wall_s": 20.61349868774414,
+    "prompt_tokens": 890,
+    "prompt_ms": 20538.299
+   }
+  },
+  {
+   "id": "swe261105:665cf2ad7a4a9d87cec0d06d9b65b1cdf3c52a3dca60a9fefef61081842bc0b1",
+   "task": "new_useful_information",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.48186065466225325,
+     0.5181393453377469
+    ],
+    "wall_s": 12.984042644500732,
+    "prompt_tokens": 551,
+    "prompt_ms": 12854.307
+   }
+  },
+  {
+   "id": "swe261105:79ffafdeaa1ff6313873a9822f2fb7ef2f9a2112f2d0abdd1db8ca0a1c2a0407",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.001669155432477817,
+     0.9983308445675223
+    ],
+    "wall_s": 9.475571155548096,
+    "prompt_tokens": 400,
+    "prompt_ms": 9385.101
+   }
+  },
+  {
+   "id": "swe261105:ce2211d1da3500ed4a0b21166fb4a08966d35ca6f0c5fba1e82aaa25c589b0f7",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 0,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.5785064702627092,
+     0.4214935297372907
+    ],
+    "wall_s": 10.880167245864868,
+    "prompt_tokens": 401,
+    "prompt_ms": 10813.794
+   }
+  },
+  {
+   "id": "swe261105:a015b3cb2af6bc0ba1ee529f26b120d07c729e681d13d55bcefeefc45298cf7a",
+   "task": "code_predicate",
+   "form": "noul",
+   "label_index": 1,
+   "candidates": [
+    "false",
+    "true"
+   ],
+   "readout": {
+    "probs": [
+     0.9934248376877403,
+     0.006575162312259817
+    ],
+    "wall_s": 13.949190378189087,
+    "prompt_tokens": 429,
+    "prompt_ms": 13867.245
+   }
+  }
+ ],
+ "load_s": 6.087787628173828,
+ "readout_metrics": {
+  "n": 90,
+  "accuracy": 0.32222222222222224,
+  "correct": 29,
+  "brier": 0.9416346177684332,
+  "nll": 2.615253918100674,
+  "ece_10bin": 0.3728522986439197
+ },
+ "readout_missing": 0,
+ "readout_metrics_noul": {
+  "n": 40,
+  "accuracy": 0.475,
+  "correct": 19,
+  "brier": 0.7199581062861613,
+  "nll": 1.750459435431481,
+  "ece_10bin": 0.32774809444551106
+ },
+ "readout_metrics_choice": {
+  "n": 30,
+  "accuracy": 0.2,
+  "correct": 6,
+  "brier": 1.120657352467347,
+  "nll": 3.2630858397406857,
+  "ece_10bin": 0.47572658775866455
+ },
+ "readout_metrics_score": {
+  "n": 20,
+  "accuracy": 0.2,
+  "correct": 4,
+  "brier": 1.1164535386846057,
+  "nll": 3.373095000979043,
+  "ece_10bin": 0.5243404780290628
+ },
+ "readout_wall_s": {
+  "median": 10.365986704826355,
+  "mean": 12.912750469313728
+ },
+ "chat": {
+  "n": 12,
+  "correct": 3,
+  "unparsed": 6,
+  "median_wall_s": 23.45473623275757,
+  "median_generated_tokens": 98.5
+ },
+ "readout_on_chat_subset": {
+  "n": 12,
+  "accuracy": 0.25,
+  "correct": 3,
+  "brier": 1.1482974056435138,
+  "nll": 3.6423411537004386,
+  "ece_10bin": 0.5303495367604273
+ }
+}
