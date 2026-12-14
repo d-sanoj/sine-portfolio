@@ -1,0 +1,91 @@
+{
+  "catalogue_manuscripts": 748,
+  "catalogue_families": 379,
+  "dec12_new_manuscripts": 12,
+  "comparator_rows_by_family": {
+    "382": 24,
+    "383": 14,
+    "384": 5
+  },
+  "scope_not_covered_382": true,
+  "challenges": {
+    "ExtendedRiemannHypothesis": {
+      "lines": 116,
+      "sorry_in_challenge": 3,
+      "theorems": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+        "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+        "OAI.NumberTheory.ERH.extended_riemann_hypothesis"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "enable_nanoda": false
+    },
+    "ClassicalABC": {
+      "lines": 69,
+      "sorry_in_challenge": 3,
+      "theorems": [
+        "OAI.NumberTheory.ABC.abc",
+        "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+        "OAI.NumberTheory.ABC.abc.variants.quality"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "enable_nanoda": false
+    },
+    "EffectiveABC": {
+      "lines": 108,
+      "sorry_in_challenge": 6,
+      "theorems": [
+        "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+        "OAI.NumberTheory.ABC.Effective.explicit_abc_bound",
+        "OAI.NumberTheory.ABC.Effective.strict_cutoff",
+        "OAI.NumberTheory.ABC.Effective.optimal_multiplier",
+        "OAI.NumberTheory.ABC.Effective.primrec_maximizers",
+        "OAI.NumberTheory.ABC.Effective.primrec_optimum"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "enable_nanoda": false
+    },
+    "Schanuel": {
+      "lines": 44,
+      "sorry_in_challenge": 1,
+      "theorems": [
+        "OAI.NumberTheory.Transcendence.schanuel"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "enable_nanoda": false
+    },
+    "PadicSchanuel": {
+      "lines": 39,
+      "sorry_in_challenge": 2,
+      "theorems": [
+        "OAI.NumberTheory.Transcendence.PadicSchanuel.trdeg_ge_rationalRank",
+        "OAI.NumberTheory.Transcendence.PadicSchanuel.finrank_span_discrepancy"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "enable_nanoda": null
+    }
+  },
+  "readme_raw_research_data": true,
+  "readme_unformalized_could_have_issues": true,
+  "comparator_rows_total": 43
+}
