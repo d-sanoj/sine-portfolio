@@ -1,0 +1,129 @@
+{
+  "model_file": "Minico-M2-1.7B-Q4_K_M.gguf",
+  "model_bytes": 1099628576,
+  "load_seconds": 13.17,
+  "threads": 4,
+  "tasks": [
+    {
+      "task": "summarize",
+      "effort": "low",
+      "wall_seconds": 29.7,
+      "prompt_tokens": 106,
+      "completion_tokens": 247,
+      "gen_tokens_per_second": 9.288264108391775,
+      "answer": "The city council voted to close the Elm Street library branch at the end of March due to a $400,000 budget shortfall, with about 200 residents attending and most opposing the decision. However, a group of residents plans to raise funds to keep the branch open, while the main library will extend weekend hours.",
+      "thinking_chars": 828
+    },
+    {
+      "task": "summarize",
+      "effort": "high",
+      "wall_seconds": 49.81,
+      "prompt_tokens": 106,
+      "completion_tokens": 448,
+      "gen_tokens_per_second": 9.615614622342541,
+      "answer": "The city council voted to close the Elm Street library branch at the end of March due to a $400,000 budget shortfall, with 200 residents attending the meeting and most of them opposing the decision. While the main library will extend its hours, a group of residents plans to raise money to keep the Elm Street branch open.",
+      "thinking_chars": 1717
+    },
+    {
+      "task": "email",
+      "effort": "low",
+      "wall_seconds": 21.8,
+      "prompt_tokens": 52,
+      "completion_tokens": 190,
+      "gen_tokens_per_second": 9.261507938141358,
+      "answer": "**Subject:** Rescheduling Thursday Meeting  \n\nDear Priya,\n\nI hope you are well. I have a dentist appointment on Thursday, so I would like to move our meeting from 2\u202fpm to Friday morning. Please let me know if this works for you.\n\nThank you for your understanding.\n\nBest regards,  \n[Your Name]",
+      "thinking_chars": 531
+    },
+    {
+      "task": "email",
+      "effort": "high",
+      "wall_seconds": 45.89,
+      "prompt_tokens": 52,
+      "completion_tokens": 403,
+      "gen_tokens_per_second": 9.098126279367428,
+      "answer": "**Subject:** Rescheduling Our Thursday Meeting  \n\nHi Priya,\n\nI hope you\u2019re doing well. I\u2019m writing to ask if we could move our Thursday 2\u202fpm meeting to Friday morning. I have a dentist appointment on Thursday and won\u2019t be able to attend at the usual time. Please let me know if Friday morning works for you.\n\nThank you for your understanding.\n\nBest regards,  \n[Your Name]",
+      "thinking_chars": 1400
+    },
+    {
+      "task": "minutes",
+      "effort": "low",
+      "wall_seconds": 7.3,
+      "prompt_tokens": 38,
+      "completion_tokens": 57,
+      "gen_tokens_per_second": 9.516854774665521,
+      "answer": "150",
+      "thinking_chars": 170
+    },
+    {
+      "task": "minutes",
+      "effort": "high",
+      "wall_seconds": 17.8,
+      "prompt_tokens": 38,
+      "completion_tokens": 155,
+      "gen_tokens_per_second": 9.566154993327917,
+      "answer": "150",
+      "thinking_chars": 518
+    },
+    {
+      "task": "code",
+      "effort": "low",
+      "wall_seconds": 17.59,
+      "prompt_tokens": 53,
+      "completion_tokens": 156,
+      "gen_tokens_per_second": 10.255664451597532,
+      "answer": "```python\ndef is_palindrome(s):\n    cleaned = s.replace(\" \", \"\").lower()\n    return cleaned == cleaned[::-1]\n```",
+      "thinking_chars": 556
+    },
+    {
+      "task": "code",
+      "effort": "high",
+      "wall_seconds": 24.09,
+      "prompt_tokens": 53,
+      "completion_tokens": 213,
+      "gen_tokens_per_second": 9.739167633769075,
+      "answer": "```python\ndef is_palindrome(s):\n    cleaned = s.replace(\" \", \"\").lower()\n    return cleaned == cleaned[::-1]\n```",
+      "thinking_chars": 811
+    },
+    {
+      "task": "bat-ball",
+      "effort": "low",
+      "wall_seconds": 23.81,
+      "prompt_tokens": 52,
+      "completion_tokens": 215,
+      "gen_tokens_per_second": 9.68685652000132,
+      "answer": "Let the ball cost \\(x\\) dollars.  \nThen the bat costs \\(x + 1.00\\) dollars.  \n\nThe total cost is $1.10, so  \n\n\\[\nx + (x + 1.00) = 1.10\n\\]\n\n\\[\n2x + 1.00 = 1.10\n\\]\n\n\\[\n2x = 0.10\n\\]\n\n\\[\nx = 0.05\n\\]\n\nThus the ball costs **$0.05**.",
+      "thinking_chars": 273
+    },
+    {
+      "task": "bat-ball",
+      "effort": "high",
+      "wall_seconds": 35.09,
+      "prompt_tokens": 52,
+      "completion_tokens": 313,
+      "gen_tokens_per_second": 9.574088392586967,
+      "answer": "Let the cost of the ball be \\(x\\) dollars.  \nThen the bat costs \\(x + 1.00\\) dollars (since it is $1.00 more than the ball).  \n\nThe total cost is $1.10, so:\n\n\\[\nx + (x + 1.00) = 1.10\n\\]\n\nSimplify:\n\n\\[\n2x + 1.00 = 1.10\n\\]\n\nSubtract 1.00 from both sides:\n\n\\[\n2x = 0.10\n\\]\n\nDivide by 2:\n\n\\[\nx = 0.05\n\\]\n\nThus the ball costs **$0.05** (5 cents).\n\n**Answer:** The ball costs \\$0.05.",
+      "thinking_chars": 460
+    },
+    {
+      "task": "bill",
+      "effort": "low",
+      "wall_seconds": 29.49,
+      "prompt_tokens": 46,
+      "completion_tokens": 264,
+      "gen_tokens_per_second": 9.528798038502359,
+      "answer": "The total bill is $86.40.  \nA 20% tip is \\(0.20 \\times 86.40 = 17.28\\).  \nSo the total amount to pay is \\(86.40 + 17.28 = 103.68\\).\n\nDividing by 4 friends:  \n\\(103.68 \\div 4 = 25.92\\).\n\n**Each person pays $25.92.**",
+      "thinking_chars": 455
+    },
+    {
+      "task": "bill",
+      "effort": "high",
+      "wall_seconds": 39.49,
+      "prompt_tokens": 46,
+      "completion_tokens": 355,
+      "gen_tokens_per_second": 9.346275795556183,
+      "answer": "The total bill is $86.40.  \nA 20% tip on the bill is:  \n\\(0.20 \\times 86.40 = 17.28\\).  \n\nAdd the tip to the bill:  \n\\(86.40 + 17.28 = 103.68\\).  \n\nDivide the total by the four friends:  \n\\(103.68 \\div 4 = 25.92\\).  \n\nSo each person pays **$25.92**.\n\n\\[\n\\boxed{25.92}\n\\]",
+      "thinking_chars": 672
+    }
+  ],
+  "peak_rss_bytes": 1532731392
+}
