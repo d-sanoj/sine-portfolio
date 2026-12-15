@@ -1,0 +1,17 @@
+{
+  "budget_won": 250000000000,
+  "budget_usd": 188980000,
+  "won_per_citizen_year": 4896,
+  "usd_per_citizen_year": 3.7,
+  "won_per_daily_user_year": 25000,
+  "usd_per_daily_user_month": 1.57,
+  "chatgpt_plus_usd_month": 20,
+  "ratio_plus_vs_per_user_month": 12.7,
+  "gpu_share_pct": 68,
+  "ops_share_pct": 12,
+  "eco_share_pct": 20,
+  "computing_won_per_planned_gpu_year": 85000000,
+  "assumed_daily_users_per_planned_gpu": 5000,
+  "each_consortium_target_mau_end_2026": 5000000,
+  "kakao_target_mau_end_2027": 10000000
+}
