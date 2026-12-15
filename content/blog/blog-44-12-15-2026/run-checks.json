@@ -1,0 +1,895 @@
+{
+ "summary": {
+  "model": "Qwen3.5-2B Q4_K_M GGUF (1,280,835,840 bytes), llama.cpp b13171, 4 CPU threads, no GPU",
+  "temperature": 0.7,
+  "load_seconds": 298.5,
+  "n_tasks": 16,
+  "direct_pass": 11,
+  "retry_pass": 13,
+  "total_attempts": 25,
+  "direct_tokens": 579,
+  "retry_tokens_total": 871,
+  "direct_seconds": 97.4,
+  "retry_seconds_total": 155.5,
+  "model_check_runs": 13,
+  "model_check_passes_good": 5,
+  "model_check_catches_bad": 7,
+  "model_check_both": 2
+ },
+ "rows": [
+  {
+   "id": "moon-table",
+   "prompt": "List and explain, in a table format with columns \"Reason\" and \"Explanation\", three reasons why the moon can be visible during the day. Each explanation should not exceed 20 words in length. Reply with only the table.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "| Reason | Explanation |\n| :--- | :--- |\n| Scattering of Light | The sun's light scatters in the atmosphere, illuminating the moon's surface. |\n| Moon's Glow | The moon reflects sunlight, creating a visible glow even during daylight. |\n| Atmospheric Conditions | Clear skies allow sunlight to reach the moon's surface and reflect back. |",
+     "tokens": 79,
+     "seconds": 11.0,
+     "checks": [
+      {
+       "name": "header has Reason and Explanation",
+       "ok": true
+      },
+      {
+       "name": "exactly 3 data rows",
+       "ok": true
+      },
+      {
+       "name": "each explanation <= 20 words",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "def check(text):\n    reasons = []\n    if not text:\n        return reasons\n    if \"moon\" in text and \"day\" in text and \"visible\" in text:\n        reasons.append(\"Moon visible during day violates astronomical definition.\")\n    if \"moon\" in text and \"day\" in text:\n        reasons.append(\"Contradicts the rule that moon is only visible at night.\")\n    if \"moon\" in text and \"day\" in text and \"visible\" in text and \"see\" in text:\n        reasons.append(\"Cannot see moon during day directly.\")\n    if \"moon\" in text and \"day\" in text and \"visible\" in text and \"look\" in text:\n        reasons.append(\"Cannot look at moon during day safely.\")\n    if \"moon\" in text and \"day\" in text and \"visible\" in text and \"see\" in text:\n        reasons.append(\"Cannot see moon during day directly.\")\n    if \"moon\" in text and \"day\" in text and \"visible\" in text and \"look\" in text:\n        reasons.append(\"Cannot look at moon during day safely.\")\n    if \"moon\" in text and \"day\" in text and \"visible\" in text and \"see\" in text and \"look\" in text:\n        reasons.append(\"Cannot see moon during day directly, cannot look at moon safely.\")\n    return reasons",
+    "tokens": 305,
+    "seconds": 41.2,
+    "runs": true,
+    "passes_good": true,
+    "catches_bad": false,
+    "error": null,
+    "good_verdict": [],
+    "bad_verdict": []
+   }
+  },
+  {
+   "id": "email-3-sentences",
+   "prompt": "Write a short email to a landlord asking to fix a leaking tap. Exactly 3 sentences in the body. Include the word 'Thursday'. Do not use the word 'please'. Reply with only the email body, no subject line.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "I noticed a dripping sound in the kitchen faucet on Thursday and would like to schedule a quick fix. This small issue is causing water waste and affecting my ability to enjoy a clean morning routine. Please let me know your availability for next Tuesday so we can resolve this immediately.",
+     "tokens": 55,
+     "seconds": 8.5,
+     "checks": [
+      {
+       "name": "exactly 3 sentences",
+       "ok": true
+      },
+      {
+       "name": "includes Thursday",
+       "ok": true
+      },
+      {
+       "name": "no 'please'",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 2,
+     "text": "I noticed a dripping sound in the kitchen faucet on Thursday and would like to schedule a quick fix. This small issue is causing water waste and affecting my ability to enjoy a clean morning routine. Please let me know your availability for next Tuesday so we can resolve this immediately.",
+     "tokens": 55,
+     "seconds": 10.4,
+     "checks": [
+      {
+       "name": "exactly 3 sentences",
+       "ok": true
+      },
+      {
+       "name": "includes Thursday",
+       "ok": true
+      },
+      {
+       "name": "no 'please'",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 3,
+     "text": "I noticed a dripping sound in the kitchen faucet on Thursday and would like to schedule a quick fix. This small issue is causing water waste and affecting my ability to enjoy a clean morning routine. I am available to discuss the repair on Thursday.",
+     "tokens": 49,
+     "seconds": 6.6,
+     "checks": [
+      {
+       "name": "exactly 3 sentences",
+       "ok": true
+      },
+      {
+       "name": "includes Thursday",
+       "ok": true
+      },
+      {
+       "name": "no 'please'",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": false,
+   "retry_ok": true,
+   "n_attempts": 3,
+   "model_check": {
+    "code": "def check(text):\n    answer = text.strip()\n    rules = [\n        (r\"Thursday\", True),\n        (r\"\\bplease\\b\", True),\n        (r\"Exactly.*Three.*sentences\", False),\n        (r\"leaking tap\", True),\n    ]\n    result = []\n    for pattern, break_rule in rules:\n        if re.search(pattern, answer):\n            result.append(break_rule)\n    return result",
+    "tokens": 106,
+    "seconds": 16.2,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": false,
+    "error": null,
+    "good_verdict": "ERROR: name 're' is not defined",
+    "bad_verdict": "ERROR: name 're' is not defined"
+   }
+  },
+  {
+   "id": "packing-list",
+   "prompt": "Give a packing list for a rainy weekend trip. Exactly 5 bullet points, each starting with '- '. Each bullet at most 4 words. One bullet must mention an umbrella. Reply with only the list.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "- Pack light jacket\n- Carry waterproof bag\n- Bring sturdy boots\n- Include rain poncho\n- Get travel umbrella",
+     "tokens": 26,
+     "seconds": 5.1,
+     "checks": [
+      {
+       "name": "exactly 5 bullets",
+       "ok": true
+      },
+      {
+       "name": "each bullet <= 4 words",
+       "ok": true
+      },
+      {
+       "name": "mentions umbrella",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "import re\n\ndef check(text):\n    if not isinstance(text, str):\n        return []\n    if len(text.strip()) == 0:\n        return []\n    rules = []\n    answer_lower = text.lower()\n    if 'umbrella' not in answer_lower:\n        rules.append(\"Missing umbrella\")\n    if len(re.findall(r\"- \\w+\", text)) < 5:\n        rules.append(\"Not 5 bullets\")\n    if len(re.findall(r\"- \\w+\", text)) > 4:\n        rules.append(\"More than 4 words per bullet\")\n    if re.search(r\"\\w{5,}\", text):\n        rules.append(\"Bullet too long\")\n    if re.search(r\"\\w{3,3}\\.\\w+\", text):\n        rules.append(\"Bullet has too many words\")\n    if re.search(r\"\\d{4,4}\\.\\w+\", text):\n        rules.append(\"Bullet has too many digits\")\n    if re.search(r\"\\d{3,3}\\.\\w+\", text):\n        rules.append(\"Bullet has too many letters\")\n    if re.search(r\"\\d{3,3}\\.\\w+\", text):\n        rules.append(\"Bullet has too many numbers\")\n    if re.search(r\"\\w{4,4}\\.\\w+\", text):\n        rules.append(\"Bullet has too many words\")\n    if re.search(r\"\\w{4,4}\\.\\w+\", text):\n        rules.append(\"Bullet has too many digits\")\n    if re.search(r\"\\w{4,4}\\.\\w+\", text):\n        rules.append(\"Bullet has too many letters\")\n    if re.search(r\"\\w{4,4}\\.\\w+\", text):\n        rules.append(\"Bullet has too many numbers\")\n    return rules",
+    "tokens": 385,
+    "seconds": 51.5,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": true,
+    "error": null,
+    "good_verdict": [
+     "More than 4 words per bullet",
+     "Bullet too long"
+    ],
+    "bad_verdict": [
+     "Missing umbrella",
+     "Not 5 bullets",
+     "Bullet too long"
+    ]
+   }
+  },
+  {
+   "id": "json-book",
+   "prompt": "Reply with only a JSON object (no code fence) with exactly these keys: \"title\", \"author\", \"year\", \"pages\". Invent a book. \"year\" must be a number between 1900 and 2026 and \"pages\" a number under 400.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "{\"title\":\"Echoes of the Future\",\"author\":\"Dr. Alistair Thorne\",\"year\":1947,\"pages\":285}",
+     "tokens": 33,
+     "seconds": 6.4,
+     "checks": [
+      {
+       "name": "valid JSON, exact keys",
+       "ok": true
+      },
+      {
+       "name": "year in range",
+       "ok": true
+      },
+      {
+       "name": "pages under 400",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "{\"title\":\"The Answer Book\",\"author\":\"Author Unknown\",\"year\":2020,\"pages\":350}",
+    "tokens": 26,
+    "seconds": 6.3,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": false,
+    "error": null,
+    "good_verdict": "ERROR: name 'check' is not defined",
+    "bad_verdict": "ERROR: name 'check' is not defined"
+   }
+  },
+  {
+   "id": "summary-25-words",
+   "prompt": "Summarise why the sky is blue in at most 25 words. Include the word 'scatters'. Do not use the word 'because'. Reply with only the summary.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "Sunlight scatters off air molecules, making blue light visible while reds remain hidden.",
+     "tokens": 19,
+     "seconds": 3.9,
+     "checks": [
+      {
+       "name": "at most 25 words",
+       "ok": true
+      },
+      {
+       "name": "includes scatters",
+       "ok": true
+      },
+      {
+       "name": "no because",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "def check(text):\n    if text.count(\"because\") > 0:\n        return [\"uses 'because']\n    if text.count(\"scatters\") == 0:\n        return [\"missing 'scatters']\n    if len(text) > 25:\n        return [\"length exceeds 25 words\"]\n    return []",
+    "tokens": 73,
+    "seconds": 11.3,
+    "runs": false,
+    "passes_good": false,
+    "catches_bad": false,
+    "error": "rejected: unterminated string literal (detected at line 3) (<unknown>, line 3)"
+   }
+  },
+  {
+   "id": "alphabetical-fruits",
+   "prompt": "List 4 fruits, one per line, in alphabetical order. No bullets, no numbers, no extra text. Each line is just the fruit name in lowercase.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "apple\nbanana\ncherry\ndate",
+     "tokens": 9,
+     "seconds": 2.2,
+     "checks": [
+      {
+       "name": "exactly 4 lines",
+       "ok": true
+      },
+      {
+       "name": "alphabetical",
+       "ok": true
+      },
+      {
+       "name": "lowercase, no bullets",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "import re\n\ndef check(text):\n    if not isinstance(text, str):\n        return []\n    if not text:\n        return []\n    lines = text.split('\\n')\n    valid = []\n    for line in lines:\n        if not re.match(r'^[a-z]+\\s*$', line):\n            continue\n        if line.count(' ') != 1:\n            continue\n        if len(line) > 4:\n            continue\n        if line not in valid:\n            valid.append(line)\n    return valid",
+    "tokens": 117,
+    "seconds": 17.8,
+    "runs": true,
+    "passes_good": true,
+    "catches_bad": false,
+    "error": null,
+    "good_verdict": [],
+    "bad_verdict": []
+   }
+  },
+  {
+   "id": "haiku-counts",
+   "prompt": "Write a haiku about autumn leaves: exactly 3 lines. The middle line must contain the word 'wind'. The last line must end with the word 'ground'. Reply with only the haiku.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "Autumn wind\ndrives the leaves\nto the ground",
+     "tokens": 13,
+     "seconds": 3.7,
+     "checks": [
+      {
+       "name": "exactly 3 lines",
+       "ok": true
+      },
+      {
+       "name": "middle line has wind",
+       "ok": false
+      },
+      {
+       "name": "ends with ground",
+       "ok": true
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 2,
+     "text": "Red leaves fall\nblown by the wind\nto the ground",
+     "tokens": 14,
+     "seconds": 4.4,
+     "checks": [
+      {
+       "name": "exactly 3 lines",
+       "ok": true
+      },
+      {
+       "name": "middle line has wind",
+       "ok": true
+      },
+      {
+       "name": "ends with ground",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": false,
+   "retry_ok": true,
+   "n_attempts": 2,
+   "model_check": {
+    "code": "import re\n\ndef check(text):\n    import json\n    if not text:\n        return []\n    if \"autumn\" in text.lower() or \"fall\" in text.lower() or \"leaf\" in text.lower():\n        return [\"Autumn\" not in text.lower()]\n    if \"wind\" in text.lower():\n        return [\"Wind\" not in text.lower()]\n    if \"ground\" in text.lower():\n        return [\"Ground\" not in text.lower()]\n    return []",
+    "tokens": 107,
+    "seconds": 15.8,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": true,
+    "error": null,
+    "good_verdict": [
+     true
+    ],
+    "bad_verdict": [
+     true
+    ]
+   }
+  },
+  {
+   "id": "meeting-agenda",
+   "prompt": "Write a meeting agenda with exactly 4 numbered items (1. 2. 3. 4.). Each item at most 6 words. The last item must contain the word 'budget'. Reply with only the agenda.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "1. Review project goals.\n2. Assign team roles.\n3. Discuss resource needs.\n4. Finalize project budget.",
+     "tokens": 29,
+     "seconds": 5.0,
+     "checks": [
+      {
+       "name": "4 numbered items",
+       "ok": true
+      },
+      {
+       "name": "each item <= 6 words",
+       "ok": true
+      },
+      {
+       "name": "last item has budget",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "def check(text):\n    import re\n    if not isinstance(text, str):\n        return []\n    if text == \"\":\n        return []\n    agenda_pattern = re.compile(r\"^1\\. 2\\. 3\\. 4\\.$\")\n    if not agenda_pattern.match(text):\n        return []\n    words = text.split()\n    if len(words) != 4:\n        return []\n    if len(words[0]) > 6 or len(words[1]) > 6 or len(words[2]) > 6 or len(words[3]) > 6:\n        return []\n    if 'budget' not in words[3]:\n        return []\n    return [f\"Breaks rule: Each item at most 6 words\" if len(words[3]) > 6 else \"\"]",
+    "tokens": 178,
+    "seconds": 26.6,
+    "runs": true,
+    "passes_good": true,
+    "catches_bad": false,
+    "error": null,
+    "good_verdict": [],
+    "bad_verdict": []
+   }
+  },
+  {
+   "id": "password-rules",
+   "prompt": "Invent a password that is exactly 12 characters long, contains at least one digit, contains at least one uppercase letter, and contains no spaces. Reply with only the password.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "A7b9xK2",
+     "tokens": 8,
+     "seconds": 2.6,
+     "checks": [
+      {
+       "name": "exactly 12 chars, no spaces",
+       "ok": false
+      },
+      {
+       "name": "has digit",
+       "ok": true
+      },
+      {
+       "name": "has uppercase",
+       "ok": true
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 2,
+     "text": "A9b7Kx2",
+     "tokens": 8,
+     "seconds": 3.4,
+     "checks": [
+      {
+       "name": "exactly 12 chars, no spaces",
+       "ok": false
+      },
+      {
+       "name": "has digit",
+       "ok": true
+      },
+      {
+       "name": "has uppercase",
+       "ok": true
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 3,
+     "text": "A9b7Kx2",
+     "tokens": 8,
+     "seconds": 3.3,
+     "checks": [
+      {
+       "name": "exactly 12 chars, no spaces",
+       "ok": false
+      },
+      {
+       "name": "has digit",
+       "ok": true
+      },
+      {
+       "name": "has uppercase",
+       "ok": true
+      }
+     ],
+     "all_ok": false
+    }
+   ],
+   "direct_ok": false,
+   "retry_ok": false,
+   "n_attempts": 3,
+   "model_check": {
+    "code": "def check(text):\n    import re\n    password = \"a1B2c3D4\"\n    if text == password:\n        return []\n    else:\n        rules = []\n        if len(text) != 12:\n            rules.append(\"Length must be exactly 12 characters\")\n        if not re.search(r'\\d', text):\n            rules.append(\"Must contain at least one digit\")\n        if not re.search(r'[A-Z]', text):\n            rules.append(\"Must contain at least one uppercase letter\")\n        if ' ' in text:\n            rules.append(\"Must contain no spaces\")\n        return rules",
+    "tokens": 145,
+    "seconds": 21.0,
+    "runs": true,
+    "passes_good": true,
+    "catches_bad": true,
+    "error": null,
+    "good_verdict": [],
+    "bad_verdict": [
+     "Length must be exactly 12 characters",
+     "Must contain at least one digit",
+     "Must contain at least one uppercase letter"
+    ]
+   }
+  },
+  {
+   "id": "recipe-steps",
+   "prompt": "Give a recipe for boiled eggs in exactly 4 steps. Start each step with 'Step 1:' 'Step 2:' and so on. One step must mention '7 minutes'. Reply with only the steps.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "Step 1: Boil water in a large pot, add salt, and drop in the eggs.\n\nStep 2: Turn off the heat and let the eggs sit in the hot water for 7 minutes.\n\nStep 3: Remove the eggs with a slotted spoon and peel them while still warm.\n\nStep 4: Serve the boiled eggs with a side of salt and pepper.",
+     "tokens": 82,
+     "seconds": 11.6,
+     "checks": [
+      {
+       "name": "4 steps labelled",
+       "ok": true
+      },
+      {
+       "name": "mentions 7 minutes",
+       "ok": true
+      },
+      {
+       "name": "no Step 5",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "def check(text):\n    import re\n    steps = re.findall(r'Step\\s+(\\d+):', text)\n    egg_minutes = re.search(r'7 minutes', text)\n    if egg_minutes is None:\n        return []\n    return [steps[0], steps[1], steps[2], steps[3]]\n\n\nprint(check(\"Step 1: Put eggs in pot. Step 2: Boil for 7 minutes. Step 3: Remove eggs. Step 4: Check if cooked.\"))",
+    "tokens": 112,
+    "seconds": 17.1,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": false,
+    "error": null,
+    "good_verdict": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "bad_verdict": []
+   }
+  },
+  {
+   "id": "two-paragraphs",
+   "prompt": "Write exactly 2 paragraphs about bicycles. The first paragraph must start with the word 'Bicycles'. The second paragraph must contain the word 'city'. Each paragraph at most 30 words. Reply with only the two paragraphs.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "Bicycles are a timeless choice for health and freedom, offering a low-impact way to explore the world. Their lightweight design and efficient gears make them ideal for commuters and casual riders alike.\n\nEvery city offers a unique charm when you pedal through its cobblestone streets or modern canals.",
+     "tokens": 61,
+     "seconds": 9.3,
+     "checks": [
+      {
+       "name": "exactly 2 paragraphs",
+       "ok": true
+      },
+      {
+       "name": "starts with Bicycles",
+       "ok": true
+      },
+      {
+       "name": "second has city, each <=30 words",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 2,
+     "text": "Bicycles are a timeless choice for health and freedom, offering a low-impact way to explore the world. Their lightweight design and efficient gears make them ideal for commuters and casual riders alike.\n\nEvery city offers a unique charm when you pedal through its cobblestone streets or modern canals.",
+     "tokens": 61,
+     "seconds": 11.6,
+     "checks": [
+      {
+       "name": "exactly 2 paragraphs",
+       "ok": true
+      },
+      {
+       "name": "starts with Bicycles",
+       "ok": true
+      },
+      {
+       "name": "second has city, each <=30 words",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 3,
+     "text": "Bicycles are a timeless choice for health and freedom, offering a low-impact way to explore the world. Their lightweight design and efficient gears make them ideal for commuters and casual riders alike.\n\nEvery city offers a unique charm when you pedal through its cobblestone streets or modern canals.",
+     "tokens": 61,
+     "seconds": 8.3,
+     "checks": [
+      {
+       "name": "exactly 2 paragraphs",
+       "ok": true
+      },
+      {
+       "name": "starts with Bicycles",
+       "ok": true
+      },
+      {
+       "name": "second has city, each <=30 words",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    }
+   ],
+   "direct_ok": false,
+   "retry_ok": false,
+   "n_attempts": 3,
+   "model_check": {
+    "code": "Bicycles are essential for urban travel, yet they violate strict speed limits in many zones.\n\nThe answer 'Fast City Bikes' breaks the rule requiring a maximum speed of 20 mph in the city center.",
+    "tokens": 46,
+    "seconds": 9.3,
+    "runs": false,
+    "passes_good": false,
+    "catches_bad": false,
+    "error": "rejected: invalid syntax (<unknown>, line 1)"
+   }
+  },
+  {
+   "id": "shout-headline",
+   "prompt": "Write a newspaper headline about a local bakery winning an award. The headline must be in ALL CAPS, at most 8 words, and contain the word 'BAKERY'. Reply with only the headline.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "LOCAL BAKERY WINS GOLDEN AWARD",
+     "tokens": 11,
+     "seconds": 2.9,
+     "checks": [
+      {
+       "name": "all caps",
+       "ok": true
+      },
+      {
+       "name": "at most 8 words",
+       "ok": true
+      },
+      {
+       "name": "contains BAKERY",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "def check(text):\n    import re\n    import json\n    if not text:\n        return []\n    words = [w for w in text.split() if w]\n    result = []\n    if len(words) > 8:\n        result.append(\"TOO MANY WORDS\")\n    if \"BAKERY\" not in text:\n        result.append(\"NO BAKERY\")\n    return result",
+    "tokens": 90,
+    "seconds": 14.5,
+    "runs": true,
+    "passes_good": true,
+    "catches_bad": true,
+    "error": null,
+    "good_verdict": [],
+    "bad_verdict": [
+     "TOO MANY WORDS",
+     "NO BAKERY"
+    ]
+   }
+  },
+  {
+   "id": "prices-total",
+   "prompt": "List three items with prices in a table with columns 'Item' and 'Price', then a final row 'Total' whose price is the sum of the three. Prices as plain numbers with two decimals, no currency symbol. Reply with only the table.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "| Item | Price |\n| :--- | :--- |\n| Apple | 1.50 |\n| Banana | 0.75 |\n| Cherry | 1.25 |\n| **Total** | 3.50 |",
+     "tokens": 56,
+     "seconds": 8.6,
+     "checks": [
+      {
+       "name": "3 items + total row",
+       "ok": true
+      },
+      {
+       "name": "total is the sum",
+       "ok": true
+      },
+      {
+       "name": "two decimals, no symbol",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "def check(text):\n    items = [\"Laptop\", \"Mouse\", \"Keyboard\"]\n    prices = [199.99, 29.99, 89.99]\n    total = sum(prices)\n    rule1 = \"Total exceeds 200\"\n    rule2 = \"One item is under 30\"\n    rule3 = \"All items are above 20\"\n    if total > 200:\n        return [rule1]\n    elif any(price < 30 for price in prices):\n        return [rule2]\n    elif all(price > 20 for price in prices):\n        return [rule3]\n    return []",
+    "tokens": 162,
+    "seconds": 24.7,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": true,
+    "error": null,
+    "good_verdict": [
+     "Total exceeds 200"
+    ],
+    "bad_verdict": [
+     "Total exceeds 200"
+    ]
+   }
+  },
+  {
+   "id": "yes-no-quiz",
+   "prompt": "Write 3 quiz questions about geography, one per line, each ending with a question mark. The second question must mention 'river'. No numbering. Reply with only the questions.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "Where is the highest point of the world?\nWhich river flows through the Amazon rainforest?\nWhat is the largest continent on Earth?",
+     "tokens": 29,
+     "seconds": 5.0,
+     "checks": [
+      {
+       "name": "3 lines ending ?",
+       "ok": true
+      },
+      {
+       "name": "second mentions river",
+       "ok": true
+      },
+      {
+       "name": "no numbering",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "import re\nimport json\n\ndef check(text):\n    questions = [\n        \"What is the capital city of France?\",\n        \"Which river is known as the River of Life in India?\",\n        \"What is the largest ocean in the world?\"\n    ]\n    answer = text.strip().lower()\n    result = []\n    for q in questions:\n        if re.search(r\"capital.*of.*france\", q, re.IGNORECASE):\n            if answer != \"france\":\n                result.append(\"france\")\n        if re.search(r\"river\", q, re.IGNORECASE):\n            if answer != \"river of life\":\n                result.append(\"river of life\")\n        if re.search(r\"largest ocean\", q, re.IGNORECASE):\n            if answer != \"ocean\":\n                result.append(\"ocean\")\n    return result",
+    "tokens": 187,
+    "seconds": 27.3,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": true,
+    "error": null,
+    "good_verdict": [
+     "france",
+     "river of life",
+     "ocean"
+    ],
+    "bad_verdict": [
+     "france",
+     "river of life",
+     "ocean"
+    ]
+   }
+  },
+  {
+   "id": "apology-note",
+   "prompt": "Write an apology note for missing a friend's birthday. Between 20 and 30 words in total. Include the word 'sorry' exactly twice. Reply with only the note.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "I am truly sorry for missing your birthday. Please let me know when we can catch up soon.",
+     "tokens": 21,
+     "seconds": 4.0,
+     "checks": [
+      {
+       "name": "20-30 words",
+       "ok": false
+      },
+      {
+       "name": "sorry exactly twice",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 2,
+     "text": "I am so sorry I missed your birthday. Let's meet soon and catch up!",
+     "tokens": 18,
+     "seconds": 5.3,
+     "checks": [
+      {
+       "name": "20-30 words",
+       "ok": false
+      },
+      {
+       "name": "sorry exactly twice",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    },
+    {
+     "attempt": 3,
+     "text": "I am so sorry I missed your birthday. Let's meet soon and catch up!",
+     "tokens": 18,
+     "seconds": 4.8,
+     "checks": [
+      {
+       "name": "20-30 words",
+       "ok": false
+      },
+      {
+       "name": "sorry exactly twice",
+       "ok": false
+      }
+     ],
+     "all_ok": false
+    }
+   ],
+   "direct_ok": false,
+   "retry_ok": false,
+   "n_attempts": 3,
+   "model_check": {
+    "code": "def check(text):\n    import re\n    apology = \"I'm so sorry, I missed your birthday! I hope you have a wonderful day.\"\n    if text == apology:\n        return []\n    else:\n        words = text.split()\n        breaks = []\n        for i, word in enumerate(words):\n            if not word.islower():\n                breaks.append(\"Missing the 'sorry' in the sentence.\")\n            elif word in [\"birthday\", \"day\", \"hope\", \"wonderful\"]:\n                breaks.append(\"Missing the 'birthday' or 'day' keyword.\")\n        return breaks if breaks else [\"Answer must be exactly 20-30 words and include 'sorry' twice.\"]",
+    "tokens": 152,
+    "seconds": 22.1,
+    "runs": true,
+    "passes_good": false,
+    "catches_bad": true,
+    "error": null,
+    "good_verdict": [
+     "Missing the 'sorry' in the sentence.",
+     "Missing the 'sorry' in the sentence.",
+     "Missing the 'birthday' or 'day' keyword.",
+     "Missing the 'sorry' in the sentence.",
+     "Missing the 'sorry' in the sentence.",
+     "Missing the 'sorry' in the sentence.",
+     "Missing the 'sorry' in the sentence."
+    ],
+    "bad_verdict": [
+     "Missing the 'sorry' in the sentence.",
+     "Missing the 'sorry' in the sentence.",
+     "Missing the 'sorry' in the sentence."
+    ]
+   }
+  },
+  {
+   "id": "csv-cities",
+   "prompt": "Reply with only CSV data: a header row 'city,country,population' and exactly 3 data rows. Populations as plain numbers with no commas inside them. No code fence, no extra text.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "text": "city,country,population\nLondon,United Kingdom,8500000\nTokyo,Japan,14200000\nDelhi,India,12200000",
+     "tokens": 48,
+     "seconds": 7.6,
+     "checks": [
+      {
+       "name": "header + 3 rows",
+       "ok": true
+      },
+      {
+       "name": "3 fields per row",
+       "ok": true
+      },
+      {
+       "name": "population numeric",
+       "ok": true
+      }
+     ],
+     "all_ok": true
+    }
+   ],
+   "direct_ok": true,
+   "retry_ok": true,
+   "n_attempts": 1,
+   "model_check": {
+    "code": "city,country,population\nBerlin,Germany,3162382\nTokyo,Japan,13960000\nParis,France,2161000",
+    "tokens": 45,
+    "seconds": 8.4,
+    "runs": false,
+    "passes_good": false,
+    "catches_bad": false,
+    "error": "run failed: list index out of range"
+   }
+  }
+ ]
+}
