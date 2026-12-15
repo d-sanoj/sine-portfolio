@@ -1,0 +1,19 @@
+{
+  "lab_concentration_ppt": 5000000.0,
+  "epa_limit_ppt": 4.0,
+  "lab_to_limit_ratio": 1250000.0,
+  "fluoride_yield_24h_percent": 15.98,
+  "avg_fluorines_freed_per_molecule_if_uniform": 2.397,
+  "fluorine_still_bound_percent": 84.02000000000001,
+  "short_chain_intermediates_percent": "<5.0 (reported)",
+  "fluorine_in_longer_chains_percent": ">79.02 (by subtraction)",
+  "extrapolation_if_same_fraction_daily": {
+    "half_life_days": 3.980966060753429,
+    "days_to_90_percent_freed": 13.224483002009887,
+    "days_to_99_percent_freed": 26.44896600401977,
+    "days_to_99_9999_percent_freed": 79.34689801189415
+  },
+  "molecules_per_litre_at_epa_limit": 5817509850991.378,
+  "molecules_per_litre_in_lab_test": 7.271887313739223e+18,
+  "removal_needed_40ppt_to_4ppt_percent": 90.0
+}
