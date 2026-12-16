@@ -1,0 +1,77 @@
+{
+  "price_per_request_usd": 0.1,
+  "lyria_3_5_price_per_song_usd": 0.08,
+  "price_rise_percent": 25,
+  "sessions": {
+    "one_shot_no_edits": {
+      "edits": 0,
+      "branches": 0,
+      "requests": 1,
+      "cost_usd": 0.1
+    },
+    "fix_the_chorus_once": {
+      "edits": 1,
+      "branches": 0,
+      "requests": 2,
+      "cost_usd": 0.2
+    },
+    "three_rounds_of_fixes": {
+      "edits": 3,
+      "branches": 0,
+      "requests": 4,
+      "cost_usd": 0.4
+    },
+    "ten_rounds_of_fixes": {
+      "edits": 10,
+      "branches": 0,
+      "requests": 11,
+      "cost_usd": 1.1
+    },
+    "album_10_songs_3_edits_each": {
+      "songs": 10,
+      "edits_per_song": 3,
+      "requests": 40,
+      "cost_usd": 4.0
+    },
+    "album_10_songs_no_edits": {
+      "songs": 10,
+      "requests": 10,
+      "cost_usd": 1.0
+    },
+    "hundred_songs_3_edits_each": {
+      "songs": 100,
+      "requests": 400,
+      "cost_usd": 40.0
+    }
+  },
+  "toy_model": {
+    "sections": 6,
+    "rows": [
+      {
+        "p_section_right": 0.9,
+        "chance_all_6_right_percent": 53.1,
+        "expected_full_regenerations": 1.9,
+        "expected_regeneration_cost_usd": 0.15
+      },
+      {
+        "p_section_right": 0.8,
+        "chance_all_6_right_percent": 26.2,
+        "expected_full_regenerations": 3.8,
+        "expected_regeneration_cost_usd": 0.31
+      },
+      {
+        "p_section_right": 0.7,
+        "chance_all_6_right_percent": 11.8,
+        "expected_full_regenerations": 8.5,
+        "expected_regeneration_cost_usd": 0.68
+      }
+    ],
+    "edit_path": "1 generation + up to 6 section edits = at most 7 requests = $0.70, and each fix keeps the sections that already work (Google's claim)."
+  },
+  "length": {
+    "min_seconds": 45,
+    "max_seconds": 300,
+    "cost_per_minute_at_max_length_usd": 0.02,
+    "cost_per_minute_at_min_length_usd": 0.133
+  }
+}
