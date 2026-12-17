@@ -1,0 +1,20 @@
+{
+  "world_regions_if_prebuilt": 144,
+  "regions_built_on_walk": 59,
+  "share_built_percent": 41.0,
+  "boxes_placed": 472,
+  "walk_steps": 25,
+  "duck_start": {
+    "x": 1.2,
+    "y": 6.5
+  },
+  "duck_when_you_return": {
+    "x": 3.95,
+    "y": 6.8
+  },
+  "gate_still_open_on_return": true,
+  "scene_objects": 96,
+  "box_description_bytes": 4977,
+  "mesh_description_bytes": 27154,
+  "mesh_to_box_ratio": 5.46
+}
