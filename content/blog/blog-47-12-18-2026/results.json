@@ -1,0 +1,66 @@
+{
+  "synthetic": true,
+  "note": "Invented traces. Shows the lead-time vs false-alarm trade-off only.",
+  "babies": 2000,
+  "hours_each": 72,
+  "cases": 171,
+  "rows": [
+    {
+      "threshold": 1.4,
+      "cases_caught": 169,
+      "cases_total": 171,
+      "caught_pct": 99,
+      "median_lead_hours": 49,
+      "false_alarms": 1272,
+      "false_per_100_baby_days": 21.2
+    },
+    {
+      "threshold": 1.6,
+      "cases_caught": 166,
+      "cases_total": 171,
+      "caught_pct": 97,
+      "median_lead_hours": 18.0,
+      "false_alarms": 685,
+      "false_per_100_baby_days": 11.4
+    },
+    {
+      "threshold": 1.8,
+      "cases_caught": 151,
+      "cases_total": 171,
+      "caught_pct": 88,
+      "median_lead_hours": 11,
+      "false_alarms": 246,
+      "false_per_100_baby_days": 4.1
+    },
+    {
+      "threshold": 2.0,
+      "cases_caught": 138,
+      "cases_total": 171,
+      "caught_pct": 81,
+      "median_lead_hours": 7.0,
+      "false_alarms": 53,
+      "false_per_100_baby_days": 0.9
+    },
+    {
+      "threshold": 2.2,
+      "cases_caught": 120,
+      "cases_total": 171,
+      "caught_pct": 70,
+      "median_lead_hours": 5.0,
+      "false_alarms": 6,
+      "false_per_100_baby_days": 0.1
+    },
+    {
+      "threshold": 2.5,
+      "cases_caught": 76,
+      "cases_total": 171,
+      "caught_pct": 44,
+      "median_lead_hours": 3.0,
+      "false_alarms": 0,
+      "false_per_100_baby_days": 0.0
+    }
+  ],
+  "beacon_hours_per_baby": 145.5,
+  "beacon_days_per_baby": 6.1,
+  "beacon_dollars_per_baby": 3400
+}
