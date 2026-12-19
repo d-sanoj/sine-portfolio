@@ -1,0 +1,69 @@
+{
+  "inputs_published_by_anthropic_2026_12_17": {
+    "funnel": [
+      2300000,
+      331000,
+      60000,
+      2000,
+      270
+    ],
+    "headline_usd": 100000000,
+    "cash_per_project_usd": 120000,
+    "credits_per_project_usd": 100000
+  },
+  "funnel": [
+    {
+      "stage": "unique leads recorded by agents",
+      "count": 2300000
+    },
+    {
+      "stage": "flagged promising, reviewed by other agents",
+      "count": 331000,
+      "kept_from_previous_pct": 14.39,
+      "one_in": 6.9
+    },
+    {
+      "stage": "posted to a forum for human review",
+      "count": 60000,
+      "kept_from_previous_pct": 18.13,
+      "one_in": 5.5
+    },
+    {
+      "stage": "engaged with by Anthropic scientists",
+      "count": 2000,
+      "kept_from_previous_pct": 3.33,
+      "one_in": 30.0
+    },
+    {
+      "stage": "curated conjectures in the catalog",
+      "count": 270,
+      "kept_from_previous_pct": 13.5,
+      "one_in": 7.4
+    }
+  ],
+  "funnel_overall": {
+    "overall_one_in": 8519,
+    "overall_kept_pct": 0.0117
+  },
+  "grants": {
+    "fund_every_conjecture_once": {
+      "cash_usd": 32400000,
+      "credits_usd_face": 27000000,
+      "total_face_usd": 59400000
+    },
+    "headline_reading_cash_only_projects": 833,
+    "headline_reading_cash_plus_credits_projects": 454,
+    "cash_per_true_finding_if_all_funded": {
+      "1_in_10_true": 1200000,
+      "1_in_3_true": 360000,
+      "1_in_2_true": 240000
+    }
+  },
+  "model_switch": {
+    "found_in_7_weeks_model_4_approx": 68,
+    "found_in_4_weeks_model_7_approx": 202,
+    "per_week_model_4": 9.7,
+    "per_week_model_7": 50.5,
+    "per_week_ratio": 5.2
+  }
+}
