@@ -1,0 +1,26 @@
+{
+  "simulation": true,
+  "grid": "60x60",
+  "robots": [
+    "fast surface boat",
+    "electric surface boat",
+    "wave boat A",
+    "wave boat B",
+    "underwater robot A",
+    "underwater robot B"
+  ],
+  "uncoordinated": {
+    "ticks_to_95pct": 852,
+    "total_scans": 7668,
+    "wasted_scans": 4243,
+    "wasted_share_pct": 55.3,
+    "coverage_pct": 95.1
+  },
+  "coordinated": {
+    "ticks_to_95pct": 381,
+    "total_scans": 3429,
+    "wasted_scans": 6,
+    "wasted_share_pct": 0.2,
+    "coverage_pct": 95.1
+  }
+}
