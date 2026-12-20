@@ -28,9 +28,9 @@ Five controls do that deciding:
 
 ![Diagram titled: The five locks, in plain words. Five rows give NVIDIA's names for NOCA's controls and what each stops. One, separation of authority: keys never enter the agent's room; it can reach only declared sites. Two, observation-bound actions: a click is tied to the screen it was chosen from, and a changed screen is refused. Three, reconciliation, not replay: when the outcome is unknown after a timeout, check first and never just resend. Four, exact-call approvals: you approve one exact action, and changing the amount kills the approval. Five, evidence-gated completion: done must cite recorded proof, not the model's word.](img/five-locks.png)
 
-::::describe
+:::describe
 The diagram lists the five controls as five coloured rows, each with a padlock. Separation of authority keeps keys out of the agent's room and limits it to declared sites. Observation-bound actions tie a click to the screen it was chosen from. Reconciliation instead of replay means checking after a timeout rather than resending. Exact-call approvals bind a human's yes to one exact action. Evidence-gated completion requires recorded proof before a task counts as done.
-::::
+:::
 
 # Five attacks on my toy
 
@@ -92,9 +92,9 @@ Then the sixth test, the one I added because NVIDIA names it itself. With every 
 
 ![Diagram titled: Where the locks end, noting NVIDIA states this limit itself and my toy reproduced it. A green bounded panel lists: keys stay outside, stale clicks refused, no duplicate payments, approval equals exact call, done needs evidence. A pink not bounded panel lists: the agent uses your account, an allowed site can carry data out in a form field, and terminal, browser and clipboard are the same effect through different doors. Below: so the target account should hold only what the task needs.](img/boundary.png)
 
-::::describe
+:::describe
 Two panels contrast what the locks bound with what they do not. Bounded: keys stay outside, stale clicks are refused, payments do not duplicate, approval matches the exact call, and done needs evidence. Not bounded: the agent acts through your account, an allowed site can carry data out in a form field, and the terminal, browser, and clipboard are different doors to the same effect. The conclusion is that the target account should hold only what the task needs.
-::::
+:::
 
 NVIDIA states this plainly: the controllers act through a user session, so the agent inherits that account's full access regardless of the task, and restricting one interface does not restrict the same effect through another — a command can run through the terminal controller or a terminal opened by desktop clicks, and data can leave through a browser, a command, or the clipboard. Its advice follows from that: give the target account only the access the workflow needs, and enforce scope where effects actually occur. It also notes the controls depend on how you run the agent: the native runtime adds approvals, reconciliation, and evidence-gated completion, while an agent driving the same controllers through another entry point (another way of driving the same controllers) runs without those three.
 
