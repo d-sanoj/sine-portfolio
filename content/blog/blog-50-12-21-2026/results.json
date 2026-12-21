@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "layer": "4096 inputs x 4096 outputs",
+    "weights": 16777216,
+    "normal_layer": {
+      "multiplications": 16777216,
+      "adds": 16777216
+    },
+    "ternary_even_thirds": {
+      "adds": 5592405,
+      "subtracts": 5592405,
+      "skips": 5592406,
+      "multiplications": 0
+    },
+    "ternary_90_percent_removed": {
+      "adds": 838861,
+      "subtracts": 838861,
+      "skips": 15099494,
+      "multiplications": 0
+    }
+  },
+  "storage": {
+    "float16_bytes": 33554432,
+    "ternary_packed_2bits_bytes": 4194304,
+    "ratio_float16_to_packed_ternary": 8.0,
+    "model_2_7b_float16_gb": 5.4,
+    "model_2_7b_packed_ternary_gb": 0.675
+  },
+  "energy": {
+    "reported_watts": 2.5,
+    "reported_tokens_per_second": 100,
+    "millijoules_per_token": 25.0,
+    "tokens_per_kilowatt_hour": 144000000,
+    "hours_on_10wh_battery_at_2_5w": 4.0
+  },
+  "timing_ms_median_of_21": {
+    "float32_matrix_times_vector": 17.857,
+    "int8_ternary_matrix_times_vector": 35.512,
+    "note": "int8 path casts to float32 first; ordinary CPUs are built to multiply, which is the point of the brain-inspired chip"
+  },
+  "rounding_after_the_fact": {
+    "zeroed_fraction": 0.3101,
+    "mean_cosine_similarity": 0.887,
+    "mean_relative_error": 0.5132,
+    "note": "random untrained layer; shows rounding after training is not the same as training with -1/0/+1 from the start"
+  }
+}
