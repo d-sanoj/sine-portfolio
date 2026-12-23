@@ -1,0 +1,24 @@
+{
+  "independent": {
+    "instructions": 24,
+    "in_order_1_wide_cycles": 24,
+    "out_of_order_2_wide_cycles": 13,
+    "speedup": 1.85
+  },
+  "mixed": {
+    "instructions": 24,
+    "in_order_1_wide_cycles": 27,
+    "out_of_order_2_wide_cycles": 18,
+    "speedup": 1.5
+  },
+  "dependent": {
+    "instructions": 24,
+    "in_order_1_wide_cycles": 32,
+    "out_of_order_2_wide_cycles": 31,
+    "speedup": 1.03
+  },
+  "sum_output": [
+    55
+  ],
+  "sum_instructions_executed": 35
+}
