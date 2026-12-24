@@ -1,0 +1,39 @@
+{
+  "formula": {
+    "C": 5,
+    "N": 2,
+    "O": 1
+  },
+  "candidates_with_same_formula": 168,
+  "exact_peak_matches_per_hidden_chain": {
+    "min": 2,
+    "median": 2.0,
+    "max": 8
+  },
+  "trials": 400,
+  "seed": 20261224,
+  "noise_sigma_0.0": {
+    "guess_from_formula_only": 4,
+    "check_pool_of_5": 16,
+    "check_pool_of_20": 76,
+    "check_pool_of_100": 263,
+    "check_all_168_top1": 322,
+    "check_all_168_top3": 399
+  },
+  "noise_sigma_0.05": {
+    "guess_from_formula_only": 3,
+    "check_pool_of_5": 22,
+    "check_pool_of_20": 77,
+    "check_pool_of_100": 281,
+    "check_all_168_top1": 334,
+    "check_all_168_top3": 389
+  },
+  "noise_sigma_0.15": {
+    "guess_from_formula_only": 3,
+    "check_pool_of_5": 23,
+    "check_pool_of_20": 89,
+    "check_pool_of_100": 268,
+    "check_all_168_top1": 317,
+    "check_all_168_top3": 388
+  }
+}
