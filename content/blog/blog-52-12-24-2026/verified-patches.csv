@@ -1,0 +1,9 @@
+project,advisory,severity,published,fixed_in,summary,url,attribution
+nvm,GHSA-m832-vhw2-3vrr,high,2026-12-12,0.42.0,"install.sh clones nvm from a cwd bundle whose path is the GitHub URL",https://github.com/nvm-sh/nvm/security/advisories/GHSA-m832-vhw2-3vrr,oss-scanner credited as reporter
+nvm,GHSA-54hj-mm25-7846,high,2026-12-12,0.42.0,"nvm install: checksum bypass via race with an earlier install's curl",https://github.com/nvm-sh/nvm/security/advisories/GHSA-54hj-mm25-7846,oss-scanner credited as reporter
+nvm,GHSA-4gjg-3xjc-m52h,high,2026-12-12,0.42.0,"nvm debug lets a project .npmrc run commands via npm's log in .bashrc.d",https://github.com/nvm-sh/nvm/security/advisories/GHSA-4gjg-3xjc-m52h,oss-scanner credited as reporter
+nvm,GHSA-7p3v-c8p3-8hrg,medium,2026-12-12,0.42.0,"TOCTOU in .nvmrc symlink check leaks one-line files to other local users",https://github.com/nvm-sh/nvm/security/advisories/GHSA-7p3v-c8p3-8hrg,"oss-scanner co-credited as reporter with OsamaEid65"
+nvm,GHSA-83hj-r592-2m54,medium,2026-12-12,0.42.0,"nvm_write_nvmrc: symlink race lets another local user overwrite files",https://github.com/nvm-sh/nvm/security/advisories/GHSA-83hj-r592-2m54,oss-scanner credited as reporter
+nvm,GHSA-xqcr-pjjq-g5f8,medium,2026-12-12,0.42.0,"nvm_download: mirror URL credentials leak to other local users via ps",https://github.com/nvm-sh/nvm/security/advisories/GHSA-xqcr-pjjq-g5f8,oss-scanner credited as reporter
+nvm,GHSA-3jh4-6rc3-788f,medium,2026-12-12,0.42.0,"Symlinked .nvmrc content leaks to other local users via grep arguments",https://github.com/nvm-sh/nvm/security/advisories/GHSA-3jh4-6rc3-788f,oss-scanner credited as reporter
+nvm,GHSA-mfq9-j5pg-74fg,low,2026-12-12,0.42.0,"nvm use runs an npm-linked repo's own npm when .nvmrc version has a slash",https://github.com/nvm-sh/nvm/security/advisories/GHSA-mfq9-j5pg-74fg,oss-scanner credited as reporter
