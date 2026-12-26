@@ -1,0 +1,62 @@
+{
+  "study_counts_reconstructed": {
+    "participants": 196,
+    "hypertensive": 76,
+    "not_hypertensive": 120,
+    "watch_flagged_of_hypertensive": 50,
+    "office_flagged_of_hypertensive": 42,
+    "false_flags_each": 12,
+    "watch_ppv_pct": 80.6,
+    "office_ppv_pct": 77.8
+  },
+  "per_1000": {
+    "prevalence_10.0pct": {
+      "watch": {
+        "flagged_rightly": 65.8,
+        "missed": 34.2,
+        "flagged_wrongly": 90.0,
+        "cleared_rightly": 810.0,
+        "share_of_flags_right_pct": 42.2
+      },
+      "office": {
+        "flagged_rightly": 55.3,
+        "missed": 44.7,
+        "flagged_wrongly": 90.0,
+        "cleared_rightly": 810.0,
+        "share_of_flags_right_pct": 38.1
+      }
+    },
+    "prevalence_20.0pct": {
+      "watch": {
+        "flagged_rightly": 131.6,
+        "missed": 68.4,
+        "flagged_wrongly": 80.0,
+        "cleared_rightly": 720.0,
+        "share_of_flags_right_pct": 62.2
+      },
+      "office": {
+        "flagged_rightly": 110.6,
+        "missed": 89.4,
+        "flagged_wrongly": 80.0,
+        "cleared_rightly": 720.0,
+        "share_of_flags_right_pct": 58.0
+      }
+    },
+    "prevalence_38.8pct": {
+      "watch": {
+        "flagged_rightly": 255.3,
+        "missed": 132.7,
+        "flagged_wrongly": 61.2,
+        "cleared_rightly": 550.8,
+        "share_of_flags_right_pct": 80.7
+      },
+      "office": {
+        "flagged_rightly": 214.6,
+        "missed": 173.4,
+        "flagged_wrongly": 61.2,
+        "cleared_rightly": 550.8,
+        "share_of_flags_right_pct": 77.8
+      }
+    }
+  }
+}
