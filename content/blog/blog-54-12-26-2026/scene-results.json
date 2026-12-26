@@ -1,0 +1,30 @@
+{
+  "frames_per_version": 48,
+  "size": [
+    960,
+    540
+  ],
+  "boat_path_identical": true,
+  "boat_start": [
+    120,
+    372.0
+  ],
+  "boat_end": [
+    840,
+    372.0
+  ],
+  "settings_changed": [
+    "sky_top",
+    "sky_low",
+    "sun colour",
+    "sun_y",
+    "sea",
+    "sail",
+    "zoom 1.0 -> 1.35"
+  ],
+  "pixels_changed_mid_frame_pct": 89.7,
+  "dawn_render_seconds": 2.92,
+  "dusk_render_seconds": 2.86,
+  "dawn_gif_bytes": 212383,
+  "dusk_gif_bytes": 291361
+}
