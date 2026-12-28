@@ -1,0 +1,139 @@
+{
+  "full_bench": [
+    {
+      "name": "LIBERO-Std",
+      "successes": 565,
+      "episodes": 650,
+      "failures": 85,
+      "percent": 86.92,
+      "wilson95_percent": [
+        84.1,
+        89.3
+      ]
+    },
+    {
+      "name": "LIBERO-Pro",
+      "successes": 650,
+      "episodes": 800,
+      "failures": 150,
+      "percent": 81.25,
+      "wilson95_percent": [
+        78.4,
+        83.8
+      ]
+    },
+    {
+      "name": "LIBERO-Pro2",
+      "successes": 172,
+      "episodes": 200,
+      "failures": 28,
+      "percent": 86.0,
+      "wilson95_percent": [
+        80.5,
+        90.1
+      ]
+    },
+    {
+      "name": "RoboSuite",
+      "successes": 41,
+      "episodes": 55,
+      "failures": 14,
+      "percent": 74.55,
+      "wilson95_percent": [
+        61.7,
+        84.2
+      ]
+    },
+    {
+      "name": "RoboTwin 2.0",
+      "successes": 165,
+      "episodes": 250,
+      "failures": 85,
+      "percent": 66.0,
+      "wilson95_percent": [
+        59.9,
+        71.6
+      ]
+    },
+    {
+      "name": "RoboCasa",
+      "successes": 143,
+      "episodes": 235,
+      "failures": 92,
+      "percent": 60.85,
+      "wilson95_percent": [
+        54.5,
+        66.9
+      ]
+    }
+  ],
+  "full_bench_total": {
+    "name": "Overall",
+    "successes": 1736,
+    "episodes": 2190,
+    "failures": 454,
+    "percent": 79.27,
+    "wilson95_percent": [
+      77.5,
+      80.9
+    ]
+  },
+  "full_bench_failures_per_10": 2.07,
+  "vlabench": [
+    {
+      "name": "base model",
+      "successes": 59,
+      "episodes": 247,
+      "failures": 188,
+      "percent": 23.89,
+      "wilson95_percent": [
+        19.0,
+        29.6
+      ]
+    },
+    {
+      "name": "ETA-RL-27B",
+      "successes": 190,
+      "episodes": 250,
+      "failures": 60,
+      "percent": 76.0,
+      "wilson95_percent": [
+        70.3,
+        80.9
+      ]
+    }
+  ],
+  "vlabench_gap_points": 52.11,
+  "franka": [
+    {
+      "name": "base model",
+      "successes": 4,
+      "episodes": 30,
+      "failures": 26,
+      "percent": 13.33,
+      "wilson95_percent": [
+        5.3,
+        29.7
+      ]
+    },
+    {
+      "name": "ETA-RL-27B",
+      "successes": 26,
+      "episodes": 30,
+      "failures": 4,
+      "percent": 86.67,
+      "wilson95_percent": [
+        70.3,
+        94.7
+      ]
+    }
+  ],
+  "reported_only": {
+    "full_bench_base_percent": 11.2,
+    "full_bench_gap_points": 68.07,
+    "no_criteria_percent": 79.73,
+    "raw_prompt_percent": 68.24,
+    "training_tasks": 186,
+    "rl_step": 436
+  }
+}
