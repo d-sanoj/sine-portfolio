@@ -1,0 +1,23 @@
+{
+  "31": {
+    "mazes": 200,
+    "median_shortest_path_steps": 180.0,
+    "min_steps": 68,
+    "max_steps": 324,
+    "median_wave_plus_path_steps": 360.0
+  },
+  "61": {
+    "mazes": 100,
+    "median_shortest_path_steps": 612.0,
+    "min_steps": 268,
+    "max_steps": 1020,
+    "median_wave_plus_path_steps": 1224.0
+  },
+  "101": {
+    "mazes": 50,
+    "median_shortest_path_steps": 1398.0,
+    "min_steps": 616,
+    "max_steps": 2416,
+    "median_wave_plus_path_steps": 2796.0
+  }
+}
