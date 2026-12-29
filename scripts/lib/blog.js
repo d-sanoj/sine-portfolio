@@ -6,6 +6,7 @@ import path from 'node:path';
 import { PATHS } from './paths.js';
 import { BlogError, parseMarkdown, inlineHtml } from './markdown.js';
 import { gifFirstFrame, encodePNG, imageSize } from './gif.js';
+import { applyActivity, readActivity } from './activity.js';
 
 export { BlogError };
 
@@ -273,7 +274,7 @@ export function applyHome(html, posts) {
 }
 
 export function injectHome(html, dir = PATHS.blog) {
-  return applyHome(html, publishedPosts(dir));
+  return applyActivity(applyHome(html, publishedPosts(dir)), readActivity());
 }
 
 function mapHref(href, ctx) {

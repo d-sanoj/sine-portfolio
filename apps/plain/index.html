@@ -138,6 +138,20 @@
   .links .item:not(:last-child)::after { content: '\00b7'; margin-inline: 0.9rem; color: var(--muted); font-weight: 700; }
   .links.lead { margin-top: 2rem; font-size: 1.15rem; }
 
+  /* ---------- GitHub: a circle for each day ---------- */
+  .days { display: flex; margin-top: 1.6rem; }
+  .half { flex: var(--weeks) 1 0; } /* the weeks of both halves are the same width */
+  .months { position: relative; height: 1.5rem; font-size: 0.85rem; line-height: 1; color: var(--muted); }
+  .months span { position: absolute; top: 0; }
+  .weeks { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); }
+  .weeks i { width: 82%; margin: 9%; aspect-ratio: 1; border-radius: 50%; }
+  .d0 { background: #2f2d2a; } /* no contributions that day, then more and more */
+  .d1 { background: #6f5e35; }
+  .d2 { background: #a98842; }
+  .d3 { background: #d6ad4b; }
+  .d4 { background: #f2c14e; }
+  .total { margin-top: 1.4rem; font-size: 1rem; }
+
   /* ---------- footer ---------- */
   footer { padding-block: 2.6rem 3.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -276,6 +290,16 @@
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="wrap">
+      <p class="label" style="margin-top:0">GitHub</p>
+      <h2>A year of building things.</h2>
+      <!-- filled when the page is served or built: a circle for each day of the last 12 months, and the total (scripts/lib/activity.js) -->
+      <!-- github:days -->
+      <!-- /github:days -->
     </div>
   </section>
 
