@@ -77,6 +77,7 @@ function assertMeasured(posts) {
         throw new Error(layout.measured + ' still draws the description of "' + post.title + '" (it should be plain-only)');
       }
     }
+    if (data.dots.length !== readActivity().counts.length) throw new Error(layout.measured + ' does not have a circle for each GitHub day');
     if (!text.includes('Home') || !text.includes('Blog')) {
       throw new Error(layout.measured + ' is missing the Home / Blog links in the top bar');
     }
