@@ -79,7 +79,8 @@ export function readActivity() {
   return JSON.parse(fs.readFileSync(FILE, 'utf8'));
 }
 
-// Reads the days from GitHub and saves them. Returns where they came from, or { failed } with the days on disk left as they were.
+// Reads the days from GitHub and saves them. Returns where they came from and whether any day changed, or
+// { failed } with the saved days left as they were.
 export async function refreshActivity({ token = (process.env.CONTRIBUTIONS_TOKEN || '').trim(), pause = PAUSE } = {}) {
   const source = token ? 'api' : 'page';
   for (let attempt = 1; ; attempt++) {
@@ -90,7 +91,9 @@ export async function refreshActivity({ token = (process.env.CONTRIBUTIONS_TOKEN
       if (attempt < ATTEMPTS) { await new Promise((done) => setTimeout(done, pause)); continue; }
       return { source, failed: e.status ? 'status ' + e.status : 'no usable answer' };
     }
+    const saved = readActivity();
+    if (saved.start === days.start && saved.counts.join() === days.counts.join()) return { source, changed: false };
     fs.writeFileSync(FILE, JSON.stringify({ format: 'sine-activity', source, updated: new Date().toISOString().slice(0, 10), ...days }) + '\n');
-    return { source };
+    return { source, changed: true };
   }
 }

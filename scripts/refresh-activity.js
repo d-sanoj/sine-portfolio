@@ -6,9 +6,9 @@
 import { refreshActivity } from './lib/activity.js';
 
 const FROM = { api: "GitHub's API", page: 'the public calendar on GitHub' };
-const { source, failed } = await refreshActivity();
+const { source, changed, failed } = await refreshActivity();
 if (failed) {
   console.error('Could not read ' + FROM[source] + ' (' + failed + '), so the saved days are kept.' + (source === 'api' ? ' Is CONTRIBUTIONS_TOKEN still valid?' : ''));
   process.exit(1);
 }
-console.log('Saved the GitHub days from ' + FROM[source] + '.');
+console.log((changed ? 'Saved the GitHub days from ' : 'No day has changed on ') + FROM[source] + '.');
