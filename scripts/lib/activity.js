@@ -1,4 +1,4 @@
-// The GitHub section of the home page: a circle for each day of the last 12 months, and the months above them.
+// The GitHub section of the home page: a circle for each day of the last 12 months, the months above them, and the total.
 //
 // The days live in data/source/activity.json, and the page is built from that file alone: neither a build nor a visitor's
 // browser asks GitHub for anything. scripts/refresh-activity.js reads them again, from one of two
@@ -103,7 +103,7 @@ const HALF = 27; // weeks in the first half; on a phone the second half sits bel
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAYS_RE = /<!-- github:days -->[\s\S]*?<!-- \/github:days -->/;
 
-// Fills the GitHub section in the plain page: two halves of weeks (a column for each week, Sunday at the top).
+// Fills the GitHub section in the plain page: two halves of weeks (a column for each week, Sunday at the top), then the total.
 export function applyActivity(html, { start, counts }) {
   if (!DAYS_RE.test(html)) throw new Error('apps/plain/index.html is missing the <!-- github:days --> markers');
   const weeks = Math.ceil(counts.length / 7);
@@ -119,7 +119,9 @@ export function applyActivity(html, { start, counts }) {
     const days = counts.slice(from * 7, to * 7).map((n) => '<i class="d' + LEVELS.filter((least) => n >= least).length + '"></i>').join('');
     return '        <div class="half" style="--weeks: ' + (to - from) + '"><div class="months">' + names + '</div><div class="weeks" data-sine-dots>' + days + '</div></div>\n';
   };
+  const total = counts.reduce((a, n) => a + n, 0).toLocaleString('en-US');
   return html.replace(DAYS_RE, '<!-- github:days -->\n'
     + '      <div class="days" data-sine="skip" aria-hidden="true">\n' + half(0, HALF) + half(HALF, weeks) + '      </div>\n'
+    + '      <p class="total">' + total + ' contributions in the last year</p>\n'
     + '      <!-- /github:days -->');
 }
