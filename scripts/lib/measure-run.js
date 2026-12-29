@@ -10,6 +10,7 @@ import { PATHS, LAYOUTS } from './paths.js';
 import { launchChrome, stopChrome } from './chrome.js';
 import { injectHome, publishedPosts, HOME_VERSION, BlogError } from './blog.js';
 import { writeUsedGlyphs } from './used-glyphs.js';
+import { readActivity } from './activity.js';
 
 const STAMP = path.join(PATHS.generated, 'home-stamp.txt');
 
@@ -23,6 +24,9 @@ export function homeStamp() {
   h.update(HOME_VERSION);
   hashFile(h, PATHS.plainPage);
   hashFile(h, fileURLToPath(new URL('./blog.js', import.meta.url)));
+  hashFile(h, fileURLToPath(new URL('./activity.js', import.meta.url)));
+  const { start, counts } = readActivity();
+  h.update(JSON.stringify([start, counts])); // a new day on GitHub is a new page
   hashFile(h, path.join(PATHS.measureApp, 'app', 'main.js'));
   hashFile(h, path.join(PATHS.measureApp, 'app', 'config.js'));
   hashFile(h, path.join(PATHS.measureApp, 'app', 'services', 'measurePage.js'));
