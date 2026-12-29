@@ -1,0 +1,51 @@
+{
+  "song": "8 seconds, synthesized here: Am-F-C-G, melody + drums + bass + pad chords, 22050 Hz mono",
+  "spectrogram": "1024-sample windows, 256-sample hop; a cell is 'used' by a stem holding >=1% of the cell's energy",
+  "overlap_by_stem": {
+    "vocals": {
+      "energy_in_shared_cells_pct": 7.3,
+      "cells_used": 19489,
+      "cells_shared": 9614
+    },
+    "drums": {
+      "energy_in_shared_cells_pct": 59.3,
+      "cells_used": 112434,
+      "cells_shared": 9549
+    },
+    "bass": {
+      "energy_in_shared_cells_pct": 22.1,
+      "cells_used": 9200,
+      "cells_shared": 5080
+    },
+    "other": {
+      "energy_in_shared_cells_pct": 39.8,
+      "cells_used": 14078,
+      "cells_shared": 7919
+    }
+  },
+  "cells": {
+    "audible_cells": 138250,
+    "cells_with_2plus_stems_pct": 11.0,
+    "mix_energy_in_shared_cells_pct": 24.3
+  },
+  "residual_leakage": {
+    "vocal_5pct_too_quiet": {
+      "leaked_vocal_energy_vs_other_pct": 0.79,
+      "other_sdr_db": 21.03
+    },
+    "vocal_10pct_too_quiet": {
+      "leaked_vocal_energy_vs_other_pct": 3.16,
+      "other_sdr_db": 15.01
+    },
+    "vocal_20pct_too_quiet": {
+      "leaked_vocal_energy_vs_other_pct": 12.63,
+      "other_sdr_db": 8.99
+    }
+  },
+  "paper_scores_as_error_energy": {
+    "stem_fission_average_14.97db_error_pct": 3.18,
+    "stem_fission_vocals_15.30db_error_pct": 2.95,
+    "logic_pro_12.14db_error_pct": 6.11,
+    "htdemucs_ft_9.27db_error_pct": 11.83
+  }
+}

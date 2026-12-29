@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stem mixer — hear what a stem is</title>
+<style>
+  body { background:#131313; color:#ebe8e1; font-family:Georgia,serif;
+         max-width:640px; margin:40px auto; padding:0 20px; line-height:1.55; }
+  h1 { font-size:28px; margin-bottom:4px; }
+  p  { color:#c9dcee; }
+  .row { display:flex; align-items:center; gap:14px; padding:14px 0;
+         border-bottom:1px solid #3c3c39; }
+  .name { width:90px; font-size:19px; }
+  .dot { width:14px; height:14px; border-radius:50%; flex:none; }
+  input[type=range] { flex:1; accent-color:#f2c14e; }
+  button { background:#1e1e1d; color:#ebe8e1; border:1px solid #3c3c39;
+           border-radius:8px; padding:8px 16px; font-size:16px; cursor:pointer; }
+  button.on { background:#f2c14e; color:#131313; border-color:#f2c14e; }
+  #play { font-size:19px; padding:12px 28px; margin:18px 0 8px; }
+  small { color:#97948d; }
+</style>
+</head>
+<body>
+<h1>Stem mixer</h1>
+<p>A finished song is one file. A <em>stem</em> is one part of it on its own —
+the singing, the drums, the bass, everything else. This page plays a tiny
+song built from four stems, the same Am–F–C–G loop the blog post measures.
+Drag a slider, or mute a part, and hear what is left. Un-mixing a real
+recording means recovering these four sliders from the single mixed file.</p>
+
+<button id="play">▶ Play the song</button>
+<div id="rows"></div>
+<p><small>Everything is synthesized in your browser with the Web Audio API.
+No audio files, nothing uploaded. Solo buttons isolate one stem;
+Mute removes it. Sliders set each stem's volume.</small></p>
+
+<script>
+"use strict";
+const STEMS = [
+  { id:"vocals", label:"Vocals", color:"#f2c14e" },
+  { id:"drums",  label:"Drums",  color:"#d66e60" },
+  { id:"bass",   label:"Bass",   color:"#8cc896" },
+  { id:"other",  label:"Other",  color:"#7fb2d9" },
+];
+const CHORDS = [           // root, then the three pad notes
+  { root:110.00, pad:[220.00,261.63,329.63] },   // Am
+  { root: 87.31, pad:[174.61,220.00,261.63] },   // F
+  { root:130.81, pad:[196.00,261.63,329.63] },   // C
+  { root: 98.00, pad:[196.00,246.94,293.66] },   // G
+];
+const MELODY = [440.00,523.25,659.25,523.25, 698.46,659.25,523.25,440.00,
+                523.25,659.25,783.99,659.25, 587.33,493.88,587.33,783.99];
+const STEP = 0.5;                       // one melody note, seconds
+const LOOP = STEP * MELODY.length;      // 8 seconds
+
+let ctx = null, master = null, gains = {}, playing = false, timer = null, nextLoop = 0;
+const state = {};                       // per stem: volume, mute, solo
+STEMS.forEach(s => state[s.id] = { vol: 0.8, mute: false, solo: false });
+
+// Build one row per stem: dot, name, slider, Solo, Mute.
+const rows = document.getElementById("rows");
+STEMS.forEach(s => {
+  const row = document.createElement("div"); row.className = "row";
+  row.innerHTML =
+    `<span class="dot" style="background:${s.color}"></span>
+     <span class="name">${s.label}</span>
+     <input type="range" min="0" max="100" value="80" aria-label="${s.label} volume">
+     <button data-k="solo">Solo</button>
+     <button data-k="mute">Mute</button>`;
+  const slider = row.querySelector("input");
+  slider.addEventListener("input", () => {
+    state[s.id].vol = slider.value / 100; applyGains();
+  });
+  row.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.k;
+      state[s.id][k] = !state[s.id][k];
+      btn.classList.toggle("on", state[s.id][k]);
+      applyGains();
+    });
+  });
+  rows.appendChild(row);
+});
+
+function applyGains() {
+  if (!ctx) return;
+  const anySolo = STEMS.some(s => state[s.id].solo);
+  STEMS.forEach(s => {
+    const st = state[s.id];
+    const audible = !st.mute && (!anySolo || st.solo);
+    gains[s.id].gain.setTargetAtTime(audible ? st.vol : 0,
+                                     ctx.currentTime, 0.03);
+  });
+}
+
+function note(dest, freq, at, dur, amp, type) {
+  const osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(amp, at + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+  osc.connect(g).connect(dest); osc.start(at); osc.stop(at + dur + 0.05);
+}
+
+function noise(dest, at, dur, amp, bright) {
+  const len = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const filter = ctx.createBiquadFilter();
+  filter.type = bright ? "highpass" : "bandpass";
+  filter.frequency.value = bright ? 6000 : 1800;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(amp, at);
+  g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+  src.connect(filter).connect(g).connect(dest);
+  src.start(at); src.stop(at + dur + 0.05);
+}
+
+function scheduleLoop(at) {
+  MELODY.forEach((f, i) =>
+    note(gains.vocals, f, at + i * STEP, 0.48, 0.22, "triangle"));
+  CHORDS.forEach((chord, c) => {
+    chord.pad.forEach(f =>
+      note(gains.other, f, at + c * 2, 2.0, 0.07, "sine"));
+    for (let beat = 0; beat < 4; beat++)
+      note(gains.bass, chord.root, at + c * 2 + beat * STEP, 0.45, 0.30, "sine");
+  });
+  for (let beat = 0; beat < 16; beat++) {
+    const t = at + beat * STEP;
+    if (beat % 2 === 0) {                       // kick: pitch falls
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.frequency.setValueAtTime(120, t);
+      osc.frequency.exponentialRampToValueAtTime(50, t + 0.25);
+      g.gain.setValueAtTime(0.5, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+      osc.connect(g).connect(gains.drums); osc.start(t); osc.stop(t + 0.3);
+    } else {
+      noise(gains.drums, t, 0.18, 0.22, false); // snare
+    }
+    noise(gains.drums, t + 0.25, 0.06, 0.10, true);   // hat
+  }
+}
+
+document.getElementById("play").addEventListener("click", function () {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0.9;
+    STEMS.forEach(s => {
+      gains[s.id] = ctx.createGain();
+      gains[s.id].connect(master);
+    });
+    applyGains();
+  }
+  if (!playing) {
+    master.connect(ctx.destination);
+    ctx.resume();
+    nextLoop = ctx.currentTime + 0.1;
+    scheduleLoop(nextLoop); nextLoop += LOOP;
+    timer = setInterval(() => {
+      while (nextLoop < ctx.currentTime + 1.0) {
+        scheduleLoop(nextLoop); nextLoop += LOOP;
+      }
+    }, 250);
+    playing = true; this.textContent = "■ Stop";
+  } else {
+    clearInterval(timer);
+    master.disconnect();   // scheduled notes play out silently and expire
+    playing = false; this.textContent = "▶ Play the song";
+  }
+});
+</script>
+</body>
+</html>
