@@ -4,6 +4,7 @@
 export const GITHUB_USER = 'd-sanoj';
 const TIMEOUT = 10000; // milliseconds GitHub gets to answer
 const DAY = 24 * 60 * 60 * 1000;
+const QUERY = 'query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }';
 
 // { 'YYYY-MM-DD': count } -> { start, counts }: one count a day with none missing, from the first Sunday on
 export function toDays(byDate) {
@@ -18,6 +19,13 @@ export function toDays(byDate) {
     return n;
   });
   return { start: dates[0], counts };
+}
+
+// GitHub's API answer -> { date: count }
+export function readApi(answer) {
+  const weeks = answer?.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
+  if (!Array.isArray(weeks)) throw new Error('the answer holds no calendar');
+  return Object.fromEntries(weeks.flatMap((w) => w.contributionDays).map((d) => [d.date, d.contributionCount]));
 }
 
 // The public calendar -> { date: count }. Each day is a table cell with a date and an id; its count is only in the tooltip for that id.
@@ -41,6 +49,12 @@ async function get(url, options) {
   if (!res.ok) throw new Error('status ' + res.status);
   return res;
 }
+
+export const fromApi = async (token) => readApi(await (await get('https://api.github.com/graphql', {
+  method: 'POST',
+  headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'User-Agent': 'sine-portfolio' },
+  body: JSON.stringify({ query: QUERY, variables: { login: GITHUB_USER } }),
+})).json());
 
 export const fromPage = async () => readPage(await (await get('https://github.com/users/' + GITHUB_USER + '/contributions', {
   headers: { 'User-Agent': 'sine-portfolio' },
