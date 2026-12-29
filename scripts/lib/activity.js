@@ -1,8 +1,8 @@
 // The GitHub section of the home page: a circle for each day of the last 12 months, the months above them, and the total.
 //
 // The days live in data/source/activity.json, and the page is built from that file alone: neither a build nor a visitor's
-// browser asks GitHub for anything. scripts/refresh-activity.js reads them again, from one of two
-// places:
+// browser asks GitHub for anything. Once a day .github/workflows/refresh-activity.yml runs scripts/refresh-activity.js, which
+// reads them again, from one of two places:
 //   api    GitHub's API, when there is a token in CONTRIBUTIONS_TOKEN
 //   page   the calendar on the public profile, which needs no token
 // With a token the calendar is never used instead, because it can leave out private work and the total would jump. When GitHub
