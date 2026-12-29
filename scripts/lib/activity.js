@@ -1,9 +1,18 @@
 // The GitHub section of the home page: a circle for each day of the last 12 months.
-// The days are read from GitHub ahead of time, so a visitor's browser never asks GitHub for anything.
+//
+// The days live in data/source/activity.json, and the page is built from that file alone: neither a build nor a visitor's
+// browser asks GitHub for anything. scripts/refresh-activity.js reads them again, from one of two
+// places:
+//   api    GitHub's API, when there is a token in CONTRIBUTIONS_TOKEN
+//   page   the calendar on the public profile, which needs no token
+import fs from 'node:fs';
+import path from 'node:path';
+import { PATHS } from './paths.js';
 
 export const GITHUB_USER = 'd-sanoj';
 const TIMEOUT = 10000; // milliseconds GitHub gets to answer
 const DAY = 24 * 60 * 60 * 1000;
+const FILE = path.join(PATHS.source, 'activity.json');
 const QUERY = 'query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }';
 
 // { 'YYYY-MM-DD': count } -> { start, counts }: one count a day with none missing, from the first Sunday on
@@ -50,12 +59,25 @@ async function get(url, options) {
   return res;
 }
 
-export const fromApi = async (token) => readApi(await (await get('https://api.github.com/graphql', {
+const fromApi = async (token) => readApi(await (await get('https://api.github.com/graphql', {
   method: 'POST',
   headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'User-Agent': 'sine-portfolio' },
   body: JSON.stringify({ query: QUERY, variables: { login: GITHUB_USER } }),
 })).json());
 
-export const fromPage = async () => readPage(await (await get('https://github.com/users/' + GITHUB_USER + '/contributions', {
+const fromPage = async () => readPage(await (await get('https://github.com/users/' + GITHUB_USER + '/contributions', {
   headers: { 'User-Agent': 'sine-portfolio' },
 })).text());
+
+// The saved days: { start, counts }.
+export function readActivity() {
+  return JSON.parse(fs.readFileSync(FILE, 'utf8'));
+}
+
+// Reads the days from GitHub and saves them. Returns where they came from.
+export async function refreshActivity({ token = (process.env.CONTRIBUTIONS_TOKEN || '').trim() } = {}) {
+  const source = token ? 'api' : 'page';
+  const { start, counts } = toDays(await (token ? fromApi(token) : fromPage()));
+  fs.writeFileSync(FILE, JSON.stringify({ format: 'sine-activity', source, updated: new Date().toISOString().slice(0, 10), start, counts }) + '\n');
+  return { source };
+}
