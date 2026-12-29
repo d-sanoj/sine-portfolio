@@ -97,3 +97,20 @@ export async function refreshActivity({ token = (process.env.CONTRIBUTIONS_TOKEN
     return { source, changed: true };
   }
 }
+
+const LEVELS = [1, 3, 7, 16]; // a day with at least this many contributions gets the next colour (.d1 to .d4 in apps/plain/index.html)
+const HALF = 27; // weeks in the first half; on a phone the second half sits below it, so the whole year fits
+const DAYS_RE = /<!-- github:days -->[\s\S]*?<!-- \/github:days -->/;
+
+// Fills the GitHub section in the plain page: two halves of weeks (a column for each week, Sunday at the top).
+export function applyActivity(html, { start, counts }) {
+  if (!DAYS_RE.test(html)) throw new Error('apps/plain/index.html is missing the <!-- github:days --> markers');
+  const weeks = Math.ceil(counts.length / 7);
+  const half = (from, to) => {
+    const days = counts.slice(from * 7, to * 7).map((n) => '<i class="d' + LEVELS.filter((least) => n >= least).length + '"></i>').join('');
+    return '        <div class="half" style="--weeks: ' + (to - from) + '"><div class="weeks" data-sine-dots>' + days + '</div></div>\n';
+  };
+  return html.replace(DAYS_RE, '<!-- github:days -->\n'
+    + '      <div class="days" data-sine="skip" aria-hidden="true">\n' + half(0, HALF) + half(HALF, weeks) + '      </div>\n'
+    + '      <!-- /github:days -->');
+}
