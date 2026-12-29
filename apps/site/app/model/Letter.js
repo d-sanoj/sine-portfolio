@@ -8,7 +8,7 @@ export const lineLetter = (a, b, v) => {
   return { s: [[0, +Math.hypot(cx, v).toFixed(5), +Math.atan2(v, cx).toFixed(5)], [1, +(half / 2).toFixed(5), 0], [-1, +(half / 2).toFixed(5), 0]] };
 };
 
-// letter: { s: terms, g?: gaps } straight from the page file.
+// letter: { s: terms, g?: gaps, fill?: true for a solid circle } straight from the page file.
 export function buildLetter(letter, start) {
   const M = Math.min(320, 40 + letter.s.length * 4);
   const gaps = letter.g || [];
@@ -17,7 +17,7 @@ export function buildLetter(letter, start) {
   const rmax = letter.s.reduce((s, t) => s + (t[0] === 0 ? 0 : t[1]), 0);
   return {
     start, terms: letter.s, gaps, M, runs: Sine.runs(M, gaps), still: null,
-    cy: dc[1] * Math.sin(dc[2]), rmax,
+    cy: dc[1] * Math.sin(dc[2]), rmax, fill: !!letter.fill,
     ci: 0, lw: 1, word: -1, link: false, // colour number, line weight, which word it belongs to
   };
 }

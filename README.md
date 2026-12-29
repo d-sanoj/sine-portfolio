@@ -41,12 +41,17 @@ Each stroke on the page is a closed curve written as a Fourier series: a list of
 
 - **A portrait loader.** While the page data loads, a circle becomes a portrait drawn from sine waves, colour fills included. It then dissolves into a circle that pops into one bead per letter, and each letter forms where its bead lands.
 - **Letters that form as you scroll.** Content coming into view grows out of small circles that fly in from nearby.
+- **A year on GitHub.** One circle for each day, brighter on busier days, with the months and the total. The circles are sine waves too, and form with the letters around them. See [GitHub activity](#github-activity).
 - **Link hints in the same letters.** Hover a link and the word "click" grows out of its yellow underline. The link to the plain page says "boring text version" instead.
 - **A greeting that follows the clock.** "Good morning", "Good afternoon" or "Good evening", depending on your time of day.
 - **Press <kbd>Space</kbd> to replay** the animation.
 
 <p align="center">
   <img src="docs/readme/link-hint.png" alt="The finished home page, with the words 'boring text version' formed under the accessible-content link's underline in small yellow sine letters" width="720">
+</p>
+
+<p align="center">
+  <img src="docs/readme/github-activity.gif" alt="The GitHub section forming: solid yellow circles fly in from nearby and settle into a grid of days while the title, the months and the total grow out of circles around them" width="720">
 </p>
 
 ## Accessible and fast
@@ -119,6 +124,21 @@ Images for that note go in `content/blog/blog-<number>-<MM>-<DD>-<YYYY>/img/` an
 
 The build also fills the latest three notes into the home page, so a new note shows up there in sine letters.
 
+## GitHub activity
+
+The GitHub section shows the last 12 months of contributions. The days are saved in `data/source/activity.json`, and the page is built from that file alone, so neither a build nor a visitor's browser talks to GitHub.
+
+Once a day `.github/workflows/refresh-activity.yml` reads the days again and saves them with one commit to `main`, and Cloudflare Pages publishes the site as it does for any push. To refresh at any other time, open **Actions > Refresh GitHub days** in the repository and press **Run workflow**, or run `npm run refresh:activity` and commit the file.
+
+It works without a token: it then reads the public calendar on the profile page. With a token it uses GitHub's API, which can also count private work (only the number for each day is saved and shown). To add one:
+
+1. Create a classic token on GitHub, with an expiry date and only the `read:user` scope. A token with no scope counts public work only.
+2. Save it in the repository under **Settings > Secrets and variables > Actions** as `CONTRIBUTIONS_TOKEN`.
+
+The token is only sent to GitHub's API and never reaches the site, the repository or a log. If GitHub cannot be read, or the token has expired, the run fails and the saved days stay as they are.
+
+Each circle is measured like a letter and becomes a single sine wave, drawn solid (`letter.fill`). The site then treats it as one more letter, so it forms, rests and replays exactly as the text does.
+
 ## Smooth animation
 
 The sine page draws on a canvas that is only a little taller than the screen and follows the page as it scrolls (`BAND_MARGIN` in `apps/site/app/config.js`). The canvas is never drawn sharper than 1.5 pixels per CSS pixel (`MAX_PIXEL_RATIO`), and it only holds what is moving: once a letter has formed and stopped, it leaves the canvas and is shown as a vector path in an SVG laid over the page (`CanvasView.still()`), in the same place, colour and line width. The browser keeps those paths sharp on Retina screens, browser zoom and pinch zoom, and a page that is standing still costs almost nothing to show. The link hints do the same once their word has formed. The loader adds up only the waves that change from one frame to the next. Together these keep the animation smooth on big screens, slower computers and phones.
@@ -135,10 +155,13 @@ Where to change other things:
 |---|---|
 | Your words, links and sections | `apps/plain/index.html` |
 | Your notes | `content/blog/` |
+| Whose GitHub days are shown | `GITHUB_USER` in `scripts/lib/activity.js`, and the saved days in `data/source/activity.json` |
+| Whose name the daily commit is under | `.github/workflows/refresh-activity.yml` |
+| The GitHub circles' colours | `.d0` to `.d4` in `apps/plain/index.html` |
 | Timing, colours, line widths, the link hint | `apps/site/app/config.js` (for example `FORM_TIME`, `LINK_YELLOW`, `HINT`) |
 | The loader's timing | `src/widgets/loader/config.js` |
 | The shapes of the letters | `/designer/` in the dev server, which saves `data/source/sine-glyphs.json` |
-| The page title and favicon | `apps/site/index.html`, `assets/` |
+| The page title and favicon | `apps/site/index.html`, `assets/` (made from `data/source/icon.png`) |
 
 The portraits and pictures are personal to this site, so swap them for your own before you publish.
 
@@ -155,7 +178,7 @@ src/
   core/        the sine maths, the layout and the canvas drawing
   widgets/     the portrait loader
 content/blog/  the notes, one folder per note
-data/          the sine letters, the portraits, and the layouts the build makes
+data/          the sine letters, the portraits, the saved GitHub days, and the layouts the build makes
 scripts/       the build, the blog, the checks
 server/        the local dev server
 assets/        fonts, favicons, images

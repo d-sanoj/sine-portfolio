@@ -200,18 +200,18 @@ export class CanvasView {
       }
       const el = document.createElementNS(SVG_NS, 'path');
       el.setAttribute('d', d);
-      el.setAttribute('fill', 'none');
+      if (!st.fill) el.setAttribute('fill', 'none');
       el.setAttribute('stroke-linecap', 'round');
       el.setAttribute('stroke-linejoin', 'round');
       s = st.svg = { el, stroke: '', width: 0 };
     }
-    if (s.stroke !== stroke) { s.stroke = stroke; s.el.setAttribute('stroke', stroke); }
-    if (s.width !== width) { s.width = width; s.el.setAttribute('stroke-width', +width.toFixed(3)); }
+    if (s.stroke !== stroke) { s.stroke = stroke; s.el.setAttribute(st.fill ? 'fill' : 'stroke', stroke); }
+    if (!st.fill && s.width !== width) { s.width = width; s.el.setAttribute('stroke-width', +width.toFixed(3)); }
     if (!this.shown.has(st)) { this.svg.appendChild(s.el); this.shown.add(st); }
     st.svgFrame = this.frameNo;
   }
 
-  // draw a letter's points (page ems), the stretches where the pen only travels faint
+  // draw a letter's points (page ems), the stretches where the pen only travels faint; a filled circle is drawn solid, in the same colour
   strokeRuns(st, xy, hide, alpha, dx = 0, dv = 0) {
     const { g } = this;
     const { em, ox, oy } = this.geo;
@@ -224,7 +224,7 @@ export class CanvasView {
         const px = ox + (xy[2 * j] + dx) * em, py = oy - (xy[2 * j + 1] + dv) * em;
         j === run.a ? g.moveTo(px, py) : g.lineTo(px, py);
       }
-      g.stroke();
+      if (st.fill) { g.fillStyle = g.strokeStyle; g.fill(); } else g.stroke();
     }
   }
 

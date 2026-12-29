@@ -1,0 +1,50 @@
+name: Refresh GitHub days
+
+# Once a day this reads the GitHub days shown on the home page and saves them in data/source/activity.json with one
+# commit to main. Cloudflare Pages then publishes the site, as it does for every push. The commit is made with the token
+# GitHub gives each run, and GitHub starts no other workflow for such a push, so it cannot set itself off.
+# The CONTRIBUTIONS_TOKEN secret is optional (see README.md).
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # just after midnight in Chicago, so the day before is complete
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-github-days
+
+jobs:
+  refresh:
+    name: Refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+
+      - name: Read the days
+        env:
+          CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
+        run: npm run refresh:activity
+
+      - name: Save them to main
+        run: |
+          if git diff --quiet -- data/source/activity.json; then
+            echo "Nothing to save."
+            exit 0
+          fi
+          git config user.name "Sanoj D"
+          git config user.email "31980486+d-sanoj@users.noreply.github.com"
+          git commit --message "Update the GitHub days" -- data/source/activity.json
+          git pull --rebase origin main
+          git push origin HEAD:main

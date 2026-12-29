@@ -162,6 +162,12 @@ export async function measurePage(L) {
     });
   }
 
+  // ----- circles: what is inside data-sine-dots is a filled circle for each element, in its background colour -----
+  const dots = [...d.querySelectorAll('[data-sine-dots] > *')].map((el) => {
+    const r = el.getBoundingClientRect();
+    return [+(r.left + sx + r.width / 2).toFixed(2), +(r.top + sy + r.height / 2).toFixed(2), +(r.width / 2).toFixed(2), colorIndex(w.getComputedStyle(el).backgroundColor)];
+  });
+
   // ----- underlines: one line under each row of text of an underlined link -----
   for (const [a, g] of byLink) {
     const cs = w.getComputedStyle(a);
@@ -214,7 +220,7 @@ export async function measurePage(L) {
     px: parseFloat(bodyCs.fontSize),
     bg: toHex(bodyCs.backgroundColor),
     accent: rootCs.getPropertyValue('--accent').trim() || null,
-    palette, groups, rules, anchors, stems, real,
+    palette, groups, dots, rules, anchors, stems, real,
   };
   frame.remove();
   return out;

@@ -17,9 +17,9 @@
 <meta property="og:site_name" content="Sanoj">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="../assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
+<link rel="icon" href="../assets/favicon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="icon" href="../assets/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3">
 <link rel="preload" href="../assets/fonts/JosefinSans-VF.ttf" as="font" type="font/ttf" crossorigin>
 <style>
   @font-face {
@@ -138,6 +138,20 @@
   .links .item:not(:last-child)::after { content: '\00b7'; margin-inline: 0.9rem; color: var(--muted); font-weight: 700; }
   .links.lead { margin-top: 2rem; font-size: 1.15rem; }
 
+  /* ---------- GitHub: a circle for each day ---------- */
+  .days { display: flex; margin-top: 1.6rem; }
+  .half { flex: var(--weeks) 1 0; } /* the weeks of both halves are the same width */
+  .months { position: relative; height: 1.5rem; font-size: 0.85rem; line-height: 1; color: var(--muted); }
+  .months span { position: absolute; top: 0; }
+  .weeks { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); }
+  .weeks i { width: 82%; margin: 9%; aspect-ratio: 1; border-radius: 50%; }
+  .d0 { background: #2f2d2a; } /* no contributions that day, then more and more */
+  .d1 { background: #6f5e35; }
+  .d2 { background: #a98842; }
+  .d3 { background: #d6ad4b; }
+  .d4 { background: #f2c14e; }
+  .total { margin-top: 1.4rem; font-size: 1rem; }
+
   /* ---------- footer ---------- */
   footer { padding-block: 2.6rem 3.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -146,6 +160,9 @@
   @media (max-width: 34rem) {
     body { font-size: 1.1rem; }
     section { padding-block: 3.2rem; }
+    /* on a phone the second half of the year goes below the first */
+    .days { flex-direction: column; gap: 1rem; }
+    .half { flex: none; width: calc(100% * var(--weeks) / 27); }
     .projects li { grid-template-columns: 2.4rem 1fr; }
     /* on a phone the links go under the title (no dot left hanging at the end of the title's line) */
     .projects li > div { flex-direction: column; align-items: flex-start; }
@@ -276,6 +293,16 @@
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="wrap">
+      <p class="label" style="margin-top:0">GitHub</p>
+      <h2>A year of building things.</h2>
+      <!-- filled when the page is served or built: a circle for each day of the last 12 months, and the total (scripts/lib/activity.js) -->
+      <!-- github:days -->
+      <!-- /github:days -->
     </div>
   </section>
 

@@ -8,6 +8,7 @@
 //
 //   page.px      pixels per em          page.vw / page.height   size of the measured page
 //   page.bg      page colour            page.palette / accent   colours (words refer to palette by number)
+//   letter.fill  true for a filled circle (a GitHub day): one wave, drawn solid in the word's colour
 //   word.peek    a picture (address) shown when the word is hovered
 //   word.c       colour number          word.u        underline rows [x0, x1, v] in ems, word.uw their weight
 //   page.rules   [{ a, b, v, w, c, full }]  horizontal lines; full ones run the width of the screen
@@ -69,6 +70,13 @@ export function fromLayout(L, data, options) {
   };
   const words = [];
   for (const g of L.groups) { const word = wordOf(g); if (word) words.push(word); }
+  // the filled circles are letters too, each a single wave, so they form with the rest; the ones of a colour make a word
+  const dots = {};
+  for (const [x, y, r, ci] of L.dots || []) {
+    const cx = x / px, cy = -y / px;
+    (dots[ci] ||= { l: [], c: ci }).l.push({ s: [[0, +Math.hypot(cx, cy).toFixed(6), +Math.atan2(cy, cx).toFixed(7)], [1, +(r / px).toFixed(5), 0]], fill: true });
+  }
+  words.push(...Object.values(dots));
   // the other greetings: { morning: [words], afternoon: [words] }; the evening one is in the page itself (its words have greet: true)
   const greetings = {};
   for (const [name, gs] of Object.entries(L.greetings || {})) greetings[name] = gs.map(wordOf).filter(Boolean);
