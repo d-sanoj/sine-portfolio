@@ -1,4 +1,4 @@
-// The GitHub section of the home page: a circle for each day of the last 12 months.
+// The GitHub section of the home page: a circle for each day of the last 12 months, and the months above them.
 //
 // The days live in data/source/activity.json, and the page is built from that file alone: neither a build nor a visitor's
 // browser asks GitHub for anything. scripts/refresh-activity.js reads them again, from one of two
@@ -100,15 +100,24 @@ export async function refreshActivity({ token = (process.env.CONTRIBUTIONS_TOKEN
 
 const LEVELS = [1, 3, 7, 16]; // a day with at least this many contributions gets the next colour (.d1 to .d4 in apps/plain/index.html)
 const HALF = 27; // weeks in the first half; on a phone the second half sits below it, so the whole year fits
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAYS_RE = /<!-- github:days -->[\s\S]*?<!-- \/github:days -->/;
 
 // Fills the GitHub section in the plain page: two halves of weeks (a column for each week, Sunday at the top).
 export function applyActivity(html, { start, counts }) {
   if (!DAYS_RE.test(html)) throw new Error('apps/plain/index.html is missing the <!-- github:days --> markers');
   const weeks = Math.ceil(counts.length / 7);
+  const months = []; // { name, week }: each month's name goes above the first week that starts in it
+  counts.forEach((n, i) => {
+    const date = new Date(Date.parse(start) + i * DAY);
+    const week = Math.ceil(i / 7);
+    if (date.getUTCDate() === 1 && week < weeks - 1) months.push({ name: MONTHS[date.getUTCMonth()], week });
+  });
   const half = (from, to) => {
+    const names = months.filter((m) => m.week >= from && m.week < to)
+      .map((m) => '<span style="left: ' + +(((m.week - from) * 100) / (to - from)).toFixed(3) + '%">' + m.name + '</span>').join('');
     const days = counts.slice(from * 7, to * 7).map((n) => '<i class="d' + LEVELS.filter((least) => n >= least).length + '"></i>').join('');
-    return '        <div class="half" style="--weeks: ' + (to - from) + '"><div class="weeks" data-sine-dots>' + days + '</div></div>\n';
+    return '        <div class="half" style="--weeks: ' + (to - from) + '"><div class="months">' + names + '</div><div class="weeks" data-sine-dots>' + days + '</div></div>\n';
   };
   return html.replace(DAYS_RE, '<!-- github:days -->\n'
     + '      <div class="days" data-sine="skip" aria-hidden="true">\n' + half(0, HALF) + half(HALF, weeks) + '      </div>\n'
