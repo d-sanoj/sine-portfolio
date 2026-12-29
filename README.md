@@ -161,7 +161,7 @@ Where to change other things:
 | Timing, colours, line widths, the link hint | `apps/site/app/config.js` (for example `FORM_TIME`, `LINK_YELLOW`, `HINT`) |
 | The loader's timing | `src/widgets/loader/config.js` |
 | The shapes of the letters | `/designer/` in the dev server, which saves `data/source/sine-glyphs.json` |
-| The page title and favicon | `apps/site/index.html`, `assets/` |
+| The page title and favicon | `apps/site/index.html`, `assets/` (made from `data/source/icon.png`) |
 
 The portraits and pictures are personal to this site, so swap them for your own before you publish.
 

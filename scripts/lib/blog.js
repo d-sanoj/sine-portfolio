@@ -462,9 +462,9 @@ function shell(opts) {
     + '<meta name="twitter:description" content="' + esc(opts.description) + '">\n'
     + (opts.published ? '<meta property="article:published_time" content="' + opts.published + '">\n' : '')
     + (opts.noindex ? '<meta name="robots" content="noindex">\n' : '')
-    + '<link rel="icon" href="' + up + 'assets/favicon.svg?v=2" type="image/svg+xml">\n'
-    + '<link rel="icon" href="' + up + 'assets/favicon-32.png?v=2" type="image/png" sizes="32x32">\n'
-    + '<link rel="apple-touch-icon" href="' + up + 'assets/apple-touch-icon.png?v=2">\n'
+    + '<link rel="icon" href="' + up + 'assets/favicon-192.png?v=3" type="image/png" sizes="192x192">\n'
+    + '<link rel="icon" href="' + up + 'assets/favicon-32.png?v=3" type="image/png" sizes="32x32">\n'
+    + '<link rel="apple-touch-icon" href="' + up + 'assets/apple-touch-icon.png?v=3">\n'
     + '<link rel="preload" href="' + up + 'assets/fonts/JosefinSans-VF.ttf" as="font" type="font/ttf" crossorigin>\n'
     + (opts.extraHead || '')
     + '<style>\n' + css + '\n</style>\n</head>\n<body>\n'
