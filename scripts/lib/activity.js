@@ -5,12 +5,17 @@
 // places:
 //   api    GitHub's API, when there is a token in CONTRIBUTIONS_TOKEN
 //   page   the calendar on the public profile, which needs no token
+// With a token the calendar is never used instead, because it can leave out private work and the total would jump. When GitHub
+// cannot be read the saved days stay as they are. The token is only ever sent to api.github.com. It is never written to a file
+// or to the log, and neither is the text of an error, which could hold it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { PATHS } from './paths.js';
 
 export const GITHUB_USER = 'd-sanoj';
 const TIMEOUT = 10000; // milliseconds GitHub gets to answer
+const ATTEMPTS = 3; // GitHub is asked this often before the refresh gives up
+const PAUSE = 20000; // milliseconds between two attempts
 const DAY = 24 * 60 * 60 * 1000;
 const FILE = path.join(PATHS.source, 'activity.json');
 const QUERY = 'query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }';
@@ -55,7 +60,7 @@ export function readPage(html) {
 
 async function get(url, options) {
   const res = await fetch(url, { ...options, signal: AbortSignal.timeout(TIMEOUT) });
-  if (!res.ok) throw new Error('status ' + res.status);
+  if (!res.ok) throw Object.assign(new Error('status ' + res.status), { status: res.status });
   return res;
 }
 
@@ -74,10 +79,18 @@ export function readActivity() {
   return JSON.parse(fs.readFileSync(FILE, 'utf8'));
 }
 
-// Reads the days from GitHub and saves them. Returns where they came from.
-export async function refreshActivity({ token = (process.env.CONTRIBUTIONS_TOKEN || '').trim() } = {}) {
+// Reads the days from GitHub and saves them. Returns where they came from, or { failed } with the days on disk left as they were.
+export async function refreshActivity({ token = (process.env.CONTRIBUTIONS_TOKEN || '').trim(), pause = PAUSE } = {}) {
   const source = token ? 'api' : 'page';
-  const { start, counts } = toDays(await (token ? fromApi(token) : fromPage()));
-  fs.writeFileSync(FILE, JSON.stringify({ format: 'sine-activity', source, updated: new Date().toISOString().slice(0, 10), start, counts }) + '\n');
-  return { source };
+  for (let attempt = 1; ; attempt++) {
+    let days;
+    try {
+      days = toDays(await (token ? fromApi(token) : fromPage()));
+    } catch (e) {
+      if (attempt < ATTEMPTS) { await new Promise((done) => setTimeout(done, pause)); continue; }
+      return { source, failed: e.status ? 'status ' + e.status : 'no usable answer' };
+    }
+    fs.writeFileSync(FILE, JSON.stringify({ format: 'sine-activity', source, updated: new Date().toISOString().slice(0, 10), ...days }) + '\n');
+    return { source };
+  }
 }
