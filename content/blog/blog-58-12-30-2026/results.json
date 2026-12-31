@@ -1,0 +1,35 @@
+{
+  "parts_bytes": {
+    "voice weights": 189893,
+    "lookup tables": 2417,
+    "voice engine code": 12700,
+    "dictionary and rules data": 35440,
+    "word-rule code": 19791
+  },
+  "total_bytes": 260241,
+  "total_kib": 254.1,
+  "parts_percent": {
+    "voice weights": 73.0,
+    "lookup tables": 0.9,
+    "voice engine code": 4.9,
+    "dictionary and rules data": 13.6,
+    "word-rule code": 7.6
+  },
+  "speech_data_bytes": 227750,
+  "comparison_speech_data_bytes": {
+    "Kanti Tiny": 227750,
+    "eSpeak NG": 827481,
+    "Flite SLT": 3509139,
+    "KittenTTS Nano (approx.)": 24690000
+  },
+  "comparison_ratio_to_kanti": {
+    "Kanti Tiny": 1.0,
+    "eSpeak NG": 3.6,
+    "Flite SLT": 15.4,
+    "KittenTTS Nano (approx.)": 108.4
+  },
+  "raw_audio_seconds_that_fit_in_total": 5.42,
+  "compressed_32kbps_seconds_that_fit_in_total": 65.1,
+  "two_second_phrases_at_32kbps_to_match_total": 32.5,
+  "esp32_c3_work_per_second_of_speech": 6.04
+}
