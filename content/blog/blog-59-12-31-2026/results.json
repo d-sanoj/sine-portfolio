@@ -1,0 +1,52 @@
+{
+  "patch_xyxy": [
+    620,
+    380,
+    760,
+    520
+  ],
+  "rounds": 100,
+  "jpeg_quality": 85,
+  "confined_after_100": {
+    "changed_outside_pct": 0.0,
+    "mean_abs_diff_outside": 0.0,
+    "max_diff_outside": 0
+  },
+  "whole_image_resave_checkpoints": {
+    "1": {
+      "changed_outside_pct": 97.669,
+      "mean_abs_diff_outside": 0.997,
+      "max_diff_outside": 79
+    },
+    "3": {
+      "changed_outside_pct": 97.674,
+      "mean_abs_diff_outside": 1.0187,
+      "max_diff_outside": 76
+    },
+    "5": {
+      "changed_outside_pct": 97.665,
+      "mean_abs_diff_outside": 1.0359,
+      "max_diff_outside": 78
+    },
+    "10": {
+      "changed_outside_pct": 97.666,
+      "mean_abs_diff_outside": 1.0446,
+      "max_diff_outside": 78
+    },
+    "25": {
+      "changed_outside_pct": 97.666,
+      "mean_abs_diff_outside": 1.0448,
+      "max_diff_outside": 78
+    },
+    "50": {
+      "changed_outside_pct": 97.666,
+      "mean_abs_diff_outside": 1.0463,
+      "max_diff_outside": 78
+    },
+    "100": {
+      "changed_outside_pct": 97.708,
+      "mean_abs_diff_outside": 1.054,
+      "max_diff_outside": 78
+    }
+  }
+}
