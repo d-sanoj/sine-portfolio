@@ -1,0 +1,44 @@
+{
+  "repo": "riverai-org/River-1-Base",
+  "created_at": "2026-12-31T02:52:44.000Z",
+  "files_listed": 267,
+  "safetensors_shards": 254,
+  "total_bytes_all_files": 5323230003792,
+  "total_tb_decimal": 5.323,
+  "total_gib": 4957.64,
+  "shard_bytes": 5323222275772,
+  "biggest_files": [
+    {
+      "name": "model-00100-of-00254.safetensors",
+      "gb": 234.67
+    },
+    {
+      "name": "model-00006-of-00254.safetensors",
+      "gb": 234.67
+    },
+    {
+      "name": "model-00002-of-00254.safetensors",
+      "gb": 25.77
+    },
+    {
+      "name": "model-00003-of-00254.safetensors",
+      "gb": 25.77
+    },
+    {
+      "name": "model-00008-of-00254.safetensors",
+      "gb": 25.77
+    }
+  ],
+  "download_hours": {
+    "100_mbps": 118.29,
+    "300_mbps": 39.43,
+    "1000_mbps": 11.83
+  },
+  "routed_experts_total": 95232,
+  "expert_picks_per_token": 992,
+  "share_of_experts_awake_per_layer_pct": 1.042,
+  "sparsity_ratio": 50.41,
+  "active_share_pct": 1.98,
+  "training_cost_check_usd": 7521000,
+  "tokens_per_gpu_hour": 11173913
+}
