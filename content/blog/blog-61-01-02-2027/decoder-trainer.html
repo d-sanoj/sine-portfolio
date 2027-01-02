@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train a decoder — a copy-task simulation</title>
+<style>
+  body { background:#131313; color:#ebe8e1; font-family:Georgia,serif; margin:0; padding:24px; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:28px; } .sub { color:#c9dcee; line-height:1.5; }
+  .panel { background:#1e1e1d; border:1px solid #464642; border-radius:12px; padding:18px; margin:16px 0; }
+  label { display:block; margin:10px 0 4px; }
+  input[type=range] { width:100%; accent-color:#f2c14e; }
+  button { background:#f2c14e; color:#131313; border:0; border-radius:8px; padding:10px 18px;
+           font-size:16px; cursor:pointer; margin:6px 6px 0 0; }
+  button.ghost { background:transparent; color:#f2c14e; border:1px solid #f2c14e; }
+  #sentence { font-size:22px; min-height:32px; }
+  .ok { color:#9fd89f; } .bad { color:#e88; text-decoration:line-through; }
+  #score { color:#97948d; }
+  canvas { width:100%; height:120px; background:#131313; border-radius:8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Train a decoder</h1>
+<p class="sub">A teaching simulation of the copy-task training loop used in brain–computer
+interface research. This is <strong>not</strong> Paradromics' system and uses no brain data:
+421 simulated channels, 200 words, each word a fixed pattern across the channels.
+A trial is the pattern, scaled by signal strength, plus noise. The decoder learns each
+word's average pattern from copy-task repetitions, then guesses fresh trials.</p>
+
+<div class="panel">
+  <label>Signal strength <span id="gainVal"></span> (attempted speech is strong, imagined is weaker)</label>
+  <input type="range" id="gain" min="0.2" max="1" step="0.01" value="0.45">
+  <label>Noise <span id="noiseVal"></span></label>
+  <input type="range" id="noise" min="0.3" max="1.4" step="0.01" value="0.75">
+  <label>Pattern drift <span id="driftVal"></span> (how much the pattern itself wanders)</label>
+  <input type="range" id="drift" min="0" max="0.6" step="0.01" value="0.3">
+  <label>Copy-task repetitions per word <span id="repsVal"></span></label>
+  <input type="range" id="reps" min="1" max="60" step="1" value="5">
+  <div>
+    <button class="ghost" data-preset="attempted">Attempted preset</button>
+    <button class="ghost" data-preset="whispered">Whispered preset</button>
+    <button class="ghost" data-preset="imagined">Imagined preset</button>
+  </div>
+  <button id="run">Train, then decode a sentence</button>
+  <p id="score"></p>
+  <p id="sentence"></p>
+  <canvas id="channels" width="700" height="120" aria-label="Simulated channel activity for the first decoded word"></canvas>
+  <p class="sub">Bars: the 421 simulated channels during the first word. Yellow bars are the
+  channels that word's pattern uses most.</p>
+</div>
+<p class="sub">Try this: set the imagined preset with 1 repetition, then raise repetitions to 50.
+Practice is what closes the gap — in the simulation, and in the clinic.</p>
+</main>
+<script>
+"use strict";
+// Seeded RNG so every visitor starts from the same patterns.
+let seed = 20270102;
+function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+function gauss() { let u=0,v=0; while(!u)u=rand(); while(!v)v=rand();
+  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+
+const CH = 421, WORDS = 200;
+const patterns = [];
+for (let w=0; w<WORDS; w++) {
+  const p = new Float32Array(CH);
+  for (let c=0; c<CH; c++) p[c] = gauss()*0.25 + (rand()<0.12 ? 1.6+gauss()*0.4 : 0);
+  patterns.push(p);
+}
+const vocab = ("I have a lot to say thank you please yes no more water fire home love "
+  + "family morning night today tomorrow good happy tired hungry cold warm light music "
+  + "book garden window door chair table coffee tea bread soup apple river mountain sea "
+  + "sky rain sun moon star friend sister brother mother father child dog cat bird tree "
+  + "flower road town city village school work rest walk sit stand read write listen "
+  + "speak whisper imagine remember forget hope wish dream laugh smile cry sing dance "
+  + "cook bake plant grow build fix open close come go stay wait look see hear feel "
+  + "know think want need like help give take make find keep tell ask answer call visit "
+  + "phone letter photo story song game play learn teach practice try again soon later "
+  + "now here there where when why how what who which this that these those my your our "
+  + "their his her its one two three four five six seven eight nine ten first last "
+  + "new old big small long short high low fast slow early late always never often "
+  + "sometimes really very much many few some any all each other another same different "
+  + "beautiful quiet bright gentle strong soft sweet fresh clean safe free ready").split(" ");
+const sentenceWords = [0,1,2,3,4,5]; // "I have a lot to say"
+
+function trial(w, gain, noise, drift) {
+  const p = patterns[w], x = new Float32Array(CH);
+  for (let c=0;c<CH;c++) {
+    const base = drift ? (1-drift)*p[c] + drift*gauss()*0.9 : p[c];
+    x[c] = gain*base + gauss()*noise;
+  }
+  return x;
+}
+function decode(x, centroids) {
+  let best=-1, bestScore=-Infinity, nx=0;
+  for (let c=0;c<CH;c++) nx += x[c]*x[c];
+  nx = Math.sqrt(nx);
+  for (let w=0;w<WORDS;w++) {
+    let dot=0, nc=0; const cen = centroids[w];
+    for (let c=0;c<CH;c++) { dot += x[c]*cen[c]; nc += cen[c]*cen[c]; }
+    const s = dot/(nx*Math.sqrt(nc));
+    if (s>bestScore) { bestScore=s; best=w; }
+  }
+  return best;
+}
+const $ = id => document.getElementById(id);
+function syncLabels() {
+  $("gainVal").textContent = "= " + $("gain").value;
+  $("noiseVal").textContent = "= " + $("noise").value;
+  $("driftVal").textContent = "= " + $("drift").value;
+  $("repsVal").textContent = "= " + $("reps").value;
+}
+["gain","noise","drift","reps"].forEach(id => $(id).addEventListener("input", syncLabels));
+syncLabels();
+
+const presets = { attempted:[1,0.95,0], whispered:[0.72,0.95,0.15], imagined:[0.45,0.75,0.3] };
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+  const [g,n,d] = presets[b.dataset.preset];
+  $("gain").value=g; $("noise").value=n; $("drift").value=d; syncLabels();
+}));
+
+$("run").addEventListener("click", () => {
+  const gain=+$("gain").value, noise=+$("noise").value,
+        drift=+$("drift").value, reps=+$("reps").value;
+  const centroids = [];
+  for (let w=0;w<WORDS;w++) {
+    const cen = new Float32Array(CH);
+    for (let r=0;r<reps;r++) { const x=trial(w,gain,noise,drift);
+      for (let c=0;c<CH;c++) cen[c]+=x[c]/reps; }
+    centroids.push(cen);
+  }
+  // Accuracy over 2,000 fresh trials (10 per word).
+  let correct=0, total=0;
+  for (let w=0;w<WORDS;w++) for (let t=0;t<10;t++) {
+    if (decode(trial(w,gain,noise,drift), centroids)===w) correct++;
+    total++;
+  }
+  $("score").textContent = "Word accuracy on 2,000 fresh trials: "
+    + (100*correct/total).toFixed(1) + "% (chance is 0.5%). Decoded sentence:";
+  let html="", firstX=null;
+  sentenceWords.forEach(w => {
+    const x = trial(w,gain,noise,drift);
+    if (!firstX) firstX=x;
+    const guess = decode(x, centroids);
+    html += guess===w ? `<span class="ok">${vocab[w]}</span> `
+                      : `<span class="bad">${vocab[guess]}</span> `;
+  });
+  $("sentence").innerHTML = html;
+  const ctx = $("channels").getContext("2d");
+  ctx.clearRect(0,0,700,120);
+  const p = patterns[sentenceWords[0]];
+  for (let c=0;c<CH;c++) {
+    const h = Math.max(2, Math.min(58, Math.abs(firstX[c])*22));
+    ctx.fillStyle = p[c] > 1 ? "#f2c14e" : "#6e8296";
+    ctx.fillRect(c*(700/CH), 60-h/2, 1.2, h);
+  }
+});
+</script>
+</body>
+</html>
